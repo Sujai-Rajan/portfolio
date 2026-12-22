@@ -759,9 +759,24 @@ export async function createHome({ canvas, hero, feed, still = false }) {
     running = false;
     cancelAnimationFrame(handle);
   }
-  // run the clock by hand: the head start below, still mode, and tests
+  // run the clock by hand: still mode, and tests
   function settle(seconds, perStep = 3500) {
     for (let t = 0; t < seconds; t += 1 / 20) step(1 / 20, perStep);
+    show();
+  }
+  // the same in short slices, so the page keeps scrolling while the first map is drawn
+  async function headStart(seconds, perStep) {
+    let from = performance.now();
+    for (let t = 0; t < seconds; t += 1 / 20) {
+      step(1 / 20, perStep);
+      if (performance.now() - from > 12) {
+        await new Promise((next) => setTimeout(next));
+        from = performance.now();
+      }
+    }
+    show();
+  }
+  function show() {
     upload();
     drawRoute();
     for (let i = 0; i < 80; i++) watch(1 / 20);
@@ -771,7 +786,7 @@ export async function createHome({ canvas, hero, feed, still = false }) {
   resize();
   go(...TOUR[0]);
   // open with part of the home already mapped
-  settle(still ? 60 : 10, 3000);
+  await headStart(still ? 60 : 10, 3000);
   new ResizeObserver(() => {
     resize();
     if (!running) draw();
