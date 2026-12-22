@@ -29,19 +29,20 @@
   <a class="me" href="index.html">Sujai Rajan</a>
   <a href="projects.html">Projects</a>
   <a href="about.html" aria-current="page">Experience</a>
-  <a href="contact.html">Contact</a>
-  <a class="cv" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="res" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="cv" href="contact.html">Contact</a>
 </header>
 <main id="main">
 <section class="page"><div class="wrap">
   <h1>Experience</h1>
   <p class="lead">I started in mechanical engineering and kept moving toward the part where the robot has to see. The work I want next is perception and SLAM.</p>
+  <p class="lead">Right now I'm building <a href="index.html#atreus" style="color:var(--text)">Atreus</a>, a reader for codes that are too blurred or too dark for a normal decoder. You can try to break it on the front page.</p>
 </div></section>
 <section class="band" id="work" style="padding-top:0"><div class="wrap">
   <ol class="posts">
     <li class="panel">
       <figure class="shot"><video src="assets/media/cell.mp4" poster="assets/media/cell.jpg" width="720" height="648" muted loop playsinline preload="none" aria-label="A robot arm hanging upside down inside a black enclosure lit by white lights"></video><figcaption>Real footage</figcaption></figure>
-      <div class="words"><p class="when">March 2025 to now</p><h2>Robotics Engineer</h2><p class="at">Futaba Corporation of America, Huntsville, Alabama</p><ul><li>Own 3 production systems, 5 cells in all, running across 2 lines.</li><li>Built two 6-DOF vision cells in Python, ROS 2 and OpenCV that read the data-matrix codes on both faces of a board and link them into one record. Cell cycle time went from 45 s to 12 s after deployment.</li><li>Designed an inspection cell in C and C++ that checks every board before conformal coating, with one worker thread per board so motion and vision overlap across a pallet.</li><li>Raised coating throughput about 65%, worked out from boards in process, with a two-stage conveyor on a 32-bit controller running custom Marlin firmware.</li><li>Took an epoxy dispensing cell from concept through commissioning and operator training. It replaced a hand-gun station and freed up a dedicated operator.</li><li>Integrated the safety and I/O on every cell, with fault recovery, startup self-tests and work instructions so operators run them on their own.</li></ul><p class="see"><a href="projects.html#barcode-linking-robotic-cell">Barcode vision cells</a> <a href="projects.html#pre-coat-inspection-cell">Inspection cell</a> <a href="projects.html#epoxy-dispensing-cell">Dispensing cell</a></p></div>
+      <div class="words"><p class="when">March 2025 to now</p><h2>Robotics Engineer</h2><p class="at">Futaba Corporation of America, Huntsville, Alabama</p><ul><li>Own 3 production systems, 5 cells in all, running across 2 lines.</li><li>Built two robot vision cells in Python, ROS 2 and OpenCV. A 6-DOF arm with a camera on its wrist finds and reads the codes on both faces of a part. Cell cycle time went from 45 s to 12 s after deployment.</li><li>Designed an inspection cell in C and C++ that checks every board before conformal coating, with one worker thread per board so motion and vision overlap across a pallet.</li><li>Raised coating throughput about 65%, worked out from boards in process, with a two-stage conveyor on a 32-bit controller running custom Marlin firmware.</li><li>Took an epoxy dispensing cell from concept through commissioning and operator training. It replaced a hand-gun station and freed up a dedicated operator.</li><li>Integrated the safety and I/O on every cell, with fault recovery, startup self-tests and work instructions so operators run them on their own.</li></ul><p class="see"><a href="projects.html#barcode-linking-robotic-cell">Robot vision cells</a> <a href="projects.html#pre-coat-inspection-cell">Inspection cell</a> <a href="projects.html#epoxy-dispensing-cell">Dispensing cell</a></p></div>
     </li>
     <li class="panel">
       <figure class="shot"><img src="assets/work/trail.webp" width="1200" height="750" alt="A gravel trail through grass, with the ground a robot can drive on colored green" loading="lazy"><figcaption>Simulation</figcaption></figure>
@@ -71,10 +72,10 @@
 <section class="band" id="skills"><div class="wrap">
   <div class="intro rise"><h2>What I work with</h2></div>
   <div class="skills">
-    <div class="panel"><h3>Perception and vision</h3><p>OpenCV, camera calibration, pose estimation, object detection, stereo and 3D vision, image processing, GTSAM</p><p class="see"><a href="projects.html#pc-recon">3D reconstruction</a> <a href="projects.html#ar-tool">Augmented reality tool</a> <a href="projects.html#terrain-perception">Drivable ground</a></p></div>
+    <div class="panel"><h3>Perception and vision</h3><p>OpenCV, camera calibration, pose estimation, object detection, stereo and 3D vision, image processing, GTSAM</p><p class="see"><a href="projects.html#atreus">Atreus</a> <a href="projects.html#pc-recon">3D reconstruction</a> <a href="projects.html#ar-tool">Augmented reality tool</a> <a href="projects.html#terrain-perception">Drivable ground</a></p></div>
     <div class="panel"><h3>Navigation and estimation</h3><p>SLAM, localization, mapping, sensor fusion, EKF and Kalman filtering, costmaps, DWA, A*, sim-to-real</p><p class="see"><a href="projects.html#warehouse-slam-nav">Warehouse mapping</a> <a href="projects.html#outdoor-amr">Outdoor robot</a> <a href="projects.html#gps-imu-kf">GPS and IMU fusion</a></p></div>
-    <div class="panel"><h3>Languages and frameworks</h3><p>Python, C++, C, MATLAB, Linux, Git, ROS, ROS 2, Gazebo, RViz, MoveIt2, Nav2, AMCL, Cartographer</p><p class="see"><a href="projects.html#stretch">Household robot</a> <a href="projects.html#barcode-linking-robotic-cell">Barcode cells</a></p></div>
-    <div class="panel"><h3>Machine learning</h3><p>PyTorch, TensorFlow, Keras, CNNs, transfer learning</p><p class="see"><a href="projects.html#gesture-cnn">Hand gestures</a> <a href="projects.html#cnn-car">Self-driving</a> <a href="projects.html#deep-recognition">Digits</a></p></div>
+    <div class="panel"><h3>Languages and frameworks</h3><p>Python, C++, C, MATLAB, Linux, Git, ROS, ROS 2, Gazebo, RViz, MoveIt2, Nav2, AMCL, Cartographer</p><p class="see"><a href="projects.html#stretch">Household robot</a> <a href="projects.html#barcode-linking-robotic-cell">Robot vision cells</a></p></div>
+    <div class="panel"><h3>Machine learning</h3><p>PyTorch, TensorFlow, Keras, CNNs, transfer learning</p><p class="see"><a href="projects.html#atreus">Atreus</a> <a href="projects.html#gesture-cnn">Hand gestures</a> <a href="projects.html#cnn-car">Self-driving</a> <a href="projects.html#deep-recognition">Digits</a></p></div>
     <div class="panel"><h3>Hardware and embedded</h3><p>LiDAR, IMU, GPS, cameras, Jetson Nano, Raspberry Pi, ESP32, Marlin firmware, G-code, GPIO</p><p class="see"><a href="projects.html#outdoor-amr">Outdoor robot</a> <a href="projects.html#conveyor-throughput-platform">Conveyor control</a></p></div>
     <div class="panel"><h3>Manufacturing</h3><p>6-DOF industrial arms, operator screens, MES, SMEMA, machine vision, traceability, SolidWorks, Inventor, AutoCAD</p><p class="see"><a href="projects.html#pre-coat-inspection-cell">Inspection cell</a> <a href="projects.html#safety-io-validation">Safety and I/O</a></p></div>
   </div>
@@ -82,10 +83,12 @@
 <section class="band" id="contact">
   <div class="wrap talk rise">
     <h2>Need a robot that knows where it is?</h2>
-    <p class="lead">The work I want next is perception and SLAM. I'm in Huntsville, Alabama, and open to moving anywhere in the US.</p>
-    <a class="mail" href="mailto:ping2sujai@gmail.com">ping2sujai@gmail.com</a>
+    <p class="lead">The work I want next is perception and SLAM. I'm in Huntsville, Alabama, and open to moving anywhere in the US. Email me in one tap, or pick a time for a call.</p>
+    <a class="mail" href="mailto:ping2sujai@gmail.com?subject=Robotics%20role&amp;body=Hi%20Sujai%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.%0A%0ACompany%3A%0ARole%3A%0AGood%20times%20to%20call%3A%0A">ping2sujai@gmail.com</a>
     <div class="row">
-      <a class="btn" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
+      <a class="btn" href="contact.html#call">Book a call</a>
+      <button class="btn line" type="button" data-copy="ping2sujai@gmail.com">Copy email</button>
+      <a class="btn line" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
       <a class="btn line" href="https://github.com/Sujai-Rajan">GitHub</a>
       <a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>

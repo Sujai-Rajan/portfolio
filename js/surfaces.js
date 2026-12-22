@@ -1,4 +1,4 @@
-// Textures shared by the scenes. All of them were generated for this site.
+// Textures shared by the scenes, made for this site.
 import * as THREE from '../vendor/three.module.min.js';
 
 const REPEAT = { oak: 1.44, cloth: 0.5, plaster: 2.4, concrete: 4, card: 0.6 }; // metres per tile

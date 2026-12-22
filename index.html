@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sujai Rajan, Robotics Engineer: perception, SLAM and robots in production</title>
-<meta name="description" content="Robotics engineer working on perception, SLAM and vision-guided robots. Send a robot through a house it can only see with its sensors, close a SLAM loop and run a bundle adjustment, all in the browser.">
+<meta name="description" content="Robotics engineer working on perception, SLAM and robot vision. Ruin a photo and watch a reader recover the code in it, drive a robot that maps as it goes, and run a bundle adjustment, all in the browser.">
 <meta name="author" content="Sujai Rajan">
 <meta name="theme-color" content="#050806">
 <link rel="canonical" href="https://sujai-rajan.github.io/portfolio/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sujai Rajan, Robotics Engineer">
 <meta property="og:title" content="Sujai Rajan, Robotics Engineer: perception, SLAM and robots in production">
-<meta property="og:description" content="Robotics engineer working on perception, SLAM and vision-guided robots. Send a robot through a house it can only see with its sensors, close a SLAM loop and run a bundle adjustment, all in the browser.">
+<meta property="og:description" content="Robotics engineer working on perception, SLAM and robot vision. Ruin a photo and watch a reader recover the code in it, drive a robot that maps as it goes, and run a bundle adjustment, all in the browser.">
 <meta property="og:url" content="https://sujai-rajan.github.io/portfolio/">
 <meta property="og:image" content="https://sujai-rajan.github.io/portfolio/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -32,8 +32,8 @@
   <a class="me" href="index.html">Sujai Rajan</a>
   <a href="projects.html">Projects</a>
   <a href="about.html">Experience</a>
-  <a href="contact.html">Contact</a>
-  <a class="cv" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="res" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="cv" href="contact.html">Contact</a>
 </header>
 <main id="main">
 <div class="track">
@@ -45,27 +45,117 @@
       <h1>Sujai Rajan</h1>
       <p>Robotics engineer. I build robots that can see, work out where they are, and hold up outside the lab.</p>
       <p class="steps">SIM &gt; BUILD &gt; DEBUG &gt; DEPLOY</p>
-      <div class="row"><a class="btn" href="#results">See the work</a><a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+      <div class="row"><a class="btn" href="#results">See the work</a><a class="btn line" href="mailto:ping2sujai@gmail.com?subject=Robotics%20role&amp;body=Hi%20Sujai%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.%0A%0ACompany%3A%0ARole%3A%0AGood%20times%20to%20call%3A%0A">Email me</a><a class="btn line" href="contact.html#call">Book a call</a></div>
+      <p class="now">Robotics Engineer at Futaba, with five cells in production. Open to moving anywhere in the US.</p>
     </div>
     <div class="feed"><div class="frame"><canvas aria-hidden="true"></canvas><svg aria-hidden="true"></svg></div><p>Simulation. This is what its head camera sees. Point to aim it, click the floor to send it there.</p></div>
     <div class="over"><h2>It started in the dark. Its sensors drew all of this.</h2></div>
   </section>
 </div>
 
-<section class="say-it"><p>A robot is only as good as its idea of where it is and what is in front of it. That is the part I like building, from the simulation to the robot that has to run on Monday morning.</p></section>
-
-<section class="band" id="results" style="padding-top:0">
+<section class="band" id="results">
   <div class="wrap">
+    <h2 class="hide">Results</h2>
     <ul class="nums">
-      <li class="panel rise"><b>10-30° <small>to about</small> 2°</b><span>Heading error on an outdoor mobile robot, after I calibrated its compass and fused the sensors.</span></li>
-      <li class="panel rise"><b>93%</b><span>Less reprojection error in my 3D reconstruction pipeline after bundle adjustment.</span></li>
-      <li class="panel rise"><b>13 of 15</b><span>Live delivery runs finished by a home robot that started in simulation.</span></li>
-      <li class="panel rise"><b>45 <small>to</small> 12 s</b><span>Cycle time of my robot vision cells after I got them running in production. Measured.</span></li>
-      <li class="panel rise"><b>5 cells</b><span>Robot and vision cells I built that run in production today.</span></li>
+      <li class="panel rise"><b>123 <small>of</small> 124</b><span>Photos the previous in-house reader could not read, now read by <a href="#atreus">Atreus</a>, the vision project I'm working on.</span></li>
+      <li class="panel rise"><b>45 <small>to</small> 12 s</b><span>Cycle time of my <a href="#production">robot vision cells</a> at Futaba after I got them running in production. Measured.</span></li>
+      <li class="panel rise"><b>10-30° <small>to about</small> 2°</b><span>Heading error on an <a href="#outdoor">outdoor mobile robot</a>, after I calibrated its compass and fused the sensors.</span></li>
+      <li class="panel rise"><b>93%</b><span>Less reprojection error in my <a href="#sfm">3D reconstruction</a> pipeline after bundle adjustment.</span></li>
+      <li class="panel rise"><b>13 <small>of</small> 15</b><span>Live delivery runs finished by a <a href="#stretch">home robot</a> that started in simulation.</span></li>
     </ul>
+    <nav class="finder rise" aria-labelledby="finder">
+      <h3 id="finder">Hiring for something specific?</h3>
+      <ul>
+        <li><a href="#atreus"><b>Computer vision and deep learning</b><span>Finding, restoring and reading damaged codes</span></a></li>
+        <li><a href="#production"><b>Robots in production</b><span>Five cells running today, two of them robot vision</span></a></li>
+        <li><a href="#slam"><b>SLAM and navigation</b><span>Warehouse maps with 2D LiDAR and Cartographer</span></a></li>
+        <li><a href="#sfm"><b>3D vision and calibration</b><span>Bundle adjustment in GTSAM, cameras to 0.14 px</span></a></li>
+        <li><a href="#outdoor"><b>Localization and sensor fusion</b><span>EKF over IMU, LiDAR and GPS on a Jetson</span></a></li>
+        <li><a href="#stretch"><b>Manipulation</b><span>Find, grasp and deliver on a Stretch RE2</span></a></li>
+      </ul>
+    </nav>
   </div>
 </section>
-
+<section class="band" id="atreus">
+  <div class="wrap">
+    <div class="intro rise">
+      <h2>Ruin the photo. See if it still reads.</h2>
+      <p class="lead">Atreus is what I'm building now. It finds a 3 mm code in a camera photo and reads the serial number, even when the photo is dark, blurred or taken at an angle. Pick some damage and try it.</p>
+    </div>
+    <div class="panel bench grow">
+      <div class="see-it">
+        <figure class="cam"><canvas data-photo role="img" aria-label="A machined metal part with a small square code on a white sticker, as a camera sees it. The damage you pick is added to this picture."></canvas><figcaption>Simulation</figcaption></figure>
+        <div class="got">
+          <div><p class="big" data-digits>&nbsp;</p><p class="say" data-say></p></div>
+          <div class="tiles">
+            <figure><canvas data-flat width="160" height="160" aria-hidden="true"></canvas><figcaption>Found</figcaption></figure>
+            <figure><canvas data-clean width="160" height="160" aria-hidden="true"></canvas><figcaption>Restored</figcaption></figure>
+            <figure><canvas data-code width="160" height="160" aria-hidden="true"></canvas><figcaption>Redrawn</figcaption></figure>
+          </div>
+        </div>
+        <div class="set">
+          <label class="own">Your own 10 digits <input name="serial" inputmode="numeric" autocomplete="off" maxlength="10" size="11"></label>
+          <label class="tick"><input type="checkbox" name="restore" checked> Undo blur</label>
+        </div>
+      </div>
+      <div class="grid">
+        <table>
+          <caption>What the full reader managed on 200 production photos, at each strength. Pick one to try it on the photo. Arrow keys work too.</caption>
+          <thead><tr><th scope="col">Damage</th><th scope="col">Mild</th><th scope="col">Medium</th><th scope="col">Strong</th><th scope="col">Extreme</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Sensor noise</th><td><button type="button" class="t5" data-kind="noise" data-level="0" aria-pressed="false" tabindex="0" aria-label="Sensor noise, σ 5: 100% read"><b>100%</b><span>σ 5</span></button></td><td><button type="button" class="t5" data-kind="noise" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Sensor noise, σ 10: 100% read"><b>100%</b><span>σ 10</span></button></td><td><button type="button" class="t5" data-kind="noise" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Sensor noise, σ 20: 100% read"><b>100%</b><span>σ 20</span></button></td><td><button type="button" class="t5" data-kind="noise" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Sensor noise, σ 35: 100% read"><b>100%</b><span>σ 35</span></button></td></tr>
+          <tr><th scope="row">Dim light</th><td><button type="button" class="t5" data-kind="dim" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Dim light, ×0.6: 100% read"><b>100%</b><span>×0.6</span></button></td><td><button type="button" class="t5" data-kind="dim" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Dim light, ×0.4: 100% read"><b>100%</b><span>×0.4</span></button></td><td><button type="button" class="t5" data-kind="dim" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Dim light, ×0.25: 100% read"><b>100%</b><span>×0.25</span></button></td><td><button type="button" class="t5" data-kind="dim" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Dim light, ×0.15: 100% read"><b>100%</b><span>×0.15</span></button></td></tr>
+          <tr><th scope="row">Low contrast</th><td><button type="button" class="t5" data-kind="flat" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Low contrast, ×0.6: 100% read"><b>100%</b><span>×0.6</span></button></td><td><button type="button" class="t5" data-kind="flat" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Low contrast, ×0.4: 100% read"><b>100%</b><span>×0.4</span></button></td><td><button type="button" class="t5" data-kind="flat" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Low contrast, ×0.25: 100% read"><b>100%</b><span>×0.25</span></button></td><td><button type="button" class="t5" data-kind="flat" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Low contrast, ×0.15: 100% read"><b>100%</b><span>×0.15</span></button></td></tr>
+          <tr><th scope="row">Compression</th><td><button type="button" class="t5" data-kind="jpeg" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Compression, JPEG 50: 100% read"><b>100%</b><span>JPEG 50</span></button></td><td><button type="button" class="t5" data-kind="jpeg" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Compression, JPEG 30: 100% read"><b>100%</b><span>JPEG 30</span></button></td><td><button type="button" class="t5" data-kind="jpeg" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Compression, JPEG 15: 100% read"><b>100%</b><span>JPEG 15</span></button></td><td><button type="button" class="t5" data-kind="jpeg" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Compression, JPEG 8: 100% read"><b>100%</b><span>JPEG 8</span></button></td></tr>
+          <tr><th scope="row">Rotation</th><td><button type="button" class="t5" data-kind="turn" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Rotation, 15°: 100% read"><b>100%</b><span>15°</span></button></td><td><button type="button" class="t5" data-kind="turn" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Rotation, 45°: 100% read"><b>100%</b><span>45°</span></button></td><td><button type="button" class="t5" data-kind="turn" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Rotation, 90°: 100% read"><b>100%</b><span>90°</span></button></td><td><button type="button" class="t5" data-kind="turn" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Rotation, 135°: 100% read"><b>100%</b><span>135°</span></button></td></tr>
+          <tr><th scope="row">Camera tilt</th><td><button type="button" class="t5" data-kind="tilt" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 90%: 100% read"><b>100%</b><span>to 90%</span></button></td><td><button type="button" class="t5" data-kind="tilt" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 80%: 100% read"><b>100%</b><span>to 80%</span></button></td><td><button type="button" class="t5" data-kind="tilt" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 65%: 100% read"><b>100%</b><span>to 65%</span></button></td><td><button type="button" class="t4" data-kind="tilt" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 50%: 98% read"><b>98%</b><span>to 50%</span></button></td></tr>
+          <tr><th scope="row">Low resolution</th><td><button type="button" class="t5" data-kind="small" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 75%: 100% read"><b>100%</b><span>75%</span></button></td><td><button type="button" class="t5" data-kind="small" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 50%: 100% read"><b>100%</b><span>50%</span></button></td><td><button type="button" class="t5" data-kind="small" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 35%: 100% read"><b>100%</b><span>35%</span></button></td><td><button type="button" class="t2" data-kind="small" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 25%: 44% read"><b>44%</b><span>25%</span></button></td></tr>
+          <tr><th scope="row">Out of focus</th><td><button type="button" class="t5" data-kind="focus" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 1 px: 100% read"><b>100%</b><span>σ 1 px</span></button></td><td><button type="button" class="t4" data-kind="focus" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 2 px: 99% read"><b>99%</b><span>σ 2 px</span></button></td><td><button type="button" class="t3" data-kind="focus" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 3 px: 78% read"><b>78%</b><span>σ 3 px</span></button></td><td><button type="button" class="t1" data-kind="focus" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 4 px: 14% read"><b>14%</b><span>σ 4 px</span></button></td></tr>
+          <tr><th scope="row">Too bright</th><td><button type="button" class="t5" data-kind="bright" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×1.3: 100% read"><b>100%</b><span>×1.3</span></button></td><td><button type="button" class="t3" data-kind="bright" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×1.6: 86% read"><b>86%</b><span>×1.6</span></button></td><td><button type="button" class="t2" data-kind="bright" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×2: 42% read"><b>42%</b><span>×2</span></button></td><td><button type="button" class="t1" data-kind="bright" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×2.5: 25% read"><b>25%</b><span>×2.5</span></button></td></tr>
+          <tr><th scope="row">Glare</th><td><button type="button" class="t4" data-kind="glare" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Glare, +60: 99.5% read"><b>99.5%</b><span>+60</span></button></td><td><button type="button" class="t4" data-kind="glare" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Glare, +120: 93% read"><b>93%</b><span>+120</span></button></td><td><button type="button" class="t2" data-kind="glare" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Glare, +180: 48% read"><b>48%</b><span>+180</span></button></td><td><button type="button" class="t0" data-kind="glare" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Glare, +255: 1% read"><b>1%</b><span>+255</span></button></td></tr>
+          <tr><th scope="row">Motion blur</th><td><button type="button" class="t5" data-kind="motion" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 5 px: 100% read"><b>100%</b><span>5 px</span></button></td><td><button type="button" class="t4" data-kind="motion" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 9 px: 92% read"><b>92%</b><span>9 px</span></button></td><td><button type="button" class="t1" data-kind="motion" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 15 px: 15% read"><b>15%</b><span>15 px</span></button></td><td><button type="button" class="t0" data-kind="motion" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 21 px: 0% read"><b>0%</b><span>21 px</span></button></td></tr>
+          </tbody>
+        </table>
+        <div class="row"><p class="note" data-real></p><button class="btn line" type="button" data-none>Remove the damage</button></div>
+      </div>
+    </div>
+    <p class="note under">Simulation. The part, the photo and the serial are made up. A small reader without any neural networks runs live in your browser, so it can differ from the table. The table is the full reader on real production photos.</p>
+    <div class="proof">
+      <div class="panel parts rise">
+        <h3>What each part adds</h3>
+        <p class="note">124 photos the previous in-house reader could not read, kept out of training. That reader had already replaced a top commercial SDK.</p>
+        <ol>
+          <li style="--n:73"><span>Classical reader</span><i></i><b>73</b></li>
+          <li style="--n:89"><span>+ network that finds the sticker</span><i></i><b>89</b></li>
+          <li style="--n:122"><span>+ network that restores the picture</span><i></i><b>122</b></li>
+          <li style="--n:123"><span>+ network that reads each module</span><i></i><b>123</b></li>
+        </ol>
+      </div>
+      <div class="panel rise"><b class="big">0 wrong</b><p>In 9,000 tries, 8,800 of them on photos I damaged on purpose, it never returned a wrong serial. When it can't read one it says so.</p></div>
+      <div class="panel rise"><b class="big">47 ms</b><p>Median time from photo to serial on a laptop GPU. 95% of reads finish within 60 ms.</p></div>
+    </div>
+    <div class="real">
+      <div><h3>Finished</h3><p>All four parts work together, and the stress test runs 200 production photos through 11 kinds of damage at four strengths.</p></div>
+      <div><h3>Still to do</h3><p>The final test. I chose the settings while looking at these same 200 photos, so new ones should do slightly worse. A separate set is locked away for one last run.</p></div>
+      <div><h3>Next</h3><p>Getting it onto the small computers that sit beside a robot, then a demo with one.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="production">
+  <div class="wrap">
+    <div class="panel film grow">
+      <div class="words">
+        <h2>Robots that see, and work every day</h2>
+        <p class="lead">At Futaba I own three production systems, five cells in all. Operators run them without me standing there.</p>
+        <p>Two are robot vision cells. A 6-DOF arm carries a camera on its wrist, moves it to each view, and reads what it sees in Python, ROS 2 and OpenCV. Motion, capture and reading run on separate threads, which helped bring the cycle from 45 s down to 12 s.</p>
+        <p>I set exposure and gain at the sensor first, because light on a factory floor changes all day. I also built a C++ vision inspection system and a robotic dispensing cell, from the idea through operator training.</p>
+        <p><a href="projects.html#barcode-linking-robotic-cell">How the vision cells work</a></p>
+      </div>
+      <video src="assets/media/cell.mp4" poster="assets/media/cell.jpg" width="720" height="648" muted loop playsinline preload="none" aria-label="Walking past a robot vision cell: an arm hangs upside down inside a black enclosure lit by white light bars"></video>
+    </div>
+  </div>
+</section>
+<section class="say-it"><p>A robot is only as good as its idea of where it is and what is in front of it. That is the part I like building, from the simulation to the robot that has to run on Monday morning.</p></section>
 <section class="band" id="slam">
   <div class="wrap">
     <div class="intro rise">
@@ -91,7 +181,6 @@
     </div>
   </div>
 </section>
-
 <section class="band" id="sfm">
   <div class="wrap">
     <div class="intro rise">
@@ -115,7 +204,6 @@
     </div>
   </div>
 </section>
-
 <section class="band" id="pose">
   <div class="wrap">
     <div class="intro rise">
@@ -144,7 +232,6 @@
     </div>
   </div>
 </section>
-
 <section class="band" id="outdoor">
   <div class="wrap">
     <div class="intro rise">
@@ -168,7 +255,6 @@
     </div>
   </div>
 </section>
-
 <section class="band" id="stretch">
   <div class="wrap">
     <div class="panel film grow">
@@ -183,22 +269,6 @@
     </div>
   </div>
 </section>
-
-<section class="band" id="production">
-  <div class="wrap">
-    <div class="panel film grow">
-      <div class="words">
-        <h2>Robots that have to work every day</h2>
-        <p class="lead">At Futaba I own three production systems, five cells in all. Operators run them without me standing there.</p>
-        <p>Two are robot vision cells: a 6-DOF arm with a camera on its wrist, in Python, ROS 2 and OpenCV. Motion, capture and image reading run on separate threads, which helped bring the cycle from 45 s down to 12 s.</p>
-        <p>I also built a C++ vision inspection system and a robotic dispensing cell, from the idea through operator training.</p>
-        <p><a href="projects.html">Details on the projects page</a></p>
-      </div>
-      <video src="assets/media/cell.mp4" poster="assets/media/cell.jpg" width="720" height="648" muted loop playsinline preload="none" aria-label="Walking past a robot vision cell: an arm hangs upside down inside a black enclosure lit by white light bars"></video>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="more">
   <div class="wrap">
     <div class="intro rise"><h2>More perception, and some control</h2><p class="lead">From my master's in robotics at Northeastern. <a href="projects.html" style="color:var(--text)">See all the projects</a></p></div>
@@ -212,7 +282,6 @@
     </ul>
   </div>
 </section>
-
 <section class="band" id="experience">
   <div class="wrap">
     <div class="intro rise"><h2>Where I've worked</h2><p class="lead">Turning ideas into reality, in production, outdoors and in warehouses. <a href="about.html" style="color:var(--text)">Read the full version</a></p></div>
@@ -225,14 +294,15 @@
     </ol>
   </div>
 </section>
-
 <section class="band" id="contact">
   <div class="wrap talk rise">
     <h2>Need a robot that knows where it is?</h2>
-    <p class="lead">The work I want next is perception and SLAM. I'm in Huntsville, Alabama, and open to moving anywhere in the US.</p>
-    <a class="mail" href="mailto:ping2sujai@gmail.com">ping2sujai@gmail.com</a>
+    <p class="lead">The work I want next is perception and SLAM. I'm in Huntsville, Alabama, and open to moving anywhere in the US. Email me in one tap, or pick a time for a call.</p>
+    <a class="mail" href="mailto:ping2sujai@gmail.com?subject=Robotics%20role&amp;body=Hi%20Sujai%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.%0A%0ACompany%3A%0ARole%3A%0AGood%20times%20to%20call%3A%0A">ping2sujai@gmail.com</a>
     <div class="row">
-      <a class="btn" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
+      <a class="btn" href="contact.html#call">Book a call</a>
+      <button class="btn line" type="button" data-copy="ping2sujai@gmail.com">Copy email</button>
+      <a class="btn line" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
       <a class="btn line" href="https://github.com/Sujai-Rajan">GitHub</a>
       <a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>

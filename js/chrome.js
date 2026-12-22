@@ -1,4 +1,6 @@
 // Shared by every page: the header, the light that follows the pointer over a panel, and the clips.
+import './track.js';
+
 const top = document.querySelector('.top');
 const bar = () => top.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', bar, { passive: true });
@@ -21,3 +23,18 @@ for (const v of document.querySelectorAll('video')) {
   }
   new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch((err) => { if (err.name === 'NotAllowedError') v.controls = true; }) : v.pause())).observe(v);
 }
+
+// Copying the address is quicker than a mail program opening by surprise.
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest?.('[data-copy]');
+  if (!b) return;
+  const was = b.textContent;
+  try {
+    await navigator.clipboard.writeText(b.dataset.copy);
+    b.textContent = 'Copied';
+  } catch {
+    location.href = `mailto:${b.dataset.copy}`;
+    return;
+  }
+  setTimeout(() => { b.textContent = was; }, 1800);
+});

@@ -29,7 +29,7 @@ export async function createHome({ canvas, hero, feed, still = false }) {
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3).setUsage(THREE.DynamicDrawUsage));
   geo.setAttribute('born', new THREE.BufferAttribute(born, 1).setUsage(THREE.DynamicDrawUsage));
   geo.setDrawRange(0, 0);
-  // A new point glows the green of a night-vision picture, then settles to the
+  // A new point glows green, then settles to the
   // colour the camera saw there.
   const dots = new THREE.ShaderMaterial({
     uniforms: { now: { value: 0 }, size: { value: 1 }, most: { value: 12 } },

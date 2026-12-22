@@ -127,7 +127,7 @@ export function fusion(root) {
     k = 0;
   });
 
-  // the ground, as a drone would photograph it. It was generated for this page.
+  // the ground from above, made for this page
   const land = new Image();
   land.src = new URL('../assets/tex/field.webp', import.meta.url);
   const terrain = (s) => {

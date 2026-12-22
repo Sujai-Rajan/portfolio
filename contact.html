@@ -29,8 +29,8 @@
   <a class="me" href="index.html">Sujai Rajan</a>
   <a href="projects.html">Projects</a>
   <a href="about.html">Experience</a>
-  <a href="contact.html" aria-current="page">Contact</a>
-  <a class="cv" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="res" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="cv" href="contact.html" aria-current="page">Contact</a>
 </header>
 <main id="main">
 <section class="page scene" id="uplink">
@@ -38,18 +38,34 @@
   <small class="tag">Background: simulation</small>
   <div class="wrap talk rise">
     <h1>Need a robot that knows where it is?</h1>
-    <p class="lead">The work I want next is perception and SLAM. I'm in Huntsville, Alabama, and open to moving anywhere in the US.</p>
-    <a class="mail" href="mailto:ping2sujai@gmail.com">ping2sujai@gmail.com</a>
+    <p class="lead">The work I want next is perception and SLAM. I'm in Huntsville, Alabama, and open to moving anywhere in the US. Email me in one tap, or pick a time for a call.</p>
+    <a class="mail" href="mailto:ping2sujai@gmail.com?subject=Robotics%20role&amp;body=Hi%20Sujai%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.%0A%0ACompany%3A%0ARole%3A%0AGood%20times%20to%20call%3A%0A">ping2sujai@gmail.com</a>
     <div class="row">
-      <a class="btn" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
+      <a class="btn" href="#call">Book a call</a>
+      <button class="btn line" type="button" data-copy="ping2sujai@gmail.com">Copy email</button>
+      <a class="btn line" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
       <a class="btn line" href="https://github.com/Sujai-Rajan">GitHub</a>
       <a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
   </div>
 </section>
+<section class="band" id="call"><div class="wrap">
+  <div class="intro rise"><h2>Pick a time for a call</h2><p class="lead">Half an hour, by phone or video. Your request stays pending until I accept it.</p></div>
+  <form class="panel book" id="book">
+    <fieldset><legend>Day</legend><div class="chips" data-days></div></fieldset>
+    <fieldset><legend>Time <small data-zone></small></legend><div class="chips" data-times></div></fieldset>
+    <div class="ask">
+      <div aria-live="polite"><p class="picked" data-picked></p><p class="wait"><i></i>Pending until I accept</p></div>
+      <div class="row"><a class="btn" data-google target="_blank" rel="noopener">Request in Google Calendar</a><a class="btn line" data-outlook target="_blank" rel="noopener">Outlook</a><a class="btn line" data-email>Email</a></div>
+      <p class="note">This opens an invite to me in your own calendar, ready to send. Add a phone number or video link before you send it. Nothing is stored by this page.</p>
+    </div>
+    <noscript><p class="note">Picking a time needs JavaScript. An email with a few times that suit you works just as well.</p></noscript>
+  </form>
+</div></section>
 <section class="band"><div class="wrap">
   <div class="intro rise"><h2>What I can help with</h2></div>
-  <ul class="list">
+  <ul class="list two">
+    <li><a class="panel rise" href="projects.html#atreus"><figure class="shot"><img src="assets/work/atreus.webp" width="1200" height="750" alt="" loading="lazy"><figcaption>Simulation</figcaption></figure><div><b>Vision that holds up</b><span>Finding and reading things in photos that are dark, blurred or washed out, with networks where the classical tools stop.</span></div></a></li>
     <li><a class="panel rise" href="projects.html#warehouse-slam-nav"><figure class="shot"><img src="assets/work/warehouse.webp" width="1200" height="750" alt="" loading="lazy"><figcaption>Simulation</figcaption></figure><div><b>SLAM and localization</b><span>Mapping with LiDAR, fusing IMU, GPS and wheel odometry, and finding the drift when the map bends.</span></div></a></li>
     <li><a class="panel rise" href="projects.html#pc-recon"><figure class="shot"><img src="assets/work/villa.webp" width="1200" height="750" alt="" loading="lazy"><figcaption>Demo on sample photos</figcaption></figure><div><b>Camera perception</b><span>Calibration, pose estimation, 3D reconstruction and segmentation that runs on a small onboard computer.</span></div></a></li>
     <li><a class="panel rise" href="projects.html#stretch"><figure class="shot"><img src="assets/media/stretch.jpg" width="720" height="560" alt="" loading="lazy"><figcaption>Real footage</figcaption></figure><div><b>Getting it onto the robot</b><span>Sensor bring-up, ROS 2, time sync, field testing, and staying until other people can run it.</span></div></a></li>
