@@ -16,7 +16,7 @@ const book = document.querySelector('#book');
 const part = (q) => book.querySelector(q);
 const say = (d, o, timeZone) => new Intl.DateTimeFormat('en-US', { ...o, timeZone }).format(d);
 
-// the moment when clocks in Huntsville show this time
+// the moment when clocks in US Central time show this time
 function central(y, m, d, minutes) {
   const guess = Date.UTC(y, m, d, 0, minutes);
   const f = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
@@ -46,6 +46,7 @@ function pick() {
   const to = new Date(+from + MINUTES * 6e4);
   const when = say(from, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   part('[data-picked]').textContent = when;
+  const zoned = say(from, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
   const title = 'Call with Sujai Rajan about a robotics role';
   const notes = 'Pending until Sujai accepts.\n\nCompany and role:\nPhone number or video link:';
   const url = (base, q) => `${base}?${Object.entries(q).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
@@ -53,8 +54,8 @@ function pick() {
   part('[data-google]').href = url('https://calendar.google.com/calendar/render', { action: 'TEMPLATE', text: title, dates: `${flat(from)}/${flat(to)}`, details: notes, add: 'ping2sujai@gmail.com' });
   part('[data-outlook]').href = url('https://outlook.office.com/calendar/0/deeplink/compose', { path: '/calendar/action/compose', rru: 'addevent', subject: title, startdt: from.toISOString(), enddt: to.toISOString(), body: notes, to: 'ping2sujai@gmail.com' });
   part('[data-email]').href = url('mailto:ping2sujai@gmail.com', {
-    subject: `Call request: ${say(from, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }, HOME)}`,
-    body: `Hi Sujai,\n\nCan we talk on ${when} (${say(from, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }, HOME)} your time)?\n\nCompany and role:\nPhone number or video link:\n`,
+    subject: `Call request: ${say(from, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}`,
+    body: `Hi Sujai,\n\nCan we talk on ${zoned}?\n\nCompany and role:\nPhone number or video link:\n`,
   });
 }
 book.addEventListener('change', pick);
