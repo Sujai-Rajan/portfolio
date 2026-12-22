@@ -59,6 +59,7 @@ export async function slam(root) {
   const canvas = root.querySelector('[data-map]');
   const real = await createWarehouse(root.querySelector('[data-real]'), { WORLD, RACKS, POSTS, LOADS, CRATES, PILLARS }).catch((err) => {
     console.warn('3D warehouse unavailable', err);
+    root.querySelector('[data-real]').classList.add('still');
     return null;
   });
   const status = root.querySelector('[data-status]');
@@ -215,6 +216,7 @@ export async function slam(root) {
       est = compose(keys[keys.length - 1].pose, anim.tail);
       repaint();
       if (anim.t >= 1) anim = null;
+      readDrift();
       return;
     }
     let v = 0;
@@ -271,6 +273,10 @@ export async function slam(root) {
         if (i >= 0) close(i);
       }
     }
+    readDrift();
+  }
+
+  function readDrift() {
     const should = compose(keys[0].pose, between(keys[0].truth, truth));
     drift.textContent = `${Math.hypot(should.x - est.x, should.y - est.y).toFixed(1)} m`;
   }

@@ -131,7 +131,7 @@ export function fusion(root) {
   const land = new Image();
   land.src = new URL('../assets/tex/field.webp', import.meta.url);
   const terrain = (s) => {
-    aspect = s.w / s.h;
+    if (s.w && s.h) aspect = s.w / s.h;
   };
   function ground(g, s) {
     if (!land.naturalWidth) return;

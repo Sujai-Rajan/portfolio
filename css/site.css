@@ -157,6 +157,7 @@ p { max-width: 60ch; text-wrap: pretty; }
 .nums li { grid-column: span 2; padding: clamp(24px, 2.8vw, 42px); display: flex; flex-direction: column; justify-content: space-between; gap: clamp(28px, 4vw, 64px); }
 .nums li:nth-child(-n+2) { grid-column: span 3; }
 .nums b { display: block; font-size: clamp(2.7rem, 7.2vw, 7rem); font-weight: 650; font-stretch: 106%; letter-spacing: -.055em; line-height: .92; white-space: nowrap; }
+.nums li:first-child b { font-size: clamp(2.4rem, 5.5vw, 5.5rem); line-height: 1.17; }
 .nums li:nth-child(n+3) b { font-size: clamp(2.7rem, 4.7vw, 4.6rem); }
 .nums small { font-size: .42em; letter-spacing: -.02em; font-weight: 550; color: var(--soft); }
 .nums span { color: var(--soft); max-width: 26em; }
@@ -183,6 +184,15 @@ p { max-width: 60ch; text-wrap: pretty; }
 #outdoor .side canvas { width: 180px; height: 180px; }
 .key { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .key i { display: inline-block; width: 26px; border-top: 3px solid; margin-right: 8px; vertical-align: middle; }
+
+/* without WebGL a picture stands in for the demo */
+.lost { display: none; padding: 20px clamp(18px, 2.4vw, 34px); }
+.lab .lost { padding: 0; }
+.nogl .lost { display: block; }
+.panel.nogl .bar, .panel.nogl .shots, .panel.nogl .side > :not(.lost) { display: none; }
+.duo canvas.still { background: url(../assets/work/warehouse.webp) center / cover; }
+.nogl .screen { background: url(../assets/work/villa.webp) center / cover; }
+.nogl [data-view=camera] { background: url(../assets/work/pose.webp) center / cover; }
 
 /* real footage */
 .film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
@@ -288,6 +298,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); padding: 26px va
 .scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
 .scene::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(closest-side, rgba(5, 8, 6, .86), rgba(5, 8, 6, .35)); }
 .scene > .wrap { position: relative; z-index: 2; }
+.scene .tag { position: absolute; right: var(--gut); bottom: 18px; z-index: 2; font-size: .8125rem; color: var(--soft); }
 .scene .lead { color: var(--text); }
 .facts { margin: 28px 0 0; display: grid; gap: 16px; }
 .facts dt { color: var(--soft); font-size: .9375rem; }
@@ -309,7 +320,8 @@ form input, form textarea { display: block; width: 100%; margin-top: 8px; font: 
 
 @media (max-width: 1000px) {
   #outdoor .rig { grid-template-columns: minmax(0, 1fr); }
-  #outdoor .side { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  #outdoor .side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  #outdoor .side figure { grid-column: 1 / -1; display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; }
   #outdoor .side canvas { width: 140px; height: 140px; }
 }
 @media (max-width: 859px) {
@@ -329,6 +341,7 @@ form input, form textarea { display: block; width: 100%; margin-top: 8px; font: 
   .feed p { display: none; }
   .nums li, .nums li:nth-child(-n+2) { grid-column: 1 / -1; }
   .nums b, .nums li:nth-child(n+3) b { font-size: clamp(3rem, 15vw, 5rem); }
+  .nums li:first-child b { font-size: clamp(2.1rem, 11.4vw, 5rem); line-height: 1; }
   .nums li { gap: 20px; }
   .jobs > li, .work .wrap, .work .wide, .work .wide:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
   .work .wide:nth-of-type(even) figure { order: 0; }
@@ -339,6 +352,7 @@ form input, form textarea { display: block; width: 100%; margin-top: 8px; font: 
   .duo canvas { height: 62vw; }
   #sfm .screen { height: 92vw; max-height: 62vh; }
   #outdoor .screen { height: min(56vh, 440px); }
+  #outdoor .side { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

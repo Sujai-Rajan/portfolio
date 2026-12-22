@@ -16,7 +16,11 @@ for (const [name, make, at] of [['slam', slam, '#slam'], ['sfm', sfm, '#sfm'], [
     io.disconnect();
     Promise.resolve().then(() => make(root)).then((d) => {
       running[name] = d;
-    }).catch((err) => console.error(name, err));
+    }).catch((err) => {
+      // no WebGL: show a picture of the demo in place of it
+      console.warn(name, err);
+      root.querySelector('.panel').classList.add('nogl');
+    });
   }, { rootMargin: '700px' });
   io.observe(root);
 }
