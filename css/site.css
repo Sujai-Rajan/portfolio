@@ -418,7 +418,7 @@ form input, form textarea { display: block; width: 100%; margin-top: 8px; font: 
   .bench .say { min-height: 3.2em; }
   .bench .tiles canvas { width: min(26vw, 110px); }
   .bench .grid { padding-inline: 12px; }
-  .bench th { font-size: .8125rem; }
+  .bench th { font-size: .8125rem; padding-right: 0; } .bench tr > :first-child { width: 28%; }
   .bench .row { flex-wrap: wrap; }
   .bench .row .note { min-height: 3em; }
   .parts li { grid-template-columns: minmax(0, 1fr) 2.4em; gap: 4px 14px; }
