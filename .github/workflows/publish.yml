@@ -1,0 +1,65 @@
+# Copies the site files from this private repo to the public "portfolio" repo.
+# The public repo always holds one commit, "Update site", so no history is shown.
+# Run it from Actions > Publish site > Run workflow.
+name: Publish site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: publish
+
+env:
+  TARGET: Sujai-Rajan/portfolio
+  BRANCH: main
+
+jobs:
+  publish:
+    # never run while this repo is still the public one
+    if: github.event.repository.private && github.repository != 'Sujai-Rajan/portfolio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the current files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work site
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" | tar xz --strip-components=1 -C work
+
+      - name: Keep only the site files
+        run: |
+          cd work
+          cp -r ./*.html robots.txt sitemap.xml css js vendor assets ../site/
+          cd ../site
+          rm -rf assets/anim assets/robots
+          touch .nojekyll
+          test -s index.html && test -s assets/Sujai_Rajan_Resume.pdf
+          if grep -rIliE 'claude\.ai|anthropic|session_[0-9a-z]{8}' .; then
+            echo "::error::The files above hold private notes, so nothing was published."
+            exit 1
+          fi
+
+      - name: Replace the public copy
+        env:
+          GH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Add a secret named PUBLISH_TOKEN first."
+            exit 1
+          fi
+          # A renamed repo redirects to itself, so check that the target really is the new repo.
+          found=$(gh api "repos/$TARGET" --jq '"\(.id) \(.full_name)"')
+          if [ "$found" = "${found#* }" ] || [ "${found%% *}" = "$GITHUB_REPOSITORY_ID" ] || [ "${found#* }" != "$TARGET" ]; then
+            echo "::error::$TARGET is not the new public repo yet, so nothing was published."
+            exit 1
+          fi
+          cd site
+          git init -q -b "$BRANCH"
+          git config user.name "Sujai Rajan"
+          git config user.email "123218539+Sujai-Rajan@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Update site"
+          git push --force "https://x-access-token:$GH_TOKEN@github.com/$TARGET.git" "HEAD:$BRANCH"
