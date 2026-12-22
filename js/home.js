@@ -1,27 +1,22 @@
 import './chrome.js';
 import { calm } from './stage.js';
-import { reader } from './reader.js';
 import { slam } from './slam.js';
 import { sfm } from './sfm.js';
+import { pose } from './pose.js';
 import { fusion } from './fusion.js';
-import { inspect } from './inspect.js';
-import { epoxy } from './epoxy.js';
 
 const $ = (q) => document.querySelector(q);
 
 // Each demo starts when it is close to the screen, and one failing can't stop the rest.
-const demos = { reader: [reader, '#reader'], slam: [slam, '#slam'], sfm: [sfm, '#sfm'], fusion: [fusion, '#outdoor'], inspect: [inspect, '#inspection'], epoxy: [epoxy, '#epoxy'] };
 const running = {};
-for (const [name, [make, at]] of Object.entries(demos)) {
+for (const [name, make, at] of [['slam', slam, '#slam'], ['sfm', sfm, '#sfm'], ['pose', pose, '#pose'], ['fusion', fusion, '#outdoor']]) {
   const root = $(at);
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    try {
-      running[name] = make(root);
-    } catch (err) {
-      console.error(name, err);
-    }
+    Promise.resolve().then(() => make(root)).then((d) => {
+      running[name] = d;
+    }).catch((err) => console.error(name, err));
   }, { rootMargin: '700px' });
   io.observe(root);
 }
@@ -34,48 +29,42 @@ for (const v of document.querySelectorAll('video')) {
   new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause())).observe(v);
 }
 
-// The bench needs WebGL. Without it the still picture stays.
+// The opening needs WebGL. Without it the still picture stays.
+const track = $('.track');
 const hero = $('.hero');
-const says = $('.feed .says');
-const links = [...document.querySelectorAll('.bench-list a')];
-const blurbs = Object.fromEntries(links.map((a) => [a.hash.slice(1), a.dataset.blurb]));
-function onRead(b) {
-  links.forEach((a) => a.classList.toggle('at', Boolean(b && b.id) && a.hash === `#${b.id}`));
-  says.replaceChildren();
-  if (b && b.stopped) {
-    const t = document.createElement('b');
-    t.textContent = 'Stopped';
-    says.append(t, 'Press the red button again to let it move.');
-  } else if (b) {
-    const t = document.createElement('b');
-    t.textContent = b.title;
-    const a = document.createElement('a');
-    a.href = `#${b.id}`;
-    a.textContent = blurbs[b.id];
-    says.append(t, a);
-  } else says.textContent = 'Looking for a code';
-}
-async function openBench() {
-  const { createBench } = await import('./bench.js');
-  await document.fonts.load('800 74px Archivo');
-  const bench = createBench({
+import('./home3d.js').then(async ({ createHome }) => {
+  running.home = await createHome({
     canvas: hero.querySelector('canvas'),
     hero,
-    feed: { frame: $('.feed .frame'), outline: $('.feed polygon') },
-    onRead,
-    onOpen: (b) => $(`#${b.id}`).scrollIntoView(),
+    feed: { frame: $('.feed .frame'), canvas: $('.feed canvas'), marks: $('.feed svg') },
     still: calm.matches,
   });
   hero.classList.add('live');
-  links.forEach((a, i) => {
-    const n = bench.boards.findIndex((b) => `#${b.id}` === a.hash);
-    a.addEventListener('pointerenter', () => bench.aim(n));
-    a.addEventListener('focus', () => bench.aim(n));
-  });
-  running.bench = bench;
-}
-openBench().catch((err) => {
-  console.warn('3D bench unavailable', err);
+  scrolled();
+}).catch((err) => {
+  console.warn('3D scene unavailable', err);
   hero.classList.add('nogl');
 });
+
+// Scroll drives two things: the climb over the map, and the sentence lighting up.
+const line = $('.say-it p');
+const words = line.textContent.trim().split(/\s+/).map((w) => {
+  const s = document.createElement('span');
+  s.textContent = w;
+  return s;
+});
+line.replaceChildren(...words.flatMap((s) => [s, ' ']));
+function scrolled() {
+  if (calm.matches) return;
+  const go = Math.min(1, Math.max(0, scrollY / (track.offsetHeight - innerHeight)));
+  hero.style.setProperty('--go', go.toFixed(4));
+  hero.classList.toggle('gone', go > 0.34);
+  running.home?.climb(go);
+  const b = line.getBoundingClientRect();
+  const t = (innerHeight * 0.86 - b.top) / (b.height + innerHeight * 0.34);
+  words.forEach((w, i) => w.style.setProperty('--lit', Math.min(1, Math.max(0, t * (words.length + 4) - i)).toFixed(2)));
+}
+addEventListener('scroll', scrolled, { passive: true });
+addEventListener('resize', scrolled);
+scrolled();
 window.demos = running;

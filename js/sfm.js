@@ -1,53 +1,17 @@
-// Structure from motion on a made-up building. The cameras and points start out
-// wrong and a real bundle adjustment, run here in the page, pulls them together.
-import { stage, noise, calm } from './stage.js';
+// Structure from motion on real photographs. Five photos of Villa del Balbianello
+// from the GTSAM example data were matched and reconstructed ahead of time. Here the
+// cameras and points are knocked out of place, and a real bundle adjustment, run in
+// the page on the 2,026 real feature matches, puts them back.
+import * as THREE from '../vendor/three.module.min.js';
+import { calm } from './stage.js';
 
-const F = 620; // focal length, pixels
-const CAMS = 9;
+const HELD = 2; // the first two cameras stay put, which fixes the frame and the scale
+const ORDER = [1, 2, 0, 3, 4];
+const from = new URL('../assets/sfm/', import.meta.url);
 
 function seeded(seed) {
   let s = seed;
   return () => ((s = (s * 16807) % 2147483647) / 2147483647);
-}
-
-function building() {
-  const r = seeded(4242);
-  const pts = [];
-  const add = (x, y, z) => pts.push([x + (r() - 0.5) * 0.015, y + (r() - 0.5) * 0.015, z + (r() - 0.5) * 0.015]);
-  const wall = (n, f) => {
-    for (let i = 0; i < n; i++) add(...f(r(), r()));
-  };
-  // main block, with windows left empty
-  const face = (n, f, bays) => {
-    let k = 0;
-    while (k < n) {
-      const u = r();
-      const v = r();
-      const a = (u * bays) % 1;
-      const b = (v * 3) % 1;
-      if (a > 0.28 && a < 0.72 && b > 0.3 && b < 0.8 && r() < 0.93) continue;
-      add(...f(u, v));
-      k++;
-    }
-  };
-  face(330, (u, v) => [-1.3 + u * 2, v * 1.5, 0.6], 5);
-  face(170, (u, v) => [0.7, v * 1.5, 0.6 - u * 1.2], 3);
-  // pitched roof
-  wall(150, (u, v) => [-1.35 + u * 2.1, 1.5 + v * 0.55, 0.65 - v * 0.65]);
-  wall(50, (u, v) => [0.72, 1.5 + v * 0.55 * u, 0.6 - 0.6 * v - (1 - v) * 0.1]);
-  // tower
-  face(150, (u, v) => [0.75 + u * 0.6, v * 2.4, 0.75], 1);
-  face(110, (u, v) => [1.35, v * 2.4, 0.75 - u * 0.6], 1);
-  wall(90, (u, v) => [1.05 + (u - 0.5) * 0.7 * (1 - v), 2.4 + v * 0.7, 0.45 + 0.35 * (1 - v)]);
-  // ground and a tree
-  wall(230, (u, v) => [-2.2 + u * 4.3, 0, 0.7 + v * 1.6]);
-  wall(90, () => {
-    const a = r() * 6.28;
-    const b = Math.acos(2 * r() - 1);
-    return [-1.75 + 0.34 * Math.sin(b) * Math.cos(a), 0.85 + 0.42 * Math.cos(b), 1.35 + 0.34 * Math.sin(b) * Math.sin(a)];
-  });
-  wall(18, (u) => [-1.75, u * 0.5, 1.35]);
-  return pts;
 }
 
 // rotation from a small-angle vector
@@ -95,44 +59,27 @@ function solveSym(A, b, n) {
   return b;
 }
 
-const RAMP = [[60, 70, 255], [0, 190, 255], [0, 230, 140], [255, 230, 0], [255, 120, 20], [255, 50, 40]];
-function height(y) {
-  const t = Math.min(0.999, Math.max(0, y / 3)) * (RAMP.length - 1);
-  const i = t | 0;
-  const f = t - i;
-  return RAMP[i].map((v, k) => Math.round(v + (RAMP[i + 1][k] - v) * f));
-}
-
-export function sfm(root) {
+export async function sfm(root) {
   const canvas = root.querySelector('canvas');
   const out = root.querySelector('[data-error]');
   const say = root.querySelector('[data-say]');
   const go = root.querySelector('[data-run]');
-  const real = building();
-  const tint = real.map((p) => `rgb(${height(p[1])})`);
+  const strip = [...root.querySelectorAll('[data-photo]')];
+  const [data, bin] = await Promise.all([
+    fetch(new URL('scene.json', from)).then((r) => r.json()),
+    fetch(new URL('cloud.bin', from)).then((r) => r.arrayBuffer()),
+  ]);
+  const F = data.f;
+  const CAMS = ORDER.length;
+  const goodCams = ORDER.map((k) => data.cams[k]);
+  const obs = ORDER.map((k) => data.obs[k]);
   let cams;
   let pts;
-  let obs;
   let startError = 0;
   let error = 0;
   let round = 0;
   let live = false;
   let wait = 0;
-  // drawn copies ease toward the solved ones
-  let shownPts;
-  let shownCams;
-  const view = { yaw: -0.5, pitch: 0.24, vy: 0.1 };
-
-  function lookAt(C, T) {
-    const f = T.map((v, i) => v - C[i]);
-    const l = Math.hypot(...f);
-    const z = f.map((v) => v / l);
-    const rx = [-z[2], 0, z[0]];
-    const m = Math.hypot(...rx);
-    const x = rx.map((v) => v / m);
-    const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
-    return { R: [...x, ...y, ...z], C: [...C] };
-  }
 
   function rms() {
     let e = 0;
@@ -148,30 +95,19 @@ export function sfm(root) {
   }
 
   function reset() {
-    const r = seeded(77);
+    const r = seeded(77 + round);
     const g = () => (r() + r() + r() - 1.5) * 1.15;
-    const truthCams = Array.from({ length: CAMS }, (_, k) => {
-      const a = -0.75 + (k / (CAMS - 1)) * 1.75;
-      return lookAt([Math.sin(a) * 4.7, 1.15 + 0.25 * Math.sin(k * 1.9), 0.4 + Math.cos(a) * 4.7], [0, 1.05, 0.3]);
-    });
-    obs = truthCams.map((c) => real.map((p, i) => {
-      const q = into(c, p);
-      return [i, (F * q[0]) / q[2] + noise() * 0.6, (F * q[1]) / q[2] + noise() * 0.6];
-    }).filter(() => r() < 0.7));
-    // the first two cameras are held, which fixes the frame and the scale
-    cams = truthCams.map((c, k) => (k < 2 ? c : {
-      R: mul(rot([g() * 0.03, g() * 0.03, g() * 0.03]), c.R),
-      C: c.C.map((v) => v + g() * 0.22),
+    cams = goodCams.map((c, k) => (k < HELD ? c : {
+      R: mul(rot([g() * 0.05, g() * 0.06, g() * 0.05]), c.R),
+      C: c.C.map((v) => v + g() * 0.42),
     }));
-    pts = real.map((p) => p.map((v) => v + g() * 0.17));
+    pts = data.points.map((p) => p.map((v) => v + g() * 0.14));
     round = 0;
-    lambda = 12; // cautious first steps, so the motion can be followed
+    lambda = 10; // cautious first steps, so the motion can be followed
     live = false;
     startError = error = rms();
-    shownPts = pts.map((p) => [...p]);
-    shownCams = cams.map((c) => ({ R: [...c.R], C: [...c.C] }));
     go.textContent = 'Run bundle adjustment';
-    say.textContent = `${CAMS} cameras and ${real.length} points, all a little wrong.`;
+    say.textContent = 'Three of the five cameras are in the wrong place, so the villa comes out in ghosts.';
     report();
   }
 
@@ -278,8 +214,8 @@ export function sfm(root) {
     say.textContent = `Round ${round}. Every camera and every point moves a little to agree with the photos.`;
     if ((!more && lambda < 1) || round > 24) {
       live = false;
-      go.textContent = 'Shake it up again';
-      say.textContent = `Settled after ${round} rounds. Error down ${Math.round((1 - error / startError) * 100)}% in this simulation.`;
+      go.textContent = 'Knock it loose again';
+      say.textContent = `Settled after ${round} rounds. The error left is ${error.toFixed(1)} px, from ${startError.toFixed(0)}.`;
     }
   }
   go.addEventListener('click', () => {
@@ -293,89 +229,197 @@ export function sfm(root) {
     go.textContent = 'Adjusting';
   });
 
+  // --- the picture --------------------------------------------------------------
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setClearColor(0x0c0e0c, 1);
+  const scene = new THREE.Scene();
+  const eye = new THREE.PerspectiveCamera(40, 1, 0.1, 120);
+  eye.up.set(0, -1, 0); // the photos' own axes: y points down
+  const load = new THREE.TextureLoader();
+  const mat = new THREE.ShaderMaterial({
+    vertexColors: true,
+    uniforms: { size: { value: 1 } },
+    vertexShader: 'uniform float size; varying vec3 c; void main() { c = color; vec4 p = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp(size / -p.z, 1.4, 9.0); gl_Position = projectionMatrix * p; }',
+    fragmentShader: 'varying vec3 c; void main() { vec2 q = gl_PointCoord - 0.5; if (dot(q, q) > 0.25) discard; gl_FragColor = vec4(c, 1.0); }',
+  });
+  const starts = [];
+  data.counts.reduce((o, n, i) => ((starts[i] = o), o + n * 9), 0);
+  const rigs = ORDER.map((k, i) => {
+    const n = data.counts[k];
+    const raw = new DataView(bin, starts[k], n * 9);
+    const p = new Float32Array(n * 3);
+    const c = new Uint8Array(n * 3);
+    for (let j = 0; j < n; j++) {
+      for (let a = 0; a < 3; a++) {
+        p[j * 3 + a] = raw.getInt16((a * n + j) * 2, true) * data.scale;
+        c[j * 3 + a] = raw.getUint8(n * 6 + a * n + j);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(c, 3, true));
+    const rig = new THREE.Group();
+    rig.matrixAutoUpdate = false;
+    const cloud = new THREE.Points(g, mat);
+    cloud.frustumCulled = false;
+    rig.add(cloud);
+    // the photo itself, sitting on the camera that took it
+    const d = 1.15;
+    const w = (640 / F) * d;
+    const h = (427 / F) * d;
+    const map = load.load(new URL(`photo-${k + 1}.webp`, from), () => paint());
+    map.colorSpace = THREE.NoColorSpace;
+    const photo = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({
+      side: THREE.DoubleSide,
+      uniforms: { map: { value: map } },
+      vertexShader: 'varying vec2 q; void main() { q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform sampler2D map; varying vec2 q; void main() { gl_FragColor = vec4(texture2D(map, q).rgb, 1.0); }',
+    }));
+    photo.rotation.x = Math.PI;
+    photo.position.z = d;
+    const corner = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]];
+    const v = [];
+    corner.forEach(([x, y], j) => {
+      const e = corner[(j + 1) % 4];
+      v.push(0, 0, 0, x, y, d, x, y, d, e[0], e[1], d);
+    });
+    const lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: i < HELD ? 0xf3f6f3 : 0x4be37a }));
+    lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+    const body = new THREE.Group();
+    body.add(photo, lines);
+    rig.add(body);
+    scene.add(rig);
+    return { rig, body, k };
+  });
+
+  // drawn cameras ease toward the solved ones
+  let shown = null;
+  function place(k) {
+    if (!shown) shown = cams.map((c) => ({ R: [...c.R], C: [...c.C] }));
+    shown.forEach((c, i) => {
+      for (let j = 0; j < 9; j++) c.R[j] += (cams[i].R[j] - c.R[j]) * k;
+      for (let j = 0; j < 3; j++) c.C[j] += (cams[i].C[j] - c.C[j]) * k;
+      const { R, C } = c;
+      // camera to world: the rotation is the transpose
+      rigs[i].rig.matrix.set(R[0], R[3], R[6], C[0], R[1], R[4], R[7], C[1], R[2], R[5], R[8], C[2], 0, 0, 0, 1);
+      rigs[i].rig.matrixWorldNeedsUpdate = true;
+    });
+  }
+
+  const PIVOT = new THREE.Vector3(5.2, 0.1, 9.2);
+  const view = { yaw: -0.62, pitch: 0.2, far: 17.5, by: -1 };
+  let clock = 0;
+  const want = new THREE.PerspectiveCamera();
+  want.up.set(0, -1, 0);
+  function aim(k) {
+    let fov = 40;
+    if (view.by >= 0) {
+      // look through one of the photos
+      const c = shown[ORDER.indexOf(view.by)];
+      want.position.set(...c.C);
+      want.lookAt(c.C[0] + c.R[6], c.C[1] + c.R[7], c.C[2] + c.R[8]);
+      fov = (2 * Math.atan(427 / 2 / F) * 180) / Math.PI;
+      if (eye.aspect < 640 / 427) fov = (2 * Math.atan((640 / 2 / F) / eye.aspect) * 180) / Math.PI;
+    } else {
+      const y = view.yaw + (calm.matches ? 0 : Math.sin(clock * 0.16) * 0.3);
+      const far = view.far * Math.max(1, 1.25 / eye.aspect);
+      want.position.set(PIVOT.x + Math.sin(y) * Math.cos(view.pitch) * far, PIVOT.y - Math.sin(view.pitch) * far, PIVOT.z - Math.cos(y) * Math.cos(view.pitch) * far);
+      want.lookAt(PIVOT);
+    }
+    eye.position.lerp(want.position, k);
+    eye.quaternion.slerp(want.quaternion, k);
+    eye.fov += (fov - eye.fov) * k;
+    eye.updateProjectionMatrix();
+    mat.uniforms.size.value = (canvas.height * 0.03) / Math.tan((eye.fov * Math.PI) / 360);
+    rigs.forEach((r) => {
+      r.body.visible = view.by < 0 || eye.position.distanceTo(want.position) > 1.5;
+    });
+  }
+  function paint() {
+    if (canvas.width > 1) renderer.render(scene, eye);
+  }
+  function fit() {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    eye.aspect = canvas.clientWidth / canvas.clientHeight;
+    aim(1);
+    paint();
+  }
+  function step(dt) {
+    clock += dt;
+    if (live) {
+      wait -= dt;
+      if (wait <= 0) {
+        wait = 0.34;
+        advance();
+      }
+    }
+    place(Math.min(1, dt * 6));
+    aim(Math.min(1, dt * (drag ? 14 : 4)));
+  }
+
   let drag = null;
+  const pick = (n) => {
+    view.by = view.by === n ? -1 : n;
+    strip.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.photo === view.by)));
+    if (calm.matches) {
+      aim(1);
+      paint();
+    }
+  };
+  strip.forEach((b) => b.addEventListener('click', () => pick(+b.dataset.photo)));
+  const turn = (x, y) => {
+    if (view.by >= 0) pick(view.by);
+    view.yaw = Math.max(-1.35, Math.min(0.85, view.yaw + x));
+    view.pitch = Math.max(-0.02, Math.min(1.2, view.pitch + y));
+    if (calm.matches) {
+      aim(1);
+      paint();
+    }
+  };
   canvas.addEventListener('pointerdown', (e) => {
     drag = [e.clientX, e.clientY];
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!drag) return;
-    view.yaw += (e.clientX - drag[0]) * 0.006;
-    view.pitch = Math.min(1.2, Math.max(-0.05, view.pitch + (e.clientY - drag[1]) * 0.004));
+    turn((drag[0] - e.clientX) * 0.005, (e.clientY - drag[1]) * 0.004);
     drag = [e.clientX, e.clientY];
-    s.paint();
   });
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => (drag = null));
   canvas.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') view.yaw -= 0.12;
-    else if (e.key === 'ArrowRight') view.yaw += 0.12;
+    if (e.key === 'ArrowLeft') turn(-0.12, 0);
+    else if (e.key === 'ArrowRight') turn(0.12, 0);
     else return;
     e.preventDefault();
-    s.paint();
   });
 
-  function draw(g, dt, st) {
-    if (live && dt) {
-      wait -= dt;
-      if (wait <= 0) {
-        wait = 0.3;
-        advance();
-      }
-    }
-    if (!drag && dt && !calm.matches) view.yaw += dt * view.vy;
-    const k = Math.min(1, dt * 7);
-    shownPts.forEach((p, i) => {
-      for (let j = 0; j < 3; j++) p[j] += (pts[i][j] - p[j]) * k;
-    });
-    shownCams.forEach((c, i) => {
-      for (let j = 0; j < 9; j++) c.R[j] += (cams[i].R[j] - c.R[j]) * k;
-      for (let j = 0; j < 3; j++) c.C[j] += (cams[i].C[j] - c.C[j]) * k;
-    });
-
-    g.clearRect(0, 0, st.w, st.h);
-    const cy = Math.cos(view.yaw);
-    const sy = Math.sin(view.yaw);
-    const cp = Math.cos(view.pitch);
-    const sp = Math.sin(view.pitch);
-    const zoom = Math.min(st.w * 1.25, st.h * 1.95);
-    const see = (p) => {
-      const x = p[0];
-      const y = p[1] - 1.05;
-      const z = p[2] - 1.1;
-      const x1 = cy * x + sy * z;
-      const z1 = -sy * x + cy * z;
-      const y2 = cp * y - sp * z1;
-      const z2 = sp * y + cp * z1;
-      const d = 9.2 - z2;
-      return [st.w / 2 + (x1 / d) * zoom, st.h * 0.52 - (y2 / d) * zoom, d];
-    };
-    // cameras
-    shownCams.forEach((c, i) => {
-      const f = [[-0.2, -0.14], [0.2, -0.14], [0.2, 0.14], [-0.2, 0.14]].map(([u, v]) => {
-        const w = [0, 1, 2].map((j) => c.C[j] + c.R[j] * u + c.R[3 + j] * v + c.R[6 + j] * 0.34);
-        return see(w);
-      });
-      const o = see(c.C);
-      g.strokeStyle = i < 2 ? '#ffffff' : '#ffe600';
-      g.lineWidth = 1.6;
-      g.beginPath();
-      f.forEach((p, j) => (j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])));
-      g.closePath();
-      f.forEach((p) => {
-        g.moveTo(o[0], o[1]);
-        g.lineTo(p[0], p[1]);
-      });
-      g.stroke();
-    });
-    const size = Math.max(2, Math.min(3.6, st.w / 330));
-    shownPts.forEach((p, i) => {
-      const q = see(p);
-      const r = (size * 9) / q[2];
-      g.fillStyle = tint[i];
-      g.fillRect(q[0] - r / 2, q[1] - r / 2, r, r);
-    });
-  }
   reset();
-  const s = stage(canvas, { draw });
-  return { adjust: advance, get error() { return error; }, get start() { return startError; }, view, s };
+  place(1);
+  new ResizeObserver(fit).observe(canvas);
+  fit();
+  let on = false;
+  let id = 0;
+  let last = 0;
+  const frame = (now) => {
+    if (!on) return;
+    step(Math.min((now - last) / 1000, 1 / 15));
+    last = now;
+    paint();
+    id = requestAnimationFrame(frame);
+  };
+  const halt = () => {
+    on = false;
+    cancelAnimationFrame(id);
+  };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting === on) return;
+    if (!e.isIntersecting) halt();
+    else {
+      on = true;
+      last = performance.now();
+      id = requestAnimationFrame(frame);
+    }
+  }).observe(canvas);
+  return { adjust: advance, step, paint, halt, pick, view, get error() { return error; }, get start() { return startError; } };
 }

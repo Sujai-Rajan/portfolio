@@ -102,7 +102,7 @@ export function fusion(root) {
     err += (Math.abs(wrap(est.a - robot.a)) - err) * Math.min(1, dt * 0.9);
     truth.push([robot.x, robot.y]);
     guess.push([est.x, est.y]);
-    if (truth.length > 900) {
+    if (truth.length > 1500) {
       truth.shift();
       guess.shift();
     }
@@ -122,49 +122,23 @@ export function fusion(root) {
   ekfBox.addEventListener('change', restart);
   canvas.addEventListener('click', (e) => {
     const b = canvas.getBoundingClientRect();
-    const p = [clamp((e.clientX - b.left) / b.width, 0.05, 0.95), clamp((e.clientY - b.top) / b.height, 0.08, 0.92)];
+    const p = [clamp((e.clientX - b.left) / b.width, 0.1, 0.9), clamp((e.clientY - b.top) / b.height, 0.14, 0.86)];
     route = [p, ...lap()];
     k = 0;
   });
 
-  // contour lines of a made-up hillside, drawn once per size
-  let land = null;
-  function terrain(s) {
+  // the ground, as a drone would photograph it. It was generated for this page.
+  const land = new Image();
+  land.src = new URL('../assets/tex/field.webp', import.meta.url);
+  const terrain = (s) => {
     aspect = s.w / s.h;
-    land = document.createElement('canvas');
-    land.width = s.w;
-    land.height = s.h;
-    const g = land.getContext('2d');
-    const height = (x, y) =>
-      Math.sin(x * 3.1 + 0.6) * Math.cos(y * 2.7 - 0.5) + 0.55 * Math.sin(x * 5.3 + y * 4.1) + 0.3 * Math.cos(x * 9 - y * 6);
-    const cell = 7;
-    g.strokeStyle = 'rgba(20,63,38,.3)';
-    const cols = Math.ceil(s.w / cell);
-    const rows = Math.ceil(s.h / cell);
-    const at = (i, j) => height((i * cell) / s.h, (j * cell) / s.h);
-    for (let lv = -1.7, n = 0; lv < 1.8; lv += 0.16, n++) {
-      g.lineWidth = n % 5 ? 0.8 : 1.8;
-      g.beginPath();
-      for (let i = 0; i < cols; i++) {
-        for (let j = 0; j < rows; j++) {
-          const v = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)];
-          const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
-          const p = [];
-          for (let e = 0; e < 4; e++) {
-            const f = (e + 1) % 4;
-            if (v[e] < lv !== v[f] < lv) {
-              const t = (lv - v[e]) / (v[f] - v[e]);
-              p.push([(c[e][0] + (c[f][0] - c[e][0]) * t) * cell, (c[e][1] + (c[f][1] - c[e][1]) * t) * cell]);
-            }
-          }
-          for (let q = 0; q + 1 < p.length; q += 2) {
-            g.moveTo(...p[q]);
-            g.lineTo(...p[q + 1]);
-          }
-        }
-      }
-      g.stroke();
-    }
+  };
+  function ground(g, s) {
+    if (!land.naturalWidth) return;
+    const k = Math.max(s.w / land.naturalWidth, s.h / land.naturalHeight);
+    const w = land.naturalWidth * k;
+    const h = land.naturalHeight * k;
+    g.drawImage(land, (s.w - w) / 2, (s.h - h) / 2, w, h);
   }
 
   function trail(g, s, pts, color, width, dash) {
@@ -177,21 +151,38 @@ export function fusion(root) {
     g.stroke();
     g.setLineDash([]);
   }
+  // a four-wheeled rover from above
   function rover(g, x, y, a, body, face) {
     g.save();
     g.translate(x, y);
     g.rotate(a);
-    g.fillStyle = '#07171f';
-    for (const [wx, wy] of [[-11, -15], [5, -15], [-11, 10], [5, 10]]) g.fillRect(wx, wy, 10, 5);
+    g.shadowColor = 'rgba(0,0,0,.55)';
+    g.shadowBlur = 10;
+    g.shadowOffsetX = 5;
+    g.shadowOffsetY = 7;
+    g.fillStyle = '#1d201e';
+    for (const [wx, wy] of [[-17, -17], [5, -17], [-17, 11], [5, 11]]) {
+      g.beginPath();
+      g.roundRect(wx, wy, 13, 6, 2.5);
+      g.fill();
+    }
     g.fillStyle = body;
     g.beginPath();
-    g.roundRect(-16, -11, 32, 22, 5);
+    g.roundRect(-18, -12, 36, 24, 6);
     g.fill();
+    g.shadowColor = 'transparent';
     g.fillStyle = face;
     g.beginPath();
-    g.moveTo(3, -6);
-    g.lineTo(12, 0);
-    g.lineTo(3, 6);
+    g.roundRect(-13, -8, 17, 16, 3);
+    g.fill();
+    g.beginPath();
+    g.moveTo(8, -5);
+    g.lineTo(15, 0);
+    g.lineTo(8, 5);
+    g.fill();
+    g.fillStyle = '#6d746f';
+    g.beginPath();
+    g.arc(-4.5, 0, 4, 0, 7);
     g.fill();
     g.restore();
   }
@@ -202,12 +193,14 @@ export function fusion(root) {
       step(dt / 2);
     }
     g.clearRect(0, 0, s.w, s.h);
-    if (land) g.drawImage(land, 0, 0);
-    trail(g, s, truth, '#143f26', 3, []);
-    trail(g, s, guess, '#e0301e', 3, [8, 6]);
+    ground(g, s);
+    trail(g, s, truth, 'rgba(0,0,0,.35)', 6, []);
+    trail(g, s, truth, '#f3f6f3', 3, []);
+    trail(g, s, guess, 'rgba(0,0,0,.35)', 6, []);
+    trail(g, s, guess, '#ff8a3d', 3, [9, 5]);
     if (k < route.length) {
       const [x, y] = route[k];
-      g.strokeStyle = '#143f26';
+      g.strokeStyle = '#f3f6f3';
       g.lineWidth = 2;
       g.beginPath();
       g.arc(x * s.w, y * s.h, 9, 0, 7);
@@ -218,9 +211,9 @@ export function fusion(root) {
       g.stroke();
     }
     g.globalAlpha = 0.85;
-    rover(g, est.x * s.w, est.y * s.h, est.a, '#e0301e', '#fff');
+    rover(g, est.x * s.w, est.y * s.h, est.a, '#ff8a3d', '#050806');
     g.globalAlpha = 1;
-    rover(g, robot.x * s.w, robot.y * s.h, robot.a, '#fff', '#143f26');
+    rover(g, robot.x * s.w, robot.y * s.h, robot.a, '#f3f6f3', '#050806');
     if (clock - shown > 0.25) {
       shown = clock;
       readout.textContent = `${(err * DEG).toFixed(err * DEG < 9.95 ? 1 : 0)}°`;
@@ -231,7 +224,7 @@ export function fusion(root) {
     g.clearRect(0, 0, s.w, s.h);
     const c = s.w / 2;
     const r = s.w * 0.29;
-    g.strokeStyle = 'rgba(20,63,38,.45)';
+    g.strokeStyle = 'rgba(160,168,162,.5)';
     g.lineWidth = 1.5;
     g.beginPath();
     g.arc(c, c, r, 0, 7);
@@ -240,7 +233,7 @@ export function fusion(root) {
     g.moveTo(c, c - s.w * 0.46);
     g.lineTo(c, c + s.w * 0.46);
     g.stroke();
-    g.fillStyle = calBox.checked ? '#143f26' : '#e0301e';
+    g.fillStyle = calBox.checked ? '#f3f6f3' : '#ff8a3d';
     for (const [x, y] of samples) {
       g.beginPath();
       g.arc(c + x * r, c + y * r, 2, 0, 7);

@@ -1,21 +1,45 @@
 // Drive a robot round a warehouse. Every scan is ray cast, the odometry drifts,
 // and closing the loop spreads the correction back along the pose chain.
 import { stage, clamp, wrap, noise } from './stage.js';
+import { createWarehouse } from './warehouse3d.js';
 
-const BEAMS = 150;
+const BEAMS = 300;
 const RANGE = 9;
+const GRID = 20; // map cells per metre
+const PAD = 3; // room round the edge for a map that has drifted
 const WORLD = { w: 24, h: 13 };
 
 function rect(x, y, w, h) {
   return [[x, y, x + w, y], [x + w, y, x + w, y + h], [x + w, y + h, x, y + h], [x, y + h, x, y]];
 }
-const WALLS = [
-  ...rect(0, 0, WORLD.w, WORLD.h),
-  ...rect(4, 3, 5.6, 1.3), ...rect(12, 3, 7.4, 1.3),
-  ...rect(4, 5.9, 5.6, 1.3), ...rect(12, 5.9, 7.4, 1.3),
-  ...rect(4, 8.8, 5.6, 1.3), ...rect(12, 8.8, 7.4, 1.3),
-  ...rect(21.6, 0, 1, 2), ...rect(0, 10.6, 1.5, 1.2), ...rect(22.4, 9.6, 1.6, 1.8),
-];
+// Pallet racks: steel posts at every bay, and whatever stands on the floor level.
+const RACKS = [];
+for (const y of [3, 5.9, 8.8]) RACKS.push({ x: 4, y, w: 5.6, h: 1.3, bays: 4 }, { x: 12, y, w: 7.4, h: 1.3, bays: 5 });
+const POSTS = [];
+const LOADS = [];
+{
+  let n = 31;
+  const r = () => (n = (n * 16807) % 2147483647) / 2147483647;
+  for (const k of RACKS) {
+    const bay = k.w / k.bays;
+    for (let i = 0; i <= k.bays; i++) for (const y of [k.y, k.y + k.h - 0.1]) POSTS.push({ x: Math.min(k.x + i * bay, k.x + k.w - 0.1), y, w: 0.1, h: 0.1 });
+    for (let level = 0; level < 3; level++) {
+      for (let i = 0; i < k.bays; i++) {
+        for (let side = 0; side < 2; side++) {
+          if (r() < (level ? 0.16 : 0.1)) continue;
+          const w = bay * (0.62 + r() * 0.18);
+          const d = 0.5 + r() * 0.08;
+          LOADS.push({ x: k.x + i * bay + 0.14 + r() * (bay - w - 0.2), y: k.y + 0.06 + side * 0.62 + r() * 0.04, w, h: d, level, tall: 0.5 + r() * 0.75 });
+        }
+      }
+    }
+  }
+}
+const CRATES = [{ x: 21.6, y: 0.1, w: 1, h: 1.9 }, { x: 0.1, y: 10.6, w: 1.4, h: 1.2 }, { x: 22.3, y: 9.6, w: 1.5, h: 1.8 }];
+const PILLARS = [{ x: 10.55, y: 4.95, w: 0.4, h: 0.4 }, { x: 10.55, y: 7.85, w: 0.4, h: 0.4 }];
+const SHAPES = [{ x: 0, y: 0, ...WORLD }, ...POSTS, ...LOADS.filter((l) => !l.level), ...CRATES, ...PILLARS]
+  .map((q) => ({ ...q, walls: rect(q.x, q.y, q.w, q.h) }));
+const WALLS = SHAPES.flatMap((q) => q.walls);
 const LAP = [[10.8, 1.6], [20.6, 1.7], [21, 5.1], [20.7, 8], [21, 11.4], [10.8, 11.5], [2.4, 11.4], [2, 8], [2.2, 5], [2.2, 1.7]];
 
 const compose = (p, d) => ({
@@ -31,8 +55,12 @@ const between = (p, q) => {
   return { x: c * dx + s * dy, y: -s * dx + c * dy, a: wrap(q.a - p.a) };
 };
 
-export function slam(root) {
-  const canvas = root.querySelector('canvas');
+export async function slam(root) {
+  const canvas = root.querySelector('[data-map]');
+  const real = await createWarehouse(root.querySelector('[data-real]'), { WORLD, RACKS, POSTS, LOADS, CRATES, PILLARS }).catch((err) => {
+    console.warn('3D warehouse unavailable', err);
+    return null;
+  });
   const status = root.querySelector('[data-status]');
   const drift = root.querySelector('[data-drift]');
   const closeBox = root.querySelector('[name=closure]');
@@ -52,6 +80,8 @@ export function slam(root) {
   let goal = null;
   const held = new Set();
   const map = document.createElement('canvas');
+  map.width = (WORLD.w + PAD * 2) * GRID;
+  map.height = (WORLD.h + PAD * 2) * GRID;
   const mg = map.getContext('2d');
   let scale = 20;
   let ox = 0;
@@ -74,46 +104,60 @@ export function slam(root) {
   }
 
   function cast(p) {
-    const r = new Float32Array(BEAMS);
-    for (let i = 0; i < BEAMS; i++) {
+    const r = new Float32Array(BEAMS).fill(RANGE);
+    const hit = (i, [x1, y1, x2, y2]) => {
       const a = p.a + (i / BEAMS) * Math.PI * 2;
       const dx = Math.cos(a);
       const dy = Math.sin(a);
-      let best = RANGE;
-      for (const [x1, y1, x2, y2] of WALLS) {
-        const ex = x2 - x1;
-        const ey = y2 - y1;
-        const den = dx * ey - dy * ex;
-        if (Math.abs(den) < 1e-9) continue;
-        const t = ((x1 - p.x) * ey - (y1 - p.y) * ex) / den;
-        const u = ((x1 - p.x) * dy - (y1 - p.y) * dx) / den;
-        if (t > 0 && u >= 0 && u <= 1 && t < best) best = t;
+      const ex = x2 - x1;
+      const ey = y2 - y1;
+      const den = dx * ey - dy * ex;
+      if (Math.abs(den) < 1e-9) return;
+      const t = ((x1 - p.x) * ey - (y1 - p.y) * ex) / den;
+      const u = ((x1 - p.x) * dy - (y1 - p.y) * dx) / den;
+      if (t > 0 && u >= 0 && u <= 1 && t < r[i]) r[i] = t;
+    };
+    for (const o of SHAPES) {
+      const cx = o.x + o.w / 2 - p.x;
+      const cy = o.y + o.h / 2 - p.y;
+      const d = Math.hypot(cx, cy);
+      const size = Math.hypot(o.w, o.h) / 2;
+      if (d - size > RANGE) continue;
+      // only the beams that point at this shape
+      let from = 0;
+      let n = BEAMS;
+      if (d > size * 1.01) {
+        const half = Math.asin(size / d);
+        const mid = Math.atan2(cy, cx) - p.a;
+        from = Math.floor(((mid - half) / (Math.PI * 2)) * BEAMS);
+        n = Math.ceil((half / Math.PI) * BEAMS) + 2;
       }
-      r[i] = best < RANGE ? best + noise() * 0.02 : RANGE;
+      for (let k = 0; k < n; k++) for (const w of o.walls) hit((((from + k) % BEAMS) + BEAMS) % BEAMS, w);
     }
+    for (let i = 0; i < BEAMS; i++) if (r[i] < RANGE) r[i] += noise() * 0.018;
     return r;
   }
 
   const sx = (x) => ox + x * scale;
   const sy = (y) => oy + y * scale;
 
+  // The map is an occupancy grid, 5 cm to a cell, the way a SLAM package stores it.
   function paintKey(g, key) {
     const p = key.pose;
-    g.fillStyle = 'rgba(120,205,232,.045)';
+    g.fillStyle = 'rgba(122,130,124,.13)';
     g.beginPath();
     for (let i = 0; i < BEAMS; i++) {
       const a = p.a + (i / BEAMS) * Math.PI * 2;
-      const x = sx(p.x + Math.cos(a) * key.r[i]);
-      const y = sy(p.y + Math.sin(a) * key.r[i]);
+      const x = (p.x + Math.cos(a) * key.r[i] + PAD) * GRID;
+      const y = (p.y + Math.sin(a) * key.r[i] + PAD) * GRID;
       i ? g.lineTo(x, y) : g.moveTo(x, y);
     }
     g.fill();
-    g.fillStyle = 'rgba(255,255,255,.8)';
-    const d = Math.max(1.6, scale * 0.085);
+    g.fillStyle = 'rgba(240,246,240,.62)';
     for (let i = 0; i < BEAMS; i++) {
       if (key.r[i] >= RANGE) continue;
       const a = p.a + (i / BEAMS) * Math.PI * 2;
-      g.fillRect(sx(p.x + Math.cos(a) * key.r[i]) - d / 2, sy(p.y + Math.sin(a) * key.r[i]) - d / 2, d, d);
+      g.fillRect(Math.floor((p.x + Math.cos(a) * key.r[i] + PAD) * GRID), Math.floor((p.y + Math.sin(a) * key.r[i] + PAD) * GRID), 1.4, 1.4);
     }
   }
   function repaint() {
@@ -123,6 +167,7 @@ export function slam(root) {
 
   function blocked(x, y) {
     const m = 0.42;
+    for (const k of RACKS) if (x > k.x - m && x < k.x + k.w + m && y > k.y - m && y < k.y + k.h + m) return true;
     for (const [x1, y1, x2, y2] of WALLS) {
       const nx = clamp(x, Math.min(x1, x2), Math.max(x1, x2));
       const ny = clamp(y, Math.min(y1, y2), Math.max(y1, y2));
@@ -282,15 +327,10 @@ export function slam(root) {
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => (drag = false));
 
   function fit(s) {
-    const pad = s.w < 560 ? 14 : 40;
+    const pad = s.w < 560 ? 12 : 26;
     scale = Math.min((s.w - pad * 2) / WORLD.w, (s.h - pad * 2) / WORLD.h);
     ox = (s.w - WORLD.w * scale) / 2;
     oy = (s.h - WORLD.h * scale) / 2;
-    const r = Math.min(window.devicePixelRatio || 1, 2);
-    map.width = s.w * r;
-    map.height = s.h * r;
-    mg.setTransform(r, 0, 0, r, 0, 0);
-    repaint();
   }
 
   function draw(g, dt, s) {
@@ -299,9 +339,11 @@ export function slam(root) {
       step(dt / 2);
     }
     g.clearRect(0, 0, s.w, s.h);
-    g.drawImage(map, 0, 0, s.w, s.h);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(map, sx(-PAD), sy(-PAD), (WORLD.w + PAD * 2) * scale, (WORLD.h + PAD * 2) * scale);
+    if (dt && real) real.follow(truth, scan, dt);
     if (keys.length) {
-      g.strokeStyle = 'rgba(255,230,0,.75)';
+      g.strokeStyle = 'rgba(255,138,61,.8)';
       g.lineWidth = 2;
       g.lineJoin = 'round';
       g.beginPath();
@@ -311,7 +353,7 @@ export function slam(root) {
       if (link) {
         const a = keys[link.i].pose;
         const b = keys[link.n].pose;
-        g.strokeStyle = '#ff5a36';
+        g.strokeStyle = '#4be37a';
         g.lineWidth = 4;
         g.beginPath();
         g.moveTo(sx(a.x), sy(a.y));
@@ -320,17 +362,15 @@ export function slam(root) {
       }
     }
     // the live scan
-    g.strokeStyle = 'rgba(255,230,0,.16)';
-    g.lineWidth = 1;
-    g.beginPath();
-    for (let i = 0; i < scan.length; i += 3) {
+    g.fillStyle = '#4be37a';
+    const dot = Math.max(1.6, scale * 0.08);
+    for (let i = 0; i < scan.length; i++) {
+      if (scan[i] >= RANGE) continue;
       const a = est.a + (i / BEAMS) * Math.PI * 2;
-      g.moveTo(sx(est.x), sy(est.y));
-      g.lineTo(sx(est.x + Math.cos(a) * scan[i]), sy(est.y + Math.sin(a) * scan[i]));
+      g.fillRect(sx(est.x + Math.cos(a) * scan[i]) - dot / 2, sy(est.y + Math.sin(a) * scan[i]) - dot / 2, dot, dot);
     }
-    g.stroke();
     if (goal && !auto) {
-      g.strokeStyle = '#ffe600';
+      g.strokeStyle = '#ff8a3d';
       g.lineWidth = 2;
       g.beginPath();
       g.arc(sx(goal[0]), sy(goal[1]), 8, 0, 7);
@@ -339,12 +379,12 @@ export function slam(root) {
     g.save();
     g.translate(sx(est.x), sy(est.y));
     g.rotate(est.a);
-    const r = Math.max(8, scale * 0.42);
-    g.fillStyle = '#ffe600';
+    const r = Math.max(6, scale * 0.42);
+    g.fillStyle = '#ff8a3d';
     g.beginPath();
     g.arc(0, 0, r, 0, 7);
     g.fill();
-    g.fillStyle = '#07171f';
+    g.fillStyle = '#050806';
     g.beginPath();
     g.moveTo(r * 0.75, 0);
     g.lineTo(-r * 0.35, -r * 0.5);
@@ -357,5 +397,5 @@ export function slam(root) {
   // open part way round the first lap
   for (let i = 0; i < 420; i++) step(1 / 60);
   stage(canvas, { draw, resize: fit });
-  return { step, get keys() { return keys; }, status };
+  return { step, real, look: () => real?.follow(truth, scan, 0.05), get keys() { return keys; }, status };
 }

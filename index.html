@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sujai Rajan, Robotics Engineer: perception, SLAM and robots in production</title>
-<meta name="description" content="Robotics engineer working on perception, SLAM and vision-guided robots. Drive a LiDAR robot, run a bundle adjustment and try to break a barcode reader, all in the browser.">
+<meta name="description" content="Robotics engineer working on perception, SLAM and vision-guided robots. Send a robot through a house it can only see with its sensors, close a SLAM loop and run a bundle adjustment, all in the browser.">
 <meta name="author" content="Sujai Rajan">
-<meta name="theme-color" content="#1d9fcb">
+<meta name="theme-color" content="#050806">
 <link rel="canonical" href="https://sujai-rajan.github.io/portfolio/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sujai Rajan, Robotics Engineer">
 <meta property="og:title" content="Sujai Rajan, Robotics Engineer: perception, SLAM and robots in production">
-<meta property="og:description" content="Robotics engineer working on perception, SLAM and vision-guided robots. Drive a LiDAR robot, run a bundle adjustment and try to break a barcode reader, all in the browser.">
+<meta property="og:description" content="Robotics engineer working on perception, SLAM and vision-guided robots. Send a robot through a house it can only see with its sensors, close a SLAM loop and run a bundle adjustment, all in the browser.">
 <meta property="og:url" content="https://sujai-rajan.github.io/portfolio/">
 <meta property="og:image" content="https://sujai-rajan.github.io/portfolio/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A robot arm reading circuit boards on a blue bench, beside the name Sujai Rajan">
+<meta property="og:image:alt" content="A mobile robot mapping a home as a point cloud, beside the name Sujai Rajan">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
@@ -36,219 +36,186 @@
   <a class="cv" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
 </header>
 <main id="main">
-<section class="hero" aria-label="Introduction">
-  <img class="still" src="assets/media/bench.jpg" alt="" width="1600" height="900">
-  <canvas aria-label="A robot arm hanging over six circuit boards. It follows your pointer and reads the code on each board. The same six projects are linked below."></canvas>
-  <div class="pitch">
-    <h1>Sujai Rajan</h1>
-    <p>I'm a robotics engineer. I build robots that can see, and I get them running on a production floor.</p>
-    <p class="steps">SIM &gt; BUILD &gt; DEBUG &gt; DEPLOY</p>
-    <div class="row"><a class="btn" href="#results">See the work</a><a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
-  </div>
-  <div class="feed"><div class="frame"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points=""/></svg></div><div class="says">Looking for a code</div></div>
-</section>
-<nav class="bench-list" aria-label="Projects on the bench"><ul>
-  <li><a href="#linker" data-blurb="Two robot vision cells in production">Barcode cells</a></li>
-  <li><a href="#slam" data-blurb="Drive a robot and build the map">LiDAR SLAM</a></li>
-  <li><a href="#sfm" data-blurb="Watch bundle adjustment work">3D reconstruction</a></li>
-  <li><a href="#outdoor" data-blurb="Fix a bad compass">Outdoor robot</a></li>
-  <li><a href="#inspection" data-blurb="Beat the machine at finding faults">Inspection cell</a></li>
-  <li><a href="#epoxy" data-blurb="Lay a bead by hand">Epoxy cell</a></li>
-</ul></nav>
+<div class="track">
+  <section class="hero" aria-label="Introduction">
+    <img class="still" src="assets/media/home.jpg" alt="" width="1600" height="900">
+    <canvas aria-label="A mobile robot driving through a dark home. Its LiDAR and depth camera draw the rooms as coloured points. Point to aim its camera, click to send it somewhere."></canvas>
+    <div class="shade"></div>
+    <div class="pitch">
+      <h1>Sujai Rajan</h1>
+      <p>Robotics engineer. I build robots that can see, work out where they are, and hold up outside the lab.</p>
+      <p class="steps">SIM &gt; BUILD &gt; DEBUG &gt; DEPLOY</p>
+      <div class="row"><a class="btn" href="#results">See the work</a><a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+    </div>
+    <div class="feed"><div class="frame"><canvas aria-hidden="true"></canvas><svg aria-hidden="true"></svg></div><p>Simulation. This is what its head camera sees. Point to aim it, click the floor to send it there.</p></div>
+    <div class="over"><h2>It started in the dark. Its sensors drew all of this.</h2></div>
+  </section>
+</div>
 
-<section class="band" id="results">
+<section class="say-it"><p>A robot is only as good as its idea of where it is and what is in front of it. That is the part I like building, from the simulation to the robot that has to run on Monday morning.</p></section>
+
+<section class="band" id="results" style="padding-top:0">
   <div class="wrap">
     <ul class="nums">
-      <li><b><s>45</s> 12 s</b><span>Cell cycle time on the barcode robots, brought down after they went into production. Measured on the floor.</span></li>
-      <li><b><s>10-30</s> 2°</b><span>Heading error on an outdoor robot, after I calibrated its compass and fused the sensors. The 2 is approximate.</span></li>
-      <li><b>5 cells</b><span>Built for production at Futaba, running across 2 lines: vision, dispensing and inspection.</span></li>
-      <li><b>93%</b><span>Less reprojection error in my 3D reconstruction pipeline after bundle adjustment.</span></li>
-      <li><b>13 of 15</b><span>Live delivery runs finished by a home robot we took from simulation to hardware.</span></li>
+      <li class="panel rise"><b>10-30° <small>to about</small> 2°</b><span>Heading error on an outdoor mobile robot, after I calibrated its compass and fused the sensors.</span></li>
+      <li class="panel rise"><b>93%</b><span>Less reprojection error in my 3D reconstruction pipeline after bundle adjustment.</span></li>
+      <li class="panel rise"><b>13 of 15</b><span>Live delivery runs finished by a home robot that started in simulation.</span></li>
+      <li class="panel rise"><b>45 <small>to</small> 12 s</b><span>Cycle time of my robot vision cells after I got them running in production. Measured.</span></li>
+      <li class="panel rise"><b>5 cells</b><span>Robot and vision cells I built that run in production today.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="band ink" id="linker">
+<section class="band" id="slam">
   <div class="wrap">
-    <div class="cell">
-      <div>
-        <h2>A robot that reads every board</h2>
-        <p class="lead">Two vision cells at Futaba. An arm with a camera on its wrist finds the data-matrix codes on both faces of a circuit board, reads them and links the pair into one record.</p>
-        <p>I run motion, capture and decode on separate threads, so the arm isn't sitting idle while an image is being read. Exposure and gain are set at the sensor, because you can't recover data you never captured.</p>
-        <p>Operators run it from their own screen, and failed reads are saved with the image so I can see what went wrong.</p>
-        <p class="note">Python, ROS 2, OpenCV, 6-DOF arm, 8K camera</p>
+    <div class="intro rise">
+      <h2>Drive it and it draws the map</h2>
+      <p class="lead">This robot has its wheels and a 2D LiDAR to go on. The wheels drift, so the walls come out bent, until it sees a place it knows and pulls the whole map straight.</p>
+    </div>
+    <div class="panel grow">
+      <div class="duo">
+        <figure><canvas data-real aria-hidden="true"></canvas><figcaption>Where it is. Simulation.</figcaption></figure>
+        <figure><canvas data-map tabindex="0" aria-label="The map the robot is building. Click to send the robot somewhere, or use the arrow keys."></canvas><figcaption>What it knows. Click to drive.</figcaption></figure>
       </div>
-      <figure class="last">
-        <video src="assets/media/cell.mp4" poster="assets/media/cell.jpg" width="720" height="648" muted loop playsinline preload="none" aria-label="Walking past the barcode cell: an arm hangs upside down inside a black enclosure lit by white light bars"></video>
-        <figcaption class="note">One of the two cells in Huntsville. The arm hangs upside down.</figcaption>
-      </figure>
+      <div class="bar">
+        <p class="say" data-status aria-live="polite">Building the map</p>
+        <span>Position error <b data-drift>0.0 m</b></span>
+        <label class="tick"><input type="checkbox" name="closure" checked> Loop closure</label>
+        <div class="row"><button class="btn" type="button" data-auto>Let me drive</button><button class="btn line" type="button" data-reset>Start again</button></div>
+      </div>
+    </div>
+    <div class="real">
+      <div><h3>Where I did this for real</h3><p>At Citus Infotech in India I mapped warehouse floors with 2D LiDAR and Cartographer. I picked it for its pose-graph loop closure, and fused an IMU to correct the yaw drift from the wheels.</p></div>
+      <div><h3>Then the robot had to use the map</h3><p>AMCL and move_base on the saved map. I tuned particle counts, costmap inflation and the DWA planner until it held its clearance through narrow aisles.</p></div>
+      <div><p class="note">Simulation. Click, tap or use the arrow keys to drive. The scans are ray cast and the loop correction is worked out live, on a made-up warehouse.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band ink" id="reader" style="padding-top:0">
+<section class="band" id="sfm">
   <div class="wrap">
-    <div class="intro">
-      <h2>Try to break this one</h2>
-      <p class="lead">Factory light is what kills a code reader. Move the lamp over the code, tip the board, spoil the focus. Then switch the local threshold off and try again.</p>
+    <div class="intro rise">
+      <h2>A place in 3D, out of five photos</h2>
+      <p class="lead">These are real photos, and every point here came out of them. Knock the cameras loose and the villa falls apart into ghosts. Bundle adjustment moves everything at once until the photos agree again.</p>
     </div>
-    <div class="reader">
-      <figure><canvas data-view="camera" aria-label="Simulated camera image of a data-matrix label. Drag to move the lamp."></canvas><figcaption>What the camera gets. Move the lamp.</figcaption></figure>
-      <div class="steps2">
-        <figure><canvas data-view="binary" aria-hidden="true"></canvas><figcaption>Black or white?</figcaption></figure>
-        <figure><canvas data-view="grid" aria-hidden="true"></canvas><figcaption>Sampled grid. Red is wrong.</figcaption></figure>
+    <div class="panel grow">
+      <canvas class="screen" tabindex="0" aria-label="3D point cloud of a lakeside villa with five cameras in front of it. Drag or use the left and right arrow keys to turn it."></canvas>
+      <div class="shots" role="group" aria-label="Look through a photo"><button type="button" data-photo="0" aria-pressed="false" aria-label="Look from where photo 1 was taken"><img src="assets/sfm/photo-1.webp" width="640" height="427" loading="lazy" alt=""></button><button type="button" data-photo="1" aria-pressed="false" aria-label="Look from where photo 2 was taken"><img src="assets/sfm/photo-2.webp" width="640" height="427" loading="lazy" alt=""></button><button type="button" data-photo="2" aria-pressed="false" aria-label="Look from where photo 3 was taken"><img src="assets/sfm/photo-3.webp" width="640" height="427" loading="lazy" alt=""></button><button type="button" data-photo="3" aria-pressed="false" aria-label="Look from where photo 4 was taken"><img src="assets/sfm/photo-4.webp" width="640" height="427" loading="lazy" alt=""></button><button type="button" data-photo="4" aria-pressed="false" aria-label="Look from where photo 5 was taken"><img src="assets/sfm/photo-5.webp" width="640" height="427" loading="lazy" alt=""></button></div>
+      <div class="bar">
+        <div><span class="big" data-error></span>reprojection error</div>
+        <p class="say" data-say aria-live="polite"></p>
+        <button class="btn" type="button" data-run>Run bundle adjustment</button>
       </div>
-      <div class="panel">
-        <p class="say lead" data-say aria-live="polite"></p>
+    </div>
+    <div class="real">
+      <div><h3>My own pipeline</h3><p>SIFT features, the fundamental matrix with RANSAC to throw out bad matches, triangulation, then GTSAM. It cut reprojection error by 93%.</p></div>
+      <div><h3>The same idea under water</h3><p>I stitched low-contrast images from an underwater vehicle into one large mosaic. A factor graph over the homographies cut alignment error by about 78%.</p></div>
+      <div><p class="note">Demo on sample data. The photos show Villa del Balbianello and come with GTSAM's open examples. The points were matched ahead of time and the solver runs in your browser, so its numbers belong to this page.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pose">
+  <div class="wrap">
+    <div class="intro rise">
+      <h2>One camera, and it knows where the object is</h2>
+      <p class="lead">Before a robot can pick something up it needs the object's position and angle. Turn the tag, move it away, ruin the light, and see when it loses it.</p>
+    </div>
+    <div class="panel lab grow">
+      <canvas data-view="camera" tabindex="0" aria-label="Simulated camera picture of a square tag with a box drawn on it. Drag or use the arrow keys to turn the tag."></canvas>
+      <div class="side">
+        <p class="say lead" data-say aria-live="polite" style="color:var(--text)"></p>
+        <div class="off"><div><span class="big" data-angle></span>angle error</div><div><span class="big" data-range></span>position error</div></div>
         <div>
-          <label class="slide">Glare <input type="range" name="glare" min="0" max="100" value="38"></label>
-          <label class="slide">Tilt <input type="range" name="tilt" min="0" max="100" value="30"></label>
-          <label class="slide">Blur <input type="range" name="blur" min="0" max="5" value="0"></label>
+          <label class="slide">Distance <input type="range" name="distance" min="25" max="110" value="36"></label>
+          <label class="slide">Glare <input type="range" name="glare" min="0" max="100" value="15"></label>
+          <label class="slide">Blur <input type="range" name="blur" min="0" max="8" value="0"></label>
           <label class="tick"><input type="checkbox" name="local" checked> Local threshold</label>
         </div>
-        <p class="note">Simulation. It finds the corners, squares up the code and samples it, live in your browser. It shows the idea and isn't the production code.</p>
+        <div class="mask"><canvas data-view="binary" aria-hidden="true"></canvas><p class="note">Simulation. It thresholds the picture, finds the square, checks the pattern and solves for the pose, live in your browser.</p></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band deep" id="slam">
-  <div class="wrap">
-    <div class="intro">
-      <h2>Drive it and it draws the map</h2>
-      <p class="lead">The robot only has its wheels and a 2D LiDAR to go on. The wheels drift, so the walls come out bent, until it sees a place it has been before and pulls the whole map straight.</p>
-    </div>
-    <canvas class="screen" tabindex="0" aria-label="LiDAR mapping simulation. Click to send the robot somewhere, or use the arrow keys."></canvas>
-    <div class="bar">
-      <p class="say" data-status aria-live="polite">Building the map</p>
-      <span>Position error now: <b data-drift>0.0 m</b></span>
-      <label class="tick"><input type="checkbox" name="closure" checked> Loop closure</label>
-      <div class="row"><button class="btn pop" type="button" data-auto>Let me drive</button><button class="btn line" type="button" data-reset>Start again</button></div>
-    </div>
     <div class="real">
-      <div><h3>Where I did this for real</h3><p>Citus Infotech, India. I mapped warehouse floors with 2D LiDAR and Cartographer, which I picked for its pose-graph loop closure, and fused an IMU to correct the yaw drift from the wheels.</p></div>
-      <div><h3>Then the robot had to use the map</h3><p>AMCL and move_base on the saved map. I tuned particle counts, costmap inflation and the DWA planner until it held its clearance through narrow aisles.</p></div>
-      <div><p class="note">Simulation. Drag, tap or use the arrow keys to drive. The scans are ray cast and the correction is worked out live on a made-up warehouse.</p></div>
+      <div><h3>On a real robot</h3><p>ArUco pose estimation told a Stretch RE2 where things were before it reached for them.</p></div>
+      <div><h3>With real cameras</h3><p>For an augmented reality tool in C++, I calibrated a camera to 0.14 px of reprojection error and pinned virtual objects to live video.</p></div>
+      <div><h3>Under factory light</h3><p>My production robots use a camera on the wrist. I set exposure and gain at the sensor, because you can't recover data you never captured.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band ink" id="sfm">
+<section class="band" id="outdoor">
   <div class="wrap">
-    <div class="intro">
-      <h2>A building out of flat photos</h2>
-      <p class="lead">Nine cameras, all slightly wrong about where they are, and a cloud of points that is wrong too. Bundle adjustment moves everything at once until the photos agree.</p>
-    </div>
-    <canvas class="screen" tabindex="0" aria-label="3D point cloud of a building with nine cameras around it. Drag or use the left and right arrow keys to turn it."></canvas>
-    <div class="bar">
-      <div><span class="big" data-error></span><br>reprojection error</div>
-      <p class="say" data-say aria-live="polite"></p>
-      <button class="btn pop" type="button" data-run>Run bundle adjustment</button>
-    </div>
-    <div class="real">
-      <div><h3>The real pipeline</h3><p>SIFT features, the fundamental matrix with RANSAC to throw out bad matches, triangulation, then GTSAM. It cut reprojection error by 93%.</p></div>
-      <div><h3>The same idea under water</h3><p>I stitched low-contrast images from an underwater vehicle into one large mosaic. A factor graph over the homographies cut alignment error by about 78%.</p></div>
-      <div><h3>And the calibration behind it</h3><p>For an augmented reality tool in C++ I calibrated a camera down to 0.14 px of reprojection error.</p></div>
-      <div><p class="note">Simulation. The solver is real and runs here on a made-up building, so its numbers belong to this page.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band field" id="outdoor">
-  <div class="wrap">
-    <div class="intro">
+    <div class="intro rise">
       <h2>Which way is it facing?</h2>
-      <p class="lead">A compass bolted near motors and steel lies. This robot starts with the raw reading. Calibrate it, then fuse it with the gyro and GPS, and watch the red robot find the white one.</p>
+      <p class="lead">Motors and steel bend a compass reading. This robot starts with the raw one. Calibrate it, then fuse it with the gyro and GPS, and watch the orange robot find the white one.</p>
     </div>
-    <div class="rig">
-      <div>
-        <canvas class="screen" data-field aria-label="Map of a hillside with a robot driving and a second robot where it believes it is. Click to give it a new waypoint."></canvas>
-        <p class="key"><span><i style="color:#143f26"></i>Where it is</span><span><i style="color:#e0301e;border-top-style:dashed"></i>Where it thinks it is</span><span>Click the map to send it somewhere.</span></p>
-      </div>
+    <div class="panel rig grow">
+      <canvas class="screen" data-field aria-label="Map of a hillside with a robot driving and a second robot where it believes it is. Click to give it a new waypoint."></canvas>
       <div class="side">
-        <div><span class="big" data-error>20°</span><br>heading error in this simulation</div>
+        <div><span class="big" data-error>20°</span>heading error in this simulation</div>
         <div><label class="tick"><input type="checkbox" name="calibrate"> Calibrate the compass</label><br>
         <label class="tick"><input type="checkbox" name="fuse"> Fuse gyro and GPS</label></div>
         <figure><canvas data-compass aria-hidden="true"></canvas><figcaption class="note">Compass readings. They should sit on the circle.</figcaption></figure>
       </div>
     </div>
+    <p class="key note" style="margin-top:16px;max-width:none"><span><i style="color:#f3f6f3"></i>Where it is</span><span><i style="color:#ff8a3d;border-top-style:dashed"></i>Where it thinks it is</span><span>Click the map to send it somewhere.</span></p>
     <div class="real">
-      <div><h3>On the real robot</h3><p>Heading error went from 10-30 degrees to about 2, using hard and soft-iron calibration and an EKF over the IMU, LiDAR and GPS. That was contract work for Tekflaire in Texas, on the client's outdoor robot.</p></div>
+      <div><h3>On the real robot</h3><p>Heading error went from 10-30 degrees to about 2, using hard and soft-iron calibration and an EKF over the IMU, LiDAR and GPS. It was contract work for Tekflaire in Texas, on the client's outdoor robot.</p></div>
       <div><h3>The rest of the stack</h3><p>I brought up the sensors in ROS 2 on a Jetson Nano, sorted out frames and time sync, then tuned the Nav2 costmaps and planners against logs from the hardware.</p></div>
       <div><h3>Finding ground it can drive on</h3><p>One camera, changing daylight. I adapted published traversability methods in OpenCV to run at about 10 fps on the Jetson.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist" id="inspection">
+<section class="band" id="stretch">
   <div class="wrap">
-    <div class="intro">
-      <h2>Find the bad board before the machine does</h2>
-      <p class="lead">Once a board is coated it can't be reworked, so a bad one has to be caught first. Go through this pallet the way a person would.</p>
-    </div>
-    <div class="pallet" data-pallet></div>
-    <div class="bar"><p class="say lead" data-say aria-live="polite"></p><button class="btn" type="button" data-check>Run the cell</button></div>
-    <div class="real">
-      <div><h3>What I built</h3><p>An inspection cell in C and C++ that checks every board before conformal coating: seating, connectors, caps, orientation and the data-matrix code. It eliminated the scrap that came from coating mis-oriented and unmasked boards.</p></div>
-      <div><h3>Why it keeps up</h3><p>The camera stops at each position and takes a photo, one thread per board in a pallet so they don't clash. A two-stage conveyor keeps pallets coming, which raised coating throughput about 65%, worked out from boards in process.</p></div>
-      <div><h3>What moves it</h3><p>Seven stepper axes on a 32-bit controller I reflashed with custom Marlin firmware, driven over G-code with sensorless homing.</p></div>
-      <div><p class="note">Drawn boards with made-up faults.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band lemon" id="epoxy">
-  <div class="wrap">
-    <div class="intro">
-      <h2>Now lay the bead by hand</h2>
-      <p class="lead">The pump runs at one speed, so your hand sets the width. Go slow and it floods, go fast and it thins out. Hold the nozzle and drag it all the way round.</p>
-    </div>
-    <canvas class="screen" tabindex="0" aria-label="Epoxy dispensing simulation. Drag the nozzle around the seam, or hold the right arrow key."></canvas>
-    <div class="bar"><p class="say score" data-score aria-live="polite">Hold the nozzle and drag it around the seam.</p><div class="row"><button class="btn" type="button" data-robot>Let the robot do it</button><button class="btn line" type="button" data-clear>Wipe it off</button></div></div>
-    <div class="real">
-      <div><h3>The real cell</h3><p>A 6-DOF arm and a two-part applicator, built in-house to replace a hand-gun station and free up a dedicated operator. I took it from the idea through commissioning and operator training.</p></div>
-      <div><h3>How the arm keeps the width</h3><p>Fixed dispense rate, and the robot's speed does the rest. A 3D-printed go/no-go gauge keeps the toolpaths valid when a nozzle is changed.</p></div>
-      <div><h3>How it takes a new board</h3><p>The control software is Python: motion, I/O, recipes and the operator screen. Each board variant loads as its own module, so nobody has to touch the core code.</p></div>
-      <div><p class="note">Simulation. Blue is too thin, red is too thick.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band deep" id="stretch">
-  <div class="wrap cell">
-    <figure class="last">
+    <div class="panel film grow">
       <video src="assets/media/stretch.mp4" poster="assets/media/stretch.jpg" width="720" height="560" muted loop playsinline preload="none" aria-label="A Hello Robot Stretch RE2 standing on a blue office carpet"></video>
-      <figcaption class="note">Hello Robot Stretch RE2 at Northeastern.</figcaption>
-    </figure>
-    <div>
-      <h2>Fetch and carry, on a real robot</h2>
-      <p class="lead">Two of us took a household assistant from Gazebo onto a Stretch RE2. It maps, drives, finds objects and faces, picks things up and brings them to you.</p>
-      <div class="tries" role="img" aria-label="15 live delivery runs: 13 worked, 2 failed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="no"></i><i class="no"></i></div>
-      <p>13 of 15 live delivery runs worked. Both failures were in the grasp.</p>
-      <p class="note">ROS 2, Python, MoveIt2, SLAM, OpenCV, ArUco pose estimation</p>
+      <div class="words">
+        <h2>Fetch and carry, on a real robot</h2>
+        <p class="lead">Two of us took a household assistant from Gazebo onto a Stretch RE2. It maps, drives, finds objects and faces, picks things up and brings them to you.</p>
+        <div class="tries" role="img" aria-label="15 live delivery runs: 13 worked, 2 failed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="no"></i><i class="no"></i></div>
+        <p>13 of 15 live delivery runs worked. Both failures were in the grasp.</p>
+        <p class="note">ROS 2, Python, MoveIt2, SLAM, OpenCV, ArUco</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="production">
+  <div class="wrap">
+    <div class="panel film grow">
+      <div class="words">
+        <h2>Robots that have to work every day</h2>
+        <p class="lead">At Futaba I own three production systems, five cells in all. Operators run them without me standing there.</p>
+        <p>Two are robot vision cells: a 6-DOF arm with a camera on its wrist, in Python, ROS 2 and OpenCV. Motion, capture and image reading run on separate threads, which helped bring the cycle from 45 s down to 12 s.</p>
+        <p>I also built a C++ vision inspection system and a robotic dispensing cell, from the idea through operator training.</p>
+        <p><a href="projects.html">Details on the projects page</a></p>
+      </div>
+      <video src="assets/media/cell.mp4" poster="assets/media/cell.jpg" width="720" height="648" muted loop playsinline preload="none" aria-label="Walking past a robot vision cell: an arm hangs upside down inside a black enclosure lit by white light bars"></video>
     </div>
   </div>
 </section>
 
 <section class="band" id="more">
   <div class="wrap">
-    <div class="intro"><h2>More perception, and some control</h2><p class="lead">Mostly from my master's in robotics at Northeastern. <a href="projects.html">All the projects are here.</a></p></div>
+    <div class="intro rise"><h2>More perception, and some control</h2><p class="lead">From my master's in robotics at Northeastern. <a href="projects.html" style="color:var(--text)">See all the projects</a></p></div>
     <ul class="list">
-      <li><a href="projects.html#underwater-stitch"><b>Underwater mosaics</b><span>SIFT, RANSAC and a GTSAM factor graph on low-contrast images</span><em>78% less error</em></a></li>
-      <li><a href="projects.html#ar-tool"><b>Augmented reality tool</b><span>Camera calibration and pose from a chessboard, in C++</span><em>0.14 px</em></a></li>
-      <li><a href="projects.html#gesture-cnn"><b>Hand gesture recognition</b><span>A CNN that reads 18 gestures from a camera</span><em>97%+</em></a></li>
-      <li><a href="projects.html#cnn-car"><b>Self-driving in simulation</b><span>End-to-end steering learned from 10k+ frames</span><em>&lt;0.1 rad</em></a></li>
-      <li><a href="projects.html#gps-imu-kf"><b>GPS and IMU fusion</b><span>A Kalman filter in Python for 2D pose</span><em></em></a></li>
-      <li><a href="projects.html#quad-control"><b>Quadcopter control</b><span>MPC, LQR and mu-synthesis, checked with Monte Carlo runs</span><em></em></a></li>
+      <li><a class="panel rise" href="projects.html#underwater-stitch"><div><b>Underwater mosaics</b><span>SIFT, RANSAC and a GTSAM factor graph on low-contrast images</span></div><em>About 78% less alignment error</em></a></li>
+      <li><a class="panel rise" href="projects.html#ar-tool"><div><b>Augmented reality tool</b><span>Camera calibration and pose from a chessboard, in C++</span></div><em>0.14 px reprojection error</em></a></li>
+      <li><a class="panel rise" href="projects.html#gesture-cnn"><div><b>Hand gesture recognition</b><span>A CNN that reads 18 gestures from a camera</span></div><em>97%+ test accuracy</em></a></li>
+      <li><a class="panel rise" href="projects.html#cnn-car"><div><b>Self-driving in simulation</b><span>End-to-end steering learned from 10k+ frames</span></div><em>Under 0.1 rad steering error</em></a></li>
+      <li><a class="panel rise" href="projects.html#gps-imu-kf"><div><b>GPS and IMU fusion</b><span>A Kalman filter for 2D pose, with the IMU bias measured first</span></div><em>Python and ROS</em></a></li>
+      <li><a class="panel rise" href="projects.html#quad-control"><div><b>Quadcopter control</b><span>MPC, LQR and mu-synthesis, checked with Monte Carlo runs</span></div><em>MATLAB and Simulink</em></a></li>
     </ul>
   </div>
 </section>
 
-<section class="band mist" id="experience">
+<section class="band" id="experience">
   <div class="wrap">
-    <div class="intro"><h2>Where I've worked</h2><p class="lead">Turning ideas into reality, on a factory floor, outdoors and in warehouses. <a href="about.html">The full version</a></p></div>
+    <div class="intro rise"><h2>Where I've worked</h2><p class="lead">Turning ideas into reality, in production, outdoors and in warehouses. <a href="about.html" style="color:var(--text)">Read the full version</a></p></div>
     <ol class="jobs">
-      <li><span>Mar 2025 to now</span><div><h3>Robotics Engineer</h3><p class="at">Futaba Corporation of America, Huntsville, Alabama</p><p>I own 3 production systems, 5 cells in all: barcode vision, pre-coat inspection and epoxy dispensing.</p></div></li>
+      <li><span>Mar 2025 to now</span><div><h3>Robotics Engineer</h3><p class="at">Futaba Corporation of America, Huntsville, Alabama</p><p>I own 3 production systems, 5 cells in all: robot vision, inspection and dispensing.</p></div></li>
       <li><span>Aug 2024 to Mar 2025</span><div><h3>Robotics Software Engineer, Contract</h3><p class="at">Tekflaire, Texas</p><p>Localization, navigation and perception for an outdoor mobile robot.</p></div></li>
       <li><span>Sep 2022 to May 2024</span><div><h3>MS in Robotics</h3><p class="at">Northeastern University, Boston</p></div></li>
       <li><span>Aug 2020 to Jul 2022</span><div><h3>Robotics Engineer</h3><p class="at">Citus Infotech, India</p><p>LiDAR mapping and navigation for warehouse robots, and motor control for a sorting cell.</p></div></li>
@@ -257,18 +224,16 @@
   </div>
 </section>
 
-<section class="band blue" id="contact">
-  <div class="wrap talk">
-    <div>
-      <h2>Let's talk about what your robot can't see yet</h2>
-      <a class="mail" href="mailto:ping2sujai@gmail.com">ping2sujai@gmail.com</a>
-      <div class="row">
-        <a class="btn" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
-        <a class="btn" href="https://github.com/Sujai-Rajan">GitHub</a>
-        <a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      </div>
+<section class="band" id="contact">
+  <div class="wrap talk rise">
+    <h2>Need a robot that knows where it is?</h2>
+    <p class="lead">The work I want next is perception and SLAM. I'm in Huntsville, Alabama, and open to moving anywhere in the US.</p>
+    <a class="mail" href="mailto:ping2sujai@gmail.com">ping2sujai@gmail.com</a>
+    <div class="row">
+      <a class="btn" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
+      <a class="btn line" href="https://github.com/Sujai-Rajan">GitHub</a>
+      <a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
-    <div><svg class="code" viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="Data matrix code that opens Sujai Rajan on LinkedIn"><path d="M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM23 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM21 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM17 16h1v1h-1zM21 16h1v1h-1zM0 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM0 23h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1z" fill="#07171f"/></svg><p class="note">A real data matrix. Scan it with a barcode app and it opens my LinkedIn.</p></div>
   </div>
 </section>
 </main>

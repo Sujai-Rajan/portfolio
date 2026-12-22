@@ -6,7 +6,7 @@
 <title>Projects: perception, SLAM and robot cells | Sujai Rajan</title>
 <meta name="description" content="All of Sujai Rajan's robotics projects: SLAM, 3D reconstruction, sensor fusion, camera calibration and robot vision cells in production.">
 <meta name="author" content="Sujai Rajan">
-<meta name="theme-color" content="#1d9fcb">
+<meta name="theme-color" content="#050806">
 <link rel="canonical" href="https://sujai-rajan.github.io/portfolio/projects.html">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://sujai-rajan.github.io/portfolio/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A robot arm reading circuit boards on a blue bench, beside the name Sujai Rajan">
+<meta property="og:image:alt" content="A mobile robot mapping a home as a point cloud, beside the name Sujai Rajan">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
@@ -33,7 +33,7 @@
   <a class="cv" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
 </header>
 <main id="main">
-<section class="page blue"><div class="wrap">
+<section class="page"><div class="wrap">
   <h1>Projects</h1>
   <p class="lead">Perception first, then the production cells and control work. Some of these you can play with on the front page.</p>
   <div class="sift" id="grid" role="group" aria-label="Filter projects">
@@ -45,103 +45,101 @@
   </div>
 </div></section>
 <section class="band work" style="padding-top:0"><div class="wrap">
-    <article id="barcode-linking-robotic-cell" data-kind="p v">
-      <div><h2>Barcode vision cells</h2><p class="where">Futaba Corporation of America</p><p class="with">Python, ROS 2, OpenCV, 6-DOF arm, 8K camera</p><a class="go" href="index.html#linker">See it and try the reader</a></div>
-      <div><p class="lead">Two 6-DOF robot cells that find and read the data-matrix codes on both faces of a board and link them into one record.</p><ul><li>Cut cell cycle time from 45 s to 12 s after deployment, measured on the floor.</li><li>Every board is linked, which gives 100% traceability.</li><li>Tuned exposure and gain at the sensor and built the image preprocessing for glare-free reads under changing factory light.</li><li>Threaded motion, capture and decode, with an operator screen and image logging.</li></ul></div>
-    </article>
-    <article id="warehouse-slam-nav" data-kind="p">
+    <article class="panel" id="warehouse-slam-nav" data-kind="p">
       <div><h2>Warehouse mapping and navigation</h2><p class="where">Citus Infotech</p><p class="with">ROS, Cartographer, AMCL, move_base, 2D LiDAR, IMU</p><a class="go" href="index.html#slam">Drive the simulation</a></div>
       <div><p class="lead">Mapped warehouse floors with 2D LiDAR SLAM, then drove on the saved map.</p><ul><li>Chose Cartographer for its pose-graph loop closure, to keep the map consistent over large loops.</li><li>Corrected yaw drift from the wheel odometry by fusing an IMU.</li><li>Localized with AMCL and navigated with move_base.</li><li>Tuned particle counts, costmap inflation and DWA sim_time to hold clearance through narrow aisles.</li></ul></div>
     </article>
-    <article id="outdoor-amr" data-kind="p">
-      <div><h2>Outdoor mobile robot</h2><p class="where">Tekflaire</p><p class="with">ROS 2, Nav2, EKF, Jetson Nano, 2D LiDAR, IMU, GPS</p><a class="go" href="index.html#outdoor">Try the simulation</a></div>
-      <div><p class="lead">The software stack for an outdoor robot on client hardware, from sensor bring-up to field validation and handoff.</p><ul><li>Cut heading error from 10-30 degrees to about 2 with hard and soft-iron calibration and an EKF over IMU, LiDAR and GPS.</li><li>Brought up 2D LiDAR, a 9-axis IMU, GPS and a camera on a Jetson Nano in ROS 2, with frames and time sync.</li><li>Tuned Nav2 costmaps, DWA and A* against logged hardware runs.</li></ul></div>
-    </article>
-    <article id="pc-recon" data-kind="p">
+    <article class="panel" id="pc-recon" data-kind="p">
       <div><h2>3D reconstruction from photos</h2><p class="where">Northeastern University</p><p class="with">Python, OpenCV, GTSAM, Open3D, SIFT, RANSAC</p><a class="go" href="index.html#sfm">Run the simulation</a></div>
       <div><p class="lead">A structure-from-motion pipeline that turns a sequence of images into a 3D point cloud.</p><ul><li>Matched SIFT features and estimated the fundamental matrix with RANSAC to reject bad matches.</li><li>Triangulated the points and refined everything with GTSAM bundle adjustment.</li><li>Cut reprojection error by 93%.</li></ul></div>
     </article>
-    <article id="underwater-stitch" data-kind="p">
-      <div><h2>Underwater mosaics</h2><p class="where">Northeastern University</p><p class="with">Python, OpenCV, GTSAM, SIFT, RANSAC, Levenberg-Marquardt</p></div>
-      <div><p class="lead">Stitched overlapping images from an underwater vehicle into one large map.</p><ul><li>Brought out detail in low-contrast frames with CLAHE before matching.</li><li>Aligned frames with SIFT and RANSAC, then optimized the homographies in a GTSAM factor graph.</li><li>Cut alignment error by about 78%.</li></ul></div>
+    <article class="panel" id="outdoor-amr" data-kind="p">
+      <div><h2>Outdoor mobile robot</h2><p class="where">Tekflaire</p><p class="with">ROS 2, Nav2, EKF, Jetson Nano, 2D LiDAR, IMU, GPS</p><a class="go" href="index.html#outdoor">Try the simulation</a></div>
+      <div><p class="lead">The software stack for an outdoor robot on client hardware, from sensor bring-up to field validation and handoff.</p><ul><li>Cut heading error from 10-30 degrees to about 2 with hard and soft-iron calibration and an EKF over IMU, LiDAR and GPS.</li><li>Brought up 2D LiDAR, a 9-axis IMU, GPS and a camera on a Jetson Nano in ROS 2, with frames and time sync.</li><li>Tuned Nav2 costmaps, DWA and A* against logged hardware runs.</li></ul></div>
     </article>
-    <article id="terrain-perception" data-kind="p">
-      <div><h2>Drivable ground from one camera</h2><p class="where">Tekflaire</p><p class="with">Python, OpenCV, Jetson Nano</p><a class="go" href="index.html#outdoor">Try the simulation</a></div>
-      <div><p class="lead">Sorts ground a robot can cross from ground it can't, using a single camera in changing daylight.</p><ul><li>Built the terrain segmentation and feature detection in OpenCV.</li><li>Adapted published traversability methods to run at about 10 fps on a Jetson Nano.</li></ul></div>
-    </article>
-    <article id="stretch" data-kind="p">
+    <article class="panel" id="stretch" data-kind="p">
       <div><h2>Household robot on Stretch RE2</h2><p class="where">Northeastern University, team of two</p><p class="with">ROS 2, Python, Gazebo, RViz, MoveIt2, SLAM, OpenCV, 2D LiDAR, ArUco</p><a class="go" href="index.html#stretch">See the robot</a></div>
       <div><p class="lead">A home assistant that maps, drives, finds objects and faces, grasps and delivers.</p><ul><li>Built it in Gazebo first, then moved it to the real robot.</li><li>Used ArUco markers for pose estimation and gestures for interaction.</li><li>Finished 13 of 15 live delivery runs. Both failures were in the grasp.</li></ul></div>
     </article>
-    <article id="pre-coat-inspection-cell" data-kind="p v">
-      <div><h2>Pre-coat inspection cell</h2><p class="where">Futaba Corporation of America</p><p class="with">C, C++, OpenCV, LabWindows/CVI, data matrix, SMEMA</p><a class="go" href="index.html#inspection">Try the inspection</a></div>
-      <div><p class="lead">Checks every board before conformal coating, which can't be undone.</p><ul><li>Verifies alignment, connectors, caps, orientation and data-matrix identity.</li><li>Runs one worker thread per board, so motion and vision overlap across a pallet.</li><li>Eliminated the scrap that came from coating mis-oriented and unmasked boards.</li></ul></div>
+    <article class="panel" id="terrain-perception" data-kind="p">
+      <div><h2>Drivable ground from one camera</h2><p class="where">Tekflaire</p><p class="with">Python, OpenCV, Jetson Nano</p><a class="go" href="index.html#outdoor">Try the simulation</a></div>
+      <div><p class="lead">Sorts ground a robot can cross from ground it can't, using a single camera in changing daylight.</p><ul><li>Built the terrain segmentation and feature detection in OpenCV.</li><li>Adapted published traversability methods to run at about 10 fps on a Jetson Nano.</li></ul></div>
     </article>
-    <article id="ar-tool" data-kind="p">
+    <article class="panel" id="underwater-stitch" data-kind="p">
+      <div><h2>Underwater mosaics</h2><p class="where">Northeastern University</p><p class="with">Python, OpenCV, GTSAM, SIFT, RANSAC, Levenberg-Marquardt</p></div>
+      <div><p class="lead">Stitched overlapping images from an underwater vehicle into one large map.</p><ul><li>Brought out detail in low-contrast frames with CLAHE before matching.</li><li>Aligned frames with SIFT and RANSAC, then optimized the homographies in a GTSAM factor graph.</li><li>Cut alignment error by about 78%.</li></ul></div>
+    </article>
+    <article class="panel" id="ar-tool" data-kind="p">
       <div><h2>Augmented reality tool</h2><p class="where">Northeastern University</p><p class="with">C++, OpenCV, camera calibration, pose estimation, ORB</p></div>
       <div><p class="lead">Places virtual objects on live video so they stay put as the camera moves.</p><ul><li>Calibrated the camera to 0.14 px reprojection error.</li><li>Estimated pose from a chessboard and projected the objects into its frame.</li><li>Extended it to ORB keypoints.</li></ul></div>
     </article>
-    <article id="gps-imu-kf" data-kind="p">
+    <article class="panel" id="gps-imu-kf" data-kind="p">
       <div><h2>GPS and IMU fusion</h2><p class="where">Northeastern University</p><p class="with">ROS, Python, Kalman filter, GPS, IMU</p><a class="go" href="index.html#outdoor">Try the simulation</a></div>
       <div><p class="lead">A Kalman filter that fuses GPS and IMU topics into a 2D pose.</p><ul><li>Measured the IMU bias first, to cut the drift.</li></ul></div>
     </article>
-    <article id="gesture-cnn" data-kind="p l">
+    <article class="panel" id="barcode-linking-robotic-cell" data-kind="p v">
+      <div><h2>Barcode vision cells</h2><p class="where">Futaba Corporation of America</p><p class="with">Python, ROS 2, OpenCV, 6-DOF arm, 8K camera</p><a class="go" href="index.html#production">See it running</a></div>
+      <div><p class="lead">Two 6-DOF robot cells that find and read the data-matrix codes on both faces of a board and link them into one record.</p><ul><li>Cut cell cycle time from 45 s to 12 s after deployment, measured on the floor.</li><li>Every board is linked, which gives 100% traceability.</li><li>Tuned exposure and gain at the sensor and built the image preprocessing for glare-free reads under changing factory light.</li><li>Threaded motion, capture and decode, with an operator screen and image logging.</li></ul></div>
+    </article>
+    <article class="panel" id="gesture-cnn" data-kind="p l">
       <div><h2>Hand gesture recognition</h2><p class="where">Northeastern University</p><p class="with">C++, OpenCV, Keras, TensorFlow</p></div>
       <div><p class="lead">Recognizes 18 hand gestures from a camera and drives a calculator with them.</p><ul><li>Segmented the hand with background subtraction, motion detection and contours.</li><li>Trained a multi-layer CNN to 97%+ test accuracy.</li></ul></div>
     </article>
-    <article id="cnn-car" data-kind="p l">
+    <article class="panel" id="cnn-car" data-kind="p l">
       <div><h2>Self-driving car in simulation</h2><p class="where">Northeastern University</p><p class="with">Python, Keras, TensorFlow, OpenCV, imgaug</p></div>
       <div><p class="lead">A network that steers from the camera image alone, in the Udacity simulator.</p><ul><li>Trained on 10k+ augmented frames with YUV normalization and dropout.</li><li>Ran live with PID feedback and held under 0.1 rad of steering error over several tracks.</li></ul></div>
     </article>
-    <article id="obj-recog-2d" data-kind="p l">
+    <article class="panel" id="obj-recog-2d" data-kind="p l">
       <div><h2>Real-time 2D object recognition</h2><p class="where">Northeastern University</p><p class="with">Python, OpenCV, Hu moments, kNN</p></div>
       <div><p class="lead">Recognizes objects on a table from their shape.</p><ul><li>Segmented with thresholding and morphological filtering.</li><li>Used Hu moments as features and kNN to classify, scored with a confusion matrix.</li></ul></div>
     </article>
-    <article id="cbir" data-kind="p">
+    <article class="panel" id="cbir" data-kind="p">
       <div><h2>Image search by content</h2><p class="where">Northeastern University</p><p class="with">Python, OpenCV</p></div>
       <div><p class="lead">Finds similar images from color, texture and layout.</p><ul><li>Weighted spatial histograms with Sobel and Laws filter texture beat the simple baselines.</li></ul></div>
     </article>
-    <article id="deep-recognition" data-kind="l">
+    <article class="panel" id="deep-recognition" data-kind="l">
       <div><h2>Digit recognition and transfer learning</h2><p class="where">Northeastern University</p><p class="with">Python, PyTorch, Torchvision</p></div>
       <div><p class="lead">A CNN trained on digits, then moved to new symbols including Greek letters.</p><ul><li>Swept layers, filters, dropout and hidden nodes to tune it.</li></ul></div>
     </article>
-    <article id="har-mpm" data-kind="l">
+    <article class="panel" id="har-mpm" data-kind="l">
       <div><h2>Human activity recognition</h2><p class="where">Northeastern University</p><p class="with">Python, Keras, 1D CNN, UCI dataset</p></div>
       <div><p class="lead">Classifies 8 activities from ambient sensors in a room.</p><ul><li>Removed collinear features, scaled the inputs and balanced the classes.</li><li>Reached about 91% test accuracy with a 5-layer 1D CNN.</li></ul></div>
     </article>
-    <article id="epoxy-dispensing-cell" data-kind="v">
-      <div><h2>Epoxy dispensing cell</h2><p class="where">Futaba Corporation of America</p><p class="with">Python, PySide6, 6-DOF arm, GPIO, 3D printing</p><a class="go" href="index.html#epoxy">Try the simulation</a></div>
-      <div><p class="lead">A 6-DOF arm and a two-part applicator, built in-house to replace a hand-gun station.</p><ul><li>Owned it from concept through commissioning and operator training, and freed up a dedicated operator.</li><li>Wrote the control software in Python: motion, I/O, threading, recipes and the operator screen.</li><li>Each board variant loads as a module, without touching the core code.</li><li>Collapsed seven blocking GPIO reads into one cached poll per cycle.</li><li>Sets bead width with robot speed against a fixed dispense rate, and keeps toolpaths valid with a 3D-printed nozzle gauge.</li></ul></div>
-    </article>
-    <article id="conveyor-throughput-platform" data-kind="v">
-      <div><h2>Conveyor and seven-axis motion</h2><p class="where">Futaba Corporation of America</p><p class="with">Marlin, G-code, stepper control, SMEMA</p><a class="go" href="index.html#inspection">Try the inspection</a></div>
-      <div><p class="lead">A two-stage conveyor that feeds pallets into the inspection cell without a gap.</p><ul><li>Raised coating throughput about 65%, worked out from boards in process.</li><li>Reflashed a 32-bit controller with custom Marlin firmware to drive the camera and conveyors over G-code.</li><li>Seven stepper axes with sensorless homing.</li></ul></div>
-    </article>
-    <article id="safety-io-validation" data-kind="v">
-      <div><h2>Safety, I/O and release testing</h2><p class="where">Futaba Corporation of America</p><p class="with">Light curtains, E-stop, digital I/O, self-tests</p></div>
-      <div><p class="lead">The part that lets operators run the cells on their own from day one.</p><ul><li>Integrated emergency stops, light curtains, photoelectric sensors and tower lights, with pause, resume and fault recovery.</li><li>Tested each cell against golden and known-failed boards before release.</li><li>Added startup self-tests for I/O, robot, camera and homing, plus failed-image logging.</li><li>Shipped each release as one versioned executable.</li></ul></div>
-    </article>
-    <article id="quad-control" data-kind="c">
+    <article class="panel" id="quad-control" data-kind="c">
       <div><h2>Quadcopter control</h2><p class="where">Northeastern University</p><p class="with">MATLAB, Simulink, Python</p></div>
       <div><p class="lead">Trajectory tracking that holds up when the model is wrong.</p><ul><li>MPC for tracking and LQR to trade tracking against energy.</li><li>Checked mu-synthesis robust control with Monte Carlo runs.</li></ul></div>
     </article>
-    <article id="conveyor-sorting-pid" data-kind="c v">
+    <article class="panel" id="pre-coat-inspection-cell" data-kind="p v">
+      <div><h2>Pre-coat inspection cell</h2><p class="where">Futaba Corporation of America</p><p class="with">C, C++, OpenCV, LabWindows/CVI, data matrix, SMEMA</p></div>
+      <div><p class="lead">Checks every board before conformal coating, which can't be undone.</p><ul><li>Verifies alignment, connectors, caps, orientation and data-matrix identity.</li><li>Runs one worker thread per board, so motion and vision overlap across a pallet.</li><li>Eliminated the scrap that came from coating mis-oriented and unmasked boards.</li></ul></div>
+    </article>
+    <article class="panel" id="epoxy-dispensing-cell" data-kind="v">
+      <div><h2>Epoxy dispensing cell</h2><p class="where">Futaba Corporation of America</p><p class="with">Python, PySide6, 6-DOF arm, GPIO, 3D printing</p></div>
+      <div><p class="lead">A 6-DOF arm and a two-part applicator, built in-house to replace a hand-gun station.</p><ul><li>Owned it from concept through commissioning and operator training, and freed up a dedicated operator.</li><li>Wrote the control software in Python: motion, I/O, threading, recipes and the operator screen.</li><li>Each board variant loads as a module, without touching the core code.</li><li>Collapsed seven blocking GPIO reads into one cached poll per cycle.</li><li>Sets bead width with robot speed against a fixed dispense rate, and keeps toolpaths valid with a 3D-printed nozzle gauge.</li></ul></div>
+    </article>
+    <article class="panel" id="conveyor-throughput-platform" data-kind="v">
+      <div><h2>Conveyor and seven-axis motion</h2><p class="where">Futaba Corporation of America</p><p class="with">Marlin, G-code, stepper control, SMEMA</p></div>
+      <div><p class="lead">A two-stage conveyor that feeds pallets into the inspection cell without a gap.</p><ul><li>Raised coating throughput about 65%, worked out from boards in process.</li><li>Reflashed a 32-bit controller with custom Marlin firmware to drive the camera and conveyors over G-code.</li><li>Seven stepper axes with sensorless homing.</li></ul></div>
+    </article>
+    <article class="panel" id="safety-io-validation" data-kind="v">
+      <div><h2>Safety, I/O and release testing</h2><p class="where">Futaba Corporation of America</p><p class="with">Light curtains, E-stop, digital I/O, self-tests</p></div>
+      <div><p class="lead">The part that lets operators run the cells on their own from day one.</p><ul><li>Integrated emergency stops, light curtains, photoelectric sensors and tower lights, with pause, resume and fault recovery.</li><li>Tested each cell against golden and known-failed boards before release.</li><li>Added startup self-tests for I/O, robot, camera and homing, plus failed-image logging.</li><li>Shipped each release as one versioned executable.</li></ul></div>
+    </article>
+    <article class="panel" id="conveyor-sorting-pid" data-kind="c v">
       <div><h2>Conveyor sorting cell</h2><p class="where">Citus Infotech</p><p class="with">C++, PID, motion control, firmware</p></div>
       <div><p class="lead">Motion boards and firmware for a sorting cell, built with a wider engineering team.</p><ul><li>Wrote PID velocity control in C++.</li><li>Tuned the loop to stop it oscillating under changing load.</li></ul></div>
     </article>
 </div></section>
-<section class="band blue" id="contact">
-  <div class="wrap talk">
-    <div>
-      <h2>Let's talk about what your robot can't see yet</h2>
-      <a class="mail" href="mailto:ping2sujai@gmail.com">ping2sujai@gmail.com</a>
-      <div class="row">
-        <a class="btn" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
-        <a class="btn" href="https://github.com/Sujai-Rajan">GitHub</a>
-        <a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      </div>
+<section class="band" id="contact">
+  <div class="wrap talk rise">
+    <h2>Need a robot that knows where it is?</h2>
+    <p class="lead">The work I want next is perception and SLAM. I'm in Huntsville, Alabama, and open to moving anywhere in the US.</p>
+    <a class="mail" href="mailto:ping2sujai@gmail.com">ping2sujai@gmail.com</a>
+    <div class="row">
+      <a class="btn" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
+      <a class="btn line" href="https://github.com/Sujai-Rajan">GitHub</a>
+      <a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
-    <div><svg class="code" viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="Data matrix code that opens Sujai Rajan on LinkedIn"><path d="M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM23 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM21 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM17 16h1v1h-1zM21 16h1v1h-1zM0 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM0 23h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1z" fill="#07171f"/></svg><p class="note">A real data matrix. Scan it with a barcode app and it opens my LinkedIn.</p></div>
   </div>
 </section>
 </main>
