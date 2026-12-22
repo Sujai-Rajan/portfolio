@@ -1,710 +1,86 @@
-<!-- about.html (Experience / Career Log) --> 
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Career log for Sujai Rajan: production machine-vision and robotic cells at Futaba, an outdoor autonomous mobile robot at Tekflaire, and warehouse SLAM and navigation at Citus Infotech." />
-    <meta name="author" content="Sujai Rajan" />
-    <link rel="canonical" href="https://sujai-rajan.github.io/portfolio/about.html" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sujai Rajan &#8212; Robotics Engineer" />
-    <meta property="og:title" content="Experience &#8212; Robotics Engineer at Futaba, Tekflaire, Citus | Sujai Rajan" />
-    <meta property="og:description" content="Career log for Sujai Rajan: production machine-vision and robotic cells at Futaba, an outdoor autonomous mobile robot at Tekflaire, and warehouse SLAM and navigation at Citus Infotech." />
-    <meta property="og:url" content="https://sujai-rajan.github.io/portfolio/about.html" />
-    <meta property="og:image" content="https://sujai-rajan.github.io/portfolio/assets/og-cover.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sujai Rajan, Robotics Engineer" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Experience &#8212; Robotics Engineer at Futaba, Tekflaire, Citus | Sujai Rajan" />
-    <meta name="twitter:description" content="Career log for Sujai Rajan: production machine-vision and robotic cells at Futaba, an outdoor autonomous mobile robot at Tekflaire, and warehouse SLAM and navigation at Citus Infotech." />
-    <meta name="twitter:image" content="https://sujai-rajan.github.io/portfolio/assets/og-cover.png" />
-
-    <script
-      defer
-      src="https://cloud.umami.is/script.js"
-      data-website-id="f31f3775-a276-4172-b48b-6ec21cb9427d"
-    ></script>
-    <title>Experience &#8212; Robotics Engineer at Futaba, Tekflaire, Citus | Sujai Rajan</title>
-
-    <!-- Tailwind CSS v4 (Play CDN) -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Framer Motion (UMD) -->
-    <script defer src="https://unpkg.com/framer-motion@12.23.26/dist/framer-motion.js"></script>
-
-    <style type="text/tailwindcss">
-      @theme {
-        --color-obsidian: #050505;
-        --color-cyberlime: #ccff00;
-        --color-cobalt: #2e66ff;
-        --color-glass: rgba(255, 255, 255, 0.06);
-        --color-glass-strong: rgba(255, 255, 255, 0.09);
-        --color-stroke: rgba(255, 255, 255, 0.12);
-        --shadow-neon: 0 0 0 1px rgba(204, 255, 0, 0.18), 0 0 40px rgba(204, 255, 0, 0.08),
-          0 0 120px rgba(46, 102, 255, 0.06);
-        --shadow-neon-strong: 0 0 0 1px rgba(204, 255, 0, 0.28), 0 0 60px rgba(204, 255, 0, 0.12),
-          0 0 160px rgba(46, 102, 255, 0.1);
-      }
-
-      html,
-      body {
-        background: var(--color-obsidian);
-        color: white;
-        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-        overflow-x: hidden;
-      }
-
-      button:not(:disabled) {
-        cursor: pointer;
-      }
-
-      .mono {
-        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-          "Courier New", monospace;
-      }
-
-      .glass {
-        background: var(--color-glass);
-        border: 1px solid var(--color-stroke);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-      }
-
-      .glass-strong {
-        background: var(--color-glass-strong);
-        border: 1px solid var(--color-stroke);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-      }
-
-      .neon-ring {
-        box-shadow: var(--shadow-neon);
-      }
-
-      .neon-ring-strong {
-        box-shadow: var(--shadow-neon-strong);
-      }
-
-      .hover-lift {
-        transition: transform 280ms ease, box-shadow 280ms ease, border-color 280ms ease, background 280ms ease;
-        will-change: transform, box-shadow;
-      }
-      .hover-lift:hover {
-        transform: translateY(-6px);
-        box-shadow: var(--shadow-neon-strong);
-        border-color: rgba(204, 255, 0, 0.28);
-        background: rgba(255, 255, 255, 0.075);
-      }
-
-      /* Animated mesh gradient */
-      .mesh {
-        background:
-          radial-gradient(900px 620px at 12% 18%, rgba(204, 255, 0, 0.16), transparent 55%),
-          radial-gradient(860px 590px at 82% 20%, rgba(46, 102, 255, 0.18), transparent 55%),
-          radial-gradient(760px 560px at 66% 86%, rgba(204, 255, 0, 0.10), transparent 55%),
-          radial-gradient(900px 700px at 22% 80%, rgba(46, 102, 255, 0.10), transparent 55%),
-          linear-gradient(to bottom, rgba(255, 255, 255, 0.03), transparent 22%, rgba(255, 255, 255, 0.02));
-        filter: saturate(1.12) contrast(1.05);
-        animation: meshShift 17s ease-in-out infinite alternate;
-        transform: translateZ(0);
-      }
-      @keyframes meshShift {
-        0% {
-          transform: translate3d(0, 0, 0) scale(1);
-          filter: saturate(1.05) contrast(1.05);
-        }
-        100% {
-          transform: translate3d(0, -10px, 0) scale(1.02);
-          filter: saturate(1.25) contrast(1.1);
-        }
-      }
-
-      .scanlines {
-        background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-        background-size: 100% 6px;
-        opacity: 0.10;
-        mix-blend-mode: overlay;
-        pointer-events: none;
-      }
-
-      .vignette {
-        background: radial-gradient(circle at 50% 10%, transparent 0%, rgba(0, 0, 0, 0.74) 62%, rgba(0, 0, 0, 0.92) 100%);
-        pointer-events: none;
-      }
-
-      /* Timeline */
-      .timeline {
-        position: relative;
-      }
-      .timeline::before {
-        content: "";
-        position: absolute;
-        top: 0px;
-        bottom: 8px;
-        left: 14px;
-        width: 2px;
-        background: linear-gradient(to bottom, rgba(204, 255, 0, 0.0), rgba(204, 255, 0, 0.55), rgba(46, 102, 255, 0.45), rgba(204, 255, 0, 0.0));
-        filter: drop-shadow(0 0 16px rgba(204,255,0,0.18));
-      }
-      .node {
-        position: relative;
-        padding-left: 44px;
-      }
-      .dot {
-        position: absolute;
-        left: 6px;
-        top: 12px;
-        width: 18px;
-        height: 18px;
-        border-radius: 999px;
-        background: rgba(204, 255, 0, 0.12);
-        border: 1px solid rgba(204, 255, 0, 0.28);
-        box-shadow: 0 0 22px rgba(204,255,0,0.18);
-      }
-      .dot::after {
-        content: "";
-        position: absolute;
-        inset: 5px;
-        border-radius: 999px;
-        background: #ccff00;
-        box-shadow: 0 0 20px rgba(204,255,0,0.55);
-      }
-
-      /* Tilt */
-      .tilt {
-        transform-style: preserve-3d;
-        perspective: 900px;
-      }
-      .tilt > .tilt-inner {
-        transform: translateZ(0);
-        will-change: transform;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .mesh {
-          animation: none !important;
-        }
-        .hover-lift {
-          transition: none !important;
-        }
-      }
-    </style>
-  </head>
-
-  <body class="min-h-screen">
-    <!-- Background -->
-    <div class="fixed inset-0 -z-50">
-      <div class="absolute inset-0 mesh"></div>
-      <div class="absolute inset-0 scanlines"></div>
-      <div class="absolute inset-0 vignette"></div>
-      <canvas id="stars" class="absolute inset-0 opacity-55"></canvas>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience: robotics engineer at Futaba, Tekflaire and Citus | Sujai Rajan</title>
+<meta name="description" content="Where Sujai Rajan has worked: production robot vision cells at Futaba, an outdoor mobile robot at Tekflaire and warehouse SLAM at Citus Infotech.">
+<meta name="author" content="Sujai Rajan">
+<meta name="theme-color" content="#ffe600">
+<link rel="canonical" href="https://sujai-rajan.github.io/portfolio/about.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sujai Rajan, Robotics Engineer">
+<meta property="og:title" content="Experience: robotics engineer at Futaba, Tekflaire and Citus | Sujai Rajan">
+<meta property="og:description" content="Where Sujai Rajan has worked: production robot vision cells at Futaba, an outdoor mobile robot at Tekflaire and warehouse SLAM at Citus Infotech.">
+<meta property="og:url" content="https://sujai-rajan.github.io/portfolio/about.html">
+<meta property="og:image" content="https://sujai-rajan.github.io/portfolio/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A robot arm reading circuit boards on a blue bench, beside the name Sujai Rajan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f31f3775-a276-4172-b48b-6ec21cb9427d"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="me" href="index.html">Sujai Rajan</a>
+  <a href="projects.html">Projects</a>
+  <a href="about.html" aria-current="page">Experience</a>
+  <a href="contact.html">Contact</a>
+  <a class="cv" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+</header>
+<main id="main">
+<section class="page lemon"><div class="wrap">
+  <h1>Experience</h1>
+  <p class="lead">I started in mechanical engineering and kept moving toward the part where the robot has to see. The work I want next is perception and SLAM.</p>
+</div></section>
+<section class="band" id="work"><div class="wrap">
+  <ol class="jobs">
+    <li><span>Mar 2025 to now</span><div><h3>Robotics Engineer</h3><p class="at">Futaba Corporation of America, Huntsville, Alabama</p><ul><li>Own 3 production systems, 5 cells in all, running across 2 lines.</li><li>Built two 6-DOF vision cells in Python, ROS 2 and OpenCV that read the data-matrix codes on both faces of a board and link them into one record. Cell cycle time went from 45 s to 12 s after deployment.</li><li>Designed an inspection cell in C and C++ that checks every board before conformal coating, with one worker thread per board so motion and vision overlap across a pallet.</li><li>Raised coating throughput about 65%, worked out from boards in process, with a two-stage conveyor on a 32-bit controller running custom Marlin firmware.</li><li>Took an epoxy dispensing cell from concept through commissioning and operator training. It replaced a hand-gun station and freed up a dedicated operator.</li><li>Integrated the safety and I/O on every cell, with fault recovery, startup self-tests and work instructions so operators run them on their own.</li></ul></div></li>
+    <li><span>Aug 2024 to Mar 2025</span><div><h3>Robotics Software Engineer, Contract</h3><p class="at">Tekflaire, Texas</p><ul><li>Delivered the software stack for an outdoor mobile robot on client hardware: sensor bring-up in ROS 2, frames, time sync and field validation through handoff.</li><li>Cut heading error from 10-30 degrees to about 2 with compass calibration and an EKF over IMU, LiDAR and GPS.</li><li>Tuned Nav2 costmaps, DWA and A* against logged hardware runs.</li><li>Built the camera-based terrain segmentation, running at about 10 fps on a Jetson Nano.</li></ul></div></li>
+    <li><span>Aug 2020 to Jul 2022</span><div><h3>Robotics Engineer</h3><p class="at">Citus Infotech, India</p><ul><li>Mapped warehouse floors with 2D LiDAR SLAM in Cartographer, and corrected wheel-odometry yaw drift with an IMU.</li><li>Set up autonomous navigation with AMCL and move_base, tuned for clearance through narrow aisles.</li><li>Wrote PID velocity control in C++ for a conveyor sorting cell.</li></ul></div></li>
+  </ol>
+</div></section>
+<section class="band mist" id="education"><div class="wrap">
+  <div class="intro"><h2>Education</h2></div>
+  <ol class="jobs">
+    <li><span>Sep 2022 to May 2024</span><div><h3>MS in Robotics</h3><p class="at">Northeastern University, Boston</p><p>Autonomous Field Robotics, Pattern Recognition and Computer Vision, Robot Sensing and Navigation, Robotic Science and Systems, Machine Learning, Neural Networks and Deep Learning, Control Systems, Robot Mechanics and Control.</p></div></li>
+    <li><span>Aug 2017 to Apr 2021</span><div><h3>BTech in Mechanical Engineering</h3><p class="at">Vellore Institute of Technology, India</p></div></li>
+  </ol>
+</div></section>
+<section class="band deep" id="skills"><div class="wrap">
+  <div class="intro"><h2>What I work with</h2></div>
+  <div class="skills">
+    <div><h3>Perception and vision</h3><p>OpenCV, camera calibration, pose estimation, object detection, stereo and 3D vision, image processing, GTSAM</p></div>
+    <div><h3>Navigation and estimation</h3><p>SLAM, localization, mapping, sensor fusion, EKF and Kalman filtering, costmaps, DWA, A*, sim-to-real</p></div>
+    <div><h3>Languages and frameworks</h3><p>Python, C++, C, MATLAB, Linux, Git, ROS, ROS 2, Gazebo, RViz, MoveIt2, Nav2, AMCL, Cartographer</p></div>
+    <div><h3>Machine learning</h3><p>PyTorch, TensorFlow, Keras, CNNs, transfer learning</p></div>
+    <div><h3>Hardware and embedded</h3><p>LiDAR, IMU, GPS, cameras, Jetson Nano, Raspberry Pi, ESP32, Marlin firmware, G-code, GPIO</p></div>
+    <div><h3>Manufacturing</h3><p>6-DOF industrial arms, operator screens, MES, SMEMA, machine vision, traceability, SolidWorks, Inventor, AutoCAD</p></div>
+  </div>
+</div></section>
+<section class="band blue" id="contact">
+  <div class="wrap talk">
+    <div>
+      <h2>Let's talk about what your robot can't see yet</h2>
+      <a class="mail" href="mailto:ping2sujai@gmail.com">ping2sujai@gmail.com</a>
+      <div class="row">
+        <a class="btn" href="https://www.linkedin.com/in/sujai-r/">LinkedIn</a>
+        <a class="btn" href="https://github.com/Sujai-Rajan">GitHub</a>
+        <a class="btn line" href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
     </div>
-
-    <!-- Fixed Nav -->
-    <header class="fixed top-0 left-0 right-0 z-50">
-      <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mt-4 glass rounded-2xl">
-          <div class="flex items-center justify-between px-4 py-3 sm:px-5">
-            <a href="index.html" class="group flex items-center gap-3">
-              <div class="h-10 w-10 rounded-xl glass-strong neon-ring flex items-center justify-center" aria-hidden="true">
-                <div class="h-2.5 w-2.5 rounded-full" style="background:#ccff00; box-shadow: 0 0 22px rgba(204,255,0,.45)"></div>
-              </div>
-              <div class="leading-tight">
-                <div class="text-sm font-semibold tracking-wide">SUJAI RAJAN</div>
-                <div class="mono text-[11px] text-white/60 group-hover:text-white/80 transition">CAREER LOG</div>
-              </div>
-            </a>
-
-            <div class="hidden md:flex items-center gap-2">
-              <a href="index.html" class="px-3 py-2 rounded-xl text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition">Home</a>
-              <a href="projects.html" class="px-3 py-2 rounded-xl text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition">Projects</a>
-              <a href="about.html" class="px-3 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/5 transition">Experience</a>
-              <a href="contact.html" class="px-3 py-2 rounded-xl text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition">Contact</a>
-
-              <a
-                href="#work"
-                class="ml-2 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-black"
-                style="background:#ccff00"
-              >
-                <span>Jump to Timeline</span>
-                <span class="mono text-[12px]">↓</span>
-              </a>
-            </div>
-
-            <button id="mobileBtn" class="md:hidden rounded-xl px-3 py-2 glass hover:bg-white/5 transition" aria-label="Open menu">
-              <span class="mono text-xs text-white/80">MENU</span>
-            </button>
-          </div>
-
-          <div id="mobileMenu" class="hidden border-t border-white/10 px-4 py-3">
-            <div class="grid gap-2">
-              <a href="index.html" class="rounded-xl px-3 py-2 text-sm font-medium text-white/70 hover:bg-white/5 transition">Home</a>
-              <a href="projects.html" class="rounded-xl px-3 py-2 text-sm font-medium text-white/70 hover:bg-white/5 transition">Projects</a>
-              <a href="about.html" class="rounded-xl px-3 py-2 text-sm font-medium text-white/90 hover:bg-white/5 transition">Experience</a>
-              <a href="contact.html" class="rounded-xl px-3 py-2 text-sm font-medium text-white/70 hover:bg-white/5 transition">Contact</a>
-            </div>
-          </div>
-        </div>
-      </nav>
-    </header>
-
-    <main class="pt-28 sm:pt-32">
-      <!-- Academic timeline (education + evolution) -->
-      <section id="education" class="mt-1 sm:mt-1 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="glass rounded-3xl p-6 sm:p-8 neon-ring">
-          <div class="flex items-end justify-between gap-4">
-            <div>
-              <div class="mono text-xs text-white/60">ACADEMIC TIMELINE</div>
-              <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Engineering Evolution <span class="text-white/60">—</span> <span style="color:#ccff00">M.S. Robotics</span>
-              </h2>
-            </div>
-            <a href="projects.html#grid" class="hidden sm:inline-flex items-center gap-2 rounded-2xl px-4 py-3 font-semibold glass hover:bg-white/5 transition">
-              <span>Open Projects</span>
-              <span class="mono text-sm" style="color:#2e66ff">→</span>
-            </a>
-          </div>
-
-          <div class="mt-6 flex flex-col lg:flex-row gap-4">
-            <!-- Education: 40% -->
-            <div class="lg:w-2/5 w-full glass-strong rounded-3xl p-5 sm:p-6 hover-lift">
-              <div class="mono text-xs text-white/60">EDUCATION</div>
-              <div class="mt-2 text-xl font-bold">Master in Robotics</div>
-              <div class="mt-1 text-white/70">Northeastern University, Boston</div>
-              <div class="mt-3 mono text-[11px] text-white/60">COURSES COMPLETED</div>
-              <div class="mt-2 flex flex-col gap-2">
-                <ul class="flex flex-col gap-2">
-                  <li class="mono text-[11px] rounded-xl px-2 py-1 glass block">Autonomous Field Robotics</li>
-                  <li class="mono text-[11px] rounded-xl px-2 py-1 glass block">Control Systems Engineering</li>
-                  <li class="mono text-[11px] rounded-xl px-2 py-1 glass block">Machine Learning</li>
-                  <li class="mono text-[11px] rounded-xl px-2 py-1 glass block">Neural Networks and Deep Learning</li>
-                  <li class="mono text-[11px] rounded-xl px-2 py-1 glass block">Pattern Recognition and Computer Vision</li>
-                  <li class="mono text-[11px] rounded-xl px-2 py-1 glass block">Robot Mechanics and Control</li>
-                  <li class="mono text-[11px] rounded-xl px-2 py-1 glass block">Robot Sensing and Navigation</li>
-                  <li class="mono text-[11px] rounded-xl px-2 py-1 glass block">Robotic Science and Systems</li>
-                </ul>
-              </div>
-            </div>
-            <!-- Evolution: 60% -->
-            <div class="lg:w-3/5 w-full grid gap-4">
-              <div class="glass-strong rounded-3xl p-5 sm:p-6 hover-lift h-full flex flex-col">
-                <div class="mono text-xs text-white/60">EVOLUTION TRACK</div>
-                <div class="mt-2 grid gap-3 flex-1">
-                  <div class="glass rounded-2xl p-4">
-                    <div class="mono text-[11px] text-white/60">PHASE 1</div>
-                    <div class="mt-1 font-bold text-white/90">Classical Vision Foundations</div>
-                    <div class="mt-1 text-sm text-white/70">2D recognition, CBIR, AR calibration, and real-time pipelines.</div>
-                  </div>
-                  <div class="glass rounded-2xl p-4">
-                    <div class="mono text-[11px] text-white/60">PHASE 2</div>
-                    <div class="mt-1 font-bold text-white/90">Deep Learning Perception</div>
-                    <div class="mt-1 text-sm text-white/70">CNNs for driving and gesture recognition + transfer learning for robustness.</div>
-                  </div>
-                  <div class="glass rounded-2xl p-4">
-                    <div class="mono text-[11px] text-white/60">PHASE 3</div>
-                    <div class="mt-1 font-bold text-white/90">Geometry + Optimization</div>
-                    <div class="mt-1 text-sm text-white/70">3D reconstruction and underwater mosaicing with GTSAM factor graphs.</div>
-                  </div>
-                  <div class="glass rounded-2xl p-4">
-                    <div class="mono text-[11px] text-white/60">PHASE 4</div>
-                    <div class="mt-1 font-bold text-white/90">Controls + Sensor Fusion</div>
-                    <div class="mt-1 text-sm text-white/70">MPC/LQR/robust control and Kalman filtering for navigation systems.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- Work Timeline -->
-      <section id="work" class="mt-8 sm:mt-8 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex items-end justify-between gap-4">
-          <div>
-            <div class="mono text-xs text-white/60">WORK HISTORY</div>
-            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Carrer Timeline <span class="text-white/60">—</span> <span style="color:#ccff00">Roles</span>
-            </h2>
-          </div>
-        </div>
-
-        <div class="mt-6 grid gap-4 lg:grid-cols-12">
-          <!-- Timeline column -->
-          <div class="lg:col-span-12 glass rounded-3xl p-6 sm:p-8 neon-ring">
-            <div class="timeline space-y-6">
-              <!-- Role 1 (placeholder) -->
-              <div class="node">
-                <div class="dot"></div>
-
-                <div class="glass-strong rounded-3xl p-5 sm:p-6 hover-lift">
-                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                    <div>
-                      <div class="text-xl font-bold">Robotics Engineer</div>
-                      <div class="mt-1 text-white/70">Futaba Corporation of America • Huntsville, AL</div>
-                    </div>
-                    <div class="mono text-[12px] text-white/60">Mar 2025 – Present</div>
-                  </div>
-
-                  <div class="mt-4 mono text-[11px] text-white/60">IMPACT</div>
-                  <ul class="mt-2 space-y-2 text-sm text-white/75 leading-relaxed">
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Owned an <b>epoxy dispensing cell</b> end-to-end, concept through commissioning and operator training — a <b>6-DOF arm</b> and two-part applicator built in-house to replace manual hand-gun application, lifting output from <b>~88 to ~235 boards/day</b> and freeing a dedicated operator.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Built the cell's control stack in <b>Python</b> (robot motion, digital I/O, threading, recipes, and the operator HMI) where each board variant loads as a runtime module without touching core code; collapsed seven blocking GPIO reads into one cached poll per cycle.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Programmed per-variant dispense toolpaths from engineering drawings, controlling bead width by modulating robot speed against a fixed dispense rate, with a 3D-printed go/no-go nozzle gauge holding toolpaths valid across nozzle changes.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Designed an inspection cell that checks every board before conformal coating in <b>C and C++</b>, verifying positional alignment, feature detection, and data-matrix identity at <b>100% traceability</b>, with per-board worker threads pipelining motion and vision to inspect concurrently across a pallet, catching bad boards before a coating that cannot be reworked.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Raised coating throughput <b>~65%</b> by replacing single-pallet hand loading with a two-stage conveyor feeding pallets continuously, on a 32-bit controller reflashed with custom <b>Marlin</b> firmware driving camera and conveyor motion over G-code with sensorless homing.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Delivered <b>two 6-DOF robotic vision cells</b> (Python, ROS2, OpenCV) locating and decoding data-matrix codes on both board faces and linking them into one record at <b>100% traceability</b>; applied multi-stage image preprocessing and optimized camera parameters for consistent, glare-free imaging under variable factory lighting, with operator HMI and image/CSV logging, and cut cycle time <b>~70%</b> post-deployment.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Integrated safety and I/O across cells (E-Stop, light curtains, photoelectric sensors, tower lights) with automatic pause/resume, fault recovery, and rev-controlled work instructions so operators run independently on day one.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Validated each cell offline against golden and failed units before release, with startup self-tests for I/O, robot nodes and camera connectivity, and axis homing, plus failed-image logging for debugging; shipped as compiled executables, one versioned build per release.</span></li>
-                  </ul>
-
-                  <div class="mt-4 flex flex-wrap gap-2">
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Machine Vision</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">OpenCV</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">ROS2</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Python</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">C / C++</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Motion Control</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Marlin</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Embedded</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Safety</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">HMI</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">MES / Traceability</span>
-                  </div>
-                </div>
-              </div>
-
-
-
-              <!-- Role 2 -->
-              <div class="node">
-                <div class="dot" style="border-color: rgba(46,102,255,0.35); background: rgba(46,102,255,0.12);"></div>
-
-                <div class="glass-strong rounded-3xl p-5 sm:p-6 hover-lift">
-                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                    <div>
-                      <div class="text-xl font-bold">Robotics Software Engineer</div>
-                      <div class="mt-1 text-white/70">Tekflaire • Texas</div>
-                    </div>
-                    <div class="mono text-[12px] text-white/60">Aug 2024 – Mar 2025</div>
-                  </div>
-
-                  <div class="mt-4 mono text-[11px] text-white/60">IMPACT</div>
-                  <ul class="mt-2 space-y-2 text-sm text-white/75 leading-relaxed">
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Architected and delivered an <b>outdoor autonomous mobile robot</b> stack on client hardware (2D LiDAR, 9-axis VectorNav IMU, GPS, and camera on <b>Jetson Nano</b>), covering ROS 2 sensor bring-up, TF and time synchronization, and field validation through client handoff.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Cut heading error from <b>10-30 degrees to ~2 degrees</b> through hard/soft-iron magnetometer calibration and <b>EKF fusion</b> of IMU, LiDAR, and GPS, then tuned <b>Nav2</b> costmaps, DWA, and A* against logged hardware runs to close the sim-to-real gap.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Implemented the perception layer in <b>OpenCV</b> (terrain segmentation and feature detection classifying traversable ground from a single camera under variable outdoor lighting), adapting published traversability methods to run at <b>~10 fps</b> on Jetson Nano.</span></li>
-                  </ul>
-
-                  <div class="mt-4 flex flex-wrap gap-2">
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">ROS2</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Nav2</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">EKF Fusion</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Jetson Nano</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">LiDAR</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">IMU</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">GPS</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">OpenCV</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Sim-to-Real</span>
-                  </div>
-                </div>
-              </div>
-
-
-              <!-- Role 3 -->
-              <div class="node">
-                <div class="dot"></div>
-
-                <div class="glass-strong rounded-3xl p-5 sm:p-6 hover-lift">
-                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                    <div>
-                      <div class="text-xl font-bold">Robotics Engineer</div>
-                      <div class="mt-1 text-white/70">Citus Infotech • India</div>
-                    </div>
-                    <div class="mono text-[12px] text-white/60">Aug 2020 – Jul 2022</div>
-                  </div>
-
-                  <div class="mt-4 mono text-[11px] text-white/60">IMPACT</div>
-                  <ul class="mt-2 space-y-2 text-sm text-white/75 leading-relaxed">
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Mapped warehouse floors using <b>2D LiDAR SLAM</b> in ROS with <b>Cartographer</b>, correcting wheel-odometry yaw drift through IMU fusion and relying on pose-graph loop closure to hold map consistency across large floor loops.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Deployed autonomous navigation using a pre-mapped occupancy grid with <b>move_base</b> and <b>AMCL</b>, tuning particle counts, costmap inflation radius, and DWA sim_time to hold reliable clearance through narrow warehouse aisles.</span></li>
-                    <li class="flex gap-2"><span style="color:#ccff00">▸</span><span>Configured motion-control boards and firmware for a conveyor-driven sorting cell as part of a cross-functional engineering team, implementing <b>PID velocity control</b> in C++ and tuning loop response to eliminate oscillation under variable load.</span></li>
-                  </ul>
-
-                  <div class="mt-4 flex flex-wrap gap-2">
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">ROS</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">SLAM</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Cartographer</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">AMCL</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">move_base</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">IMU Fusion</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">PID</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">C++</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Role 4 -->
-              <div class="node">
-                <div class="dot" style="border-color: rgba(46,102,255,0.35); background: rgba(46,102,255,0.12);"></div>
-
-                <div class="glass-strong rounded-3xl p-5 sm:p-6 hover-lift">
-                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                    <div>
-                      <div class="text-xl font-bold">Mechanical Engineering Intern</div>
-                      <div class="mt-1 text-white/70">Mahindra & Mahindra • Pune, Maharashtra, India (On-site)</div>
-                    </div>
-                    <div class="mono text-[12px] text-white/60">May 2020 – Jul 2020</div>
-                  </div>
-
-                  <div class="mt-4 mono text-[11px] text-white/60">IMPACT</div>
-                  <ul class="mt-2 space-y-2 text-sm text-white/75 leading-relaxed">
-                    <li class="flex gap-2">
-                      <span style="color:#ccff00">▸</span>
-                      <span>Assisted in testing, assembling, and inspecting new-generation engines as part of the production team.</span>
-                    </li>
-                    <li class="flex gap-2">
-                      <span style="color:#ccff00">▸</span>
-                      <span>Gained hands-on exposure to automation and robotic assembly systems used in engine manufacturing.</span>
-                    </li>
-                    <li class="flex gap-2">
-                      <span style="color:#ccff00">▸</span>
-                      <span>Built early interest in robotics and intelligent automation by observing real industrial deployment and workflow constraints.</span>
-                    </li>
-                  </ul>
-
-                  <div class="mt-4 flex flex-wrap gap-2">
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Manufacturing</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Engines</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Assembly</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Automation Exposure</span>
-                    <span class="mono text-[11px] rounded-xl px-2 py-1 glass">Quality / Inspection</span>
-                  </div>
-                </div>
-              </div>
-
-
-            </div>
-          </div>
-
-          <!-- Side “work summary” -->
-          <div class="lg:col-span-12">
-            <div class="glass rounded-3xl p-5 sm:p-6 neon-ring hover:bg-white/5 transition">
-              <div class="flex items-center justify-between gap-4">
-                <div class="mono text-xs text-white/60">QUICK ACCESS</div>
-                <div class="mono text-[11px]" style="color:#ccff00">RESUME / LINKEDIN / PROJECTS / HOME</div>
-              </div>
-
-              <!-- Two equal columns -->
-              <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                <!-- Left: Resume + LinkedIn -->
-                <div class="grid gap-3">
-
-
-                  <a
-                    class="glass-strong rounded-2xl px-4 py-3 hover-lift block"
-                    href="assets/Sujai_Rajan_Resume.pdf" target="_blank" rel="noreferrer"
-                  >
-                    <div class="mono text-[11px] text-white/60">RESUME</div>
-                    <div class="mt-1 font-bold text-white/90">Download Resume</div>
-                    <div class="mt-1 text-sm text-white/70">PDF, opens in a new tab</div>
-                    <div class="mt-1 mono text-[11px]" style="color:#2e66ff">Sujai_Rajan_Resume.pdf ↗</div>
-                  </a>
-
-                  <a class="glass-strong rounded-2xl px-4 py-3 hover-lift" href="https://www.linkedin.com/in/sujai-r/" target="_blank" rel="noreferrer">
-                    <div class="mono text-[11px] text-white/60">SOCIAL</div>
-                    <div class="mt-1 font-bold text-white/90">LinkedIn</div>
-                    <div class="mt-1 mono text-[11px]" style="color:#2e66ff">/in/sujai-r ↗</div>
-                  </a>
-                </div>
-
-                <!-- Right: Nav -->
-                <div class="grid gap-3">
-
-                  <a href="projects.html" class="glass-strong rounded-2xl px-4 py-3 hover-lift block">
-                    <div class="mono text-[11px] text-white/60">NEXT</div>
-                    <div class="mt-1 font-bold text-white/90">Projects Grid</div>
-                    <div class="mt-1 mono text-[11px]" style="color:#2e66ff">/projects</div>
-                  </a>
-
-                  <a href="index.html" class="glass-strong rounded-2xl px-4 py-3 hover-lift block">
-                    <div class="mono text-[11px] text-white/60">BACK</div>
-                    <div class="mt-1 font-bold text-white/90">Home</div>
-                    <div class="mt-1 mono text-[11px]" style="color:#2e66ff">/home</div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-        
-      </section>
-
-
-
-    
-
-        <footer class="mt-10 text-center text-white/55 mono text-[11px]">
-          © <span id="year"></span> Sujai Rajan — Career Log UI
-        </footer>
-      </section>
-    </main>
-
-    <script>
-      // ---------------------------
-      // Motion helper
-      // ---------------------------
-      const FM = window.framerMotion || window.FramerMotion || null;
-      function animateSafe(el, keyframes, options) {
-        try {
-          if (FM && typeof FM.animate === "function") return FM.animate(el, keyframes, options);
-        } catch (_) {}
-        return el.animate(keyframes, options);
-      }
-
-      // Mobile menu
-      const mobileBtn = document.getElementById("mobileBtn");
-      const mobileMenu = document.getElementById("mobileMenu");
-      mobileBtn?.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
-
-      // Year
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      // Stars
-      const canvas = document.getElementById("stars");
-      const ctx = canvas.getContext("2d");
-      let w, h, stars;
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-        stars = Array.from({ length: Math.min(170, Math.floor((w * h) / 15000)) }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          z: Math.random() * 0.8 + 0.2,
-          r: Math.random() * 1.5 + 0.4,
-          vx: (Math.random() * 0.18 + 0.04) * (Math.random() > 0.5 ? 1 : -1),
-          vy: (Math.random() * 0.18 + 0.04) * (Math.random() > 0.5 ? 1 : -1),
-        }));
-      }
-      window.addEventListener("resize", resize);
-      resize();
-      (function tick() {
-        ctx.clearRect(0, 0, w, h);
-        ctx.globalCompositeOperation = "lighter";
-        for (const s of stars) {
-          s.x += s.vx * (0.8 + s.z);
-          s.y += s.vy * (0.8 + s.z);
-          if (s.x < -20) s.x = w + 20;
-          if (s.x > w + 20) s.x = -20;
-          if (s.y < -20) s.y = h + 20;
-          if (s.y > h + 20) s.y = -20;
-
-          const lime = 0.16 + s.z * 0.22;
-          const blue = 0.10 + s.z * 0.20;
-
-          ctx.beginPath();
-          ctx.fillStyle = `rgba(204,255,0,${lime})`;
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.fillStyle = `rgba(46,102,255,${blue})`;
-          ctx.arc(s.x + 0.6, s.y + 0.3, Math.max(0.7, s.r * 0.6), 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalCompositeOperation = "source-over";
-        requestAnimationFrame(tick);
-      })();
-
-      // Beacon sweep + pulse
-      const beaconSweep = document.getElementById("beaconSweep");
-      const beacon = document.getElementById("beacon");
-      if (beaconSweep) {
-        animateSafe(
-          beaconSweep,
-          [{ transform: "translateX(-260px) skewX(-18deg)" }, { transform: "translateX(520px) skewX(-18deg)" }],
-          { duration: 2200, iterations: Infinity, easing: "cubic-bezier(0.2,0.8,0.2,1)" }
-        );
-      }
-      if (beacon) {
-        animateSafe(
-          beacon,
-          [
-            { transform: "scale(0.88)", opacity: 0.75 },
-            { transform: "scale(1.08)", opacity: 0.95 },
-            { transform: "scale(0.92)", opacity: 0.8 },
-          ],
-          { duration: 1700, iterations: Infinity, easing: "ease-in-out" }
-        );
-      }
-
-      // Tilt panel
-      function attachTilt(containerId, strength = 10) {
-        const el = document.getElementById(containerId);
-        if (!el) return;
-        const inner = el.querySelector(".tilt-inner");
-        if (!inner) return;
-
-        function onMove(e) {
-          const r = el.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          const rx = (-y * strength).toFixed(2);
-          const ry = (x * strength).toFixed(2);
-          inner.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`;
-        }
-        function onLeave() {
-          inner.style.transform = "rotateX(0deg) rotateY(0deg) translateZ(0)";
-        }
-
-        el.addEventListener("mousemove", onMove);
-        el.addEventListener("mouseleave", onLeave);
-      }
-      attachTilt("tiltPanel", 10);
-      attachTilt("contactTilt", 12);
-
-      // Copy email micro-interaction
-      const copyBtn = document.getElementById("copyEmail");
-      const emailText = document.getElementById("emailText");
-      const copyStatus = document.getElementById("copyStatus");
-
-      copyBtn?.addEventListener("click", async () => {
-        const email = emailText?.textContent?.trim() || "";
-        if (!email || email.includes("your.email")) return;
-
-        try {
-          await navigator.clipboard.writeText(email);
-          copyStatus.textContent = "COPIED";
-          copyStatus.style.color = "#ccff00";
-
-          animateSafe(
-            copyStatus,
-            [{ transform: "translateY(0)", opacity: 0.7 }, { transform: "translateY(-3px)", opacity: 1 }, { transform: "translateY(0)", opacity: 1 }],
-            { duration: 380, easing: "cubic-bezier(0.2,0.8,0.2,1)" }
-          );
-
-          setTimeout(() => {
-            copyStatus.textContent = "READY";
-            copyStatus.style.color = "#ccff00";
-          }, 1200);
-        } catch (e) {
-          copyStatus.textContent = "DENIED";
-          copyStatus.style.color = "#2e66ff";
-        }
-      });
-    </script>
-  </body>
+    <div><svg class="code" viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="Data matrix code that opens Sujai Rajan on LinkedIn"><path d="M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM23 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM21 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM17 16h1v1h-1zM21 16h1v1h-1zM0 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM0 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM0 23h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1z" fill="#07171f"/></svg><p class="note">A real data matrix. Scan it with a barcode app and it opens my LinkedIn.</p></div>
+  </div>
+</section>
+</main>
+<footer>
+  <span>Sujai Rajan, robotics engineer, Huntsville, Alabama</span>
+  <span>Three.js and plain JavaScript. Every simulation runs in your browser.</span>
+</footer>
+<script type="module" src="js/chrome.js"></script>
+</body>
 </html>
