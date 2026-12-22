@@ -21,14 +21,6 @@ for (const [name, make, at] of [['slam', slam, '#slam'], ['sfm', sfm, '#sfm'], [
   io.observe(root);
 }
 
-for (const v of document.querySelectorAll('video')) {
-  if (calm.matches) {
-    v.controls = true;
-    continue;
-  }
-  new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause())).observe(v);
-}
-
 // The opening needs WebGL. Without it the still picture stays.
 const track = $('.track');
 const hero = $('.hero');
