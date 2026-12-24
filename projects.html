@@ -45,9 +45,9 @@
   </div>
 </div></section>
 <section class="band work" style="padding-top:0"><div class="wrap">
-    <article class="panel wide" id="atreus" data-kind="p l">
-      <figure><picture><source media="(min-width: 860px)" srcset="assets/work/atreus-tall.webp"><img src="assets/work/atreus.webp" width="1200" height="750" alt="Six damaged photos of the same kind of code: blurred, turned, dark, noisy, low resolution and tilted. Each has the serial it was read as above it"></picture></figure>
-      <div class="words"><h2>Atreus: Reading Codes That Won't Read</h2><p class="where">What I'm building now</p><p class="lead">Finds a 3 mm code in a camera photo and reads its serial, even when the photo is dark, blurred or taken at an angle.</p><ul><li>Read 94% of 9,000 tries on 200 real photos, clean and damaged in 44 ways, with no wrong serial. Classical vision alone got 62%.</li><li>Read all 855 photos of a final test I ran only once, from one camera and with known serials. ZXing alone read 741.</li><li>On 3,023 photos from a camera it had never seen, ZXing alone read 9.3%. Inside Atreus it read 86.8%, and 99.8% of the clear codes, with no retraining.</li><li>Four networks find and repair the code. ZXing, an open-source decoder with an error check, gives the answer.</li><li>Read all 124 photos the previous in-house reader could not. That reader had already replaced a top commercial SDK.</li></ul><ol class="flow" aria-label="How it works"><li>Find the sticker</li><li>Correct the corners</li><li>Repair the code</li><li>Search for the position</li><li>Error check</li></ol><p class="with">Python, C++, PyTorch, OpenCV, ONNX Runtime, CUDA</p><a class="go" href="index.html#atreus">Damage a photo and try it</a></div>
+    <article class="panel wide" id="datamatrix-recovery" data-kind="p l">
+      <figure><picture><source media="(min-width: 860px)" srcset="assets/work/recovery-tall.webp"><img src="assets/work/recovery.webp" width="1200" height="750" alt="Six damaged photos of the same kind of code: blurred, turned, dark, noisy, low resolution and tilted. Each has the serial it was read as above it"></picture></figure>
+      <div class="words"><h2>DataMatrix Recovery Engine</h2><p class="where">Finished and running in production</p><p class="lead">Neural Restoration and Decoding for Damaged Codes.</p><p>Finds a 3 mm code in a camera photo, restores it with trained networks and decodes its serial, even when the photo is dark, blurred or taken at an angle.</p><ul><li>Read 94% of 9,000 tries on 200 real photos, clean and damaged in 44 ways, with no wrong serial. Classical vision alone got 62%.</li><li>Read all 855 photos of a final test I ran only once, from one camera and with known serials. ZXing alone read 741.</li><li>On 3,023 photos from a camera it had never seen, ZXing alone read 9.3%. Inside my engine it read 86.8%, and 99.8% of the clear codes, with no retraining.</li><li>Four networks find and repair the code. ZXing, an open-source decoder with an error check, gives the answer.</li><li>Read all 124 photos the previous in-house reader could not. That reader had already replaced a top commercial SDK.</li></ul><ol class="flow" aria-label="How it works"><li>Find the sticker</li><li>Correct the corners</li><li>Repair the code</li><li>Search for the position</li><li>Error check</li></ol><p class="with">Python, C++, PyTorch, OpenCV, ONNX Runtime, CUDA</p><a class="go" href="index.html#datamatrix-recovery">Damage a photo and try it</a></div>
     </article>
     <article class="panel wide" id="barcode-linking-robotic-cell" data-kind="p v">
       <figure><video src="assets/media/cell.mp4" poster="assets/media/cell.jpg" width="720" height="648" muted loop playsinline preload="none" aria-label="A robot arm hanging upside down inside a black enclosure lit by white lights"></video><figcaption>Real footage</figcaption></figure>
@@ -150,7 +150,7 @@
 </main>
 <footer>
   <span>Sujai Rajan, Robotics Engineer</span>
-  <span>Three.js and plain JavaScript. Every simulation runs in your browser.</span>
+  <span>Three.js, GSAP, Lenis, Vanta and plain JavaScript. Every simulation runs in your browser.</span>
 </footer>
 <script type="module" src="js/projects.js"></script>
 </body>

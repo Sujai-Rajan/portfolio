@@ -1,6 +1,6 @@
 import './chrome.js';
 import { calm } from './stage.js';
-import { atreus } from './atreus.js';
+import { recovery } from './recovery.js';
 import { slam } from './slam.js';
 import { sfm } from './sfm.js';
 import { pose } from './pose.js';
@@ -10,7 +10,7 @@ const $ = (q) => document.querySelector(q);
 
 // Each demo starts when it is close to the screen, and one failing can't stop the rest.
 const running = {};
-for (const [name, make, at] of [['atreus', atreus, '#atreus'], ['slam', slam, '#slam'], ['sfm', sfm, '#sfm'], ['pose', pose, '#pose'], ['fusion', fusion, '#outdoor']]) {
+for (const [name, make, at] of [['recovery', recovery, '#datamatrix-recovery'], ['slam', slam, '#slam'], ['sfm', sfm, '#sfm'], ['pose', pose, '#pose'], ['fusion', fusion, '#outdoor']]) {
   const root = $(at);
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;

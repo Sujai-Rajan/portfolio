@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sujai Rajan, Robotics Engineer: Perception, SLAM and Robots in Production</title>
-<meta name="description" content="Robotics Engineer working on perception, SLAM and robot vision. Ruin a photo and watch a reader recover the code in it, drive a robot that maps as it goes, and run a bundle adjustment, all in the browser.">
+<meta name="description" content="Robotics Engineer working on perception, SLAM and robot vision. Ruin a photo and watch a decoder recover the code in it, drive a robot that maps as it goes, and run a bundle adjustment, all in the browser.">
 <meta name="author" content="Sujai Rajan">
 <meta name="theme-color" content="#050806">
 <link rel="canonical" href="https://sujai-rajan.github.io/portfolio/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sujai Rajan, Robotics Engineer">
 <meta property="og:title" content="Sujai Rajan, Robotics Engineer: Perception, SLAM and Robots in Production">
-<meta property="og:description" content="Robotics Engineer working on perception, SLAM and robot vision. Ruin a photo and watch a reader recover the code in it, drive a robot that maps as it goes, and run a bundle adjustment, all in the browser.">
+<meta property="og:description" content="Robotics Engineer working on perception, SLAM and robot vision. Ruin a photo and watch a decoder recover the code in it, drive a robot that maps as it goes, and run a bundle adjustment, all in the browser.">
 <meta property="og:url" content="https://sujai-rajan.github.io/portfolio/">
 <meta property="og:image" content="https://sujai-rajan.github.io/portfolio/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -57,7 +57,7 @@
   <div class="wrap">
     <h2 class="hide">Results</h2>
     <ul class="nums">
-      <li class="panel rise"><b>62 <small>to</small> 94%</b><span>Codes read on photos I damaged on purpose, from classical vision alone to the full <a href="#atreus">Atreus</a> reader.</span></li>
+      <li class="panel rise"><b>62 <small>to</small> 94%</b><span>Codes read on photos I damaged on purpose, from classical vision alone to my full <a href="#datamatrix-recovery">DataMatrix Recovery Engine</a>.</span></li>
       <li class="panel rise"><b>45 <small>to</small> 12 s</b><span>Cycle time of my <a href="#production">robot vision cells</a> at Futaba after I got them running in production. Measured.</span></li>
       <li class="panel rise"><b>10-30° <small>to about</small> 2°</b><span>Heading error on an <a href="#outdoor">outdoor mobile robot</a>, after I calibrated its compass and fused the sensors.</span></li>
       <li class="panel rise"><b>93%</b><span>Less reprojection error in my <a href="#sfm">3D reconstruction</a> pipeline after bundle adjustment.</span></li>
@@ -66,7 +66,7 @@
     <nav class="finder rise" aria-labelledby="finder">
       <h3 id="finder">Hiring for Something Specific?</h3>
       <ul>
-        <li><a href="#atreus"><b>Computer Vision and Deep Learning</b><span>Finding, restoring and reading damaged codes</span></a></li>
+        <li><a href="#datamatrix-recovery"><b>Computer Vision and Deep Learning</b><span>Restoring damaged codes with trained networks, then decoding them</span></a></li>
         <li><a href="#production"><b>Robots in Production</b><span>Five cells running today, two of them robot vision</span></a></li>
         <li><a href="#slam"><b>SLAM and Navigation</b><span>Simulated warehouse maps with 2D LiDAR and Cartographer</span></a></li>
         <li><a href="#sfm"><b>3D Vision and Calibration</b><span>Bundle adjustment in GTSAM, cameras to 0.14 px</span></a></li>
@@ -76,11 +76,12 @@
     </nav>
   </div>
 </section>
-<section class="band" id="atreus">
+<section class="band" id="datamatrix-recovery">
   <div class="wrap">
     <div class="intro rise">
       <h2>Ruin the Photo. See If It Still Reads.</h2>
-      <p class="lead">Atreus is what I'm building now. It finds a 3 mm code in a camera photo and reads the serial number, even when the photo is dark, blurred or taken at an angle. Pick some damage and try it.</p>
+      <p class="lead"><b style="color:var(--text)">DataMatrix Recovery Engine</b><br>Neural Restoration and Decoding for Damaged Codes</p>
+      <p class="lead">My engine finds a 3 mm code in a camera photo, restores it with networks I trained, then decodes the serial number, even when the photo is dark, blurred or taken at an angle. It is finished and running in production. Pick some damage and try it.</p>
     </div>
     <div class="panel bench grow">
       <div class="see-it">
@@ -100,7 +101,7 @@
       </div>
       <div class="grid">
         <table>
-          <caption>What the full reader managed on 200 real photos, at each strength. Pick one to try it on the photo. Arrow keys work too.</caption>
+          <caption>What the full engine managed on 200 real photos, at each strength. Pick one to try it on the photo. Arrow keys work too.</caption>
           <thead><tr><th scope="col">Damage</th><th scope="col">Mild</th><th scope="col">Medium</th><th scope="col">Strong</th><th scope="col">Extreme</th></tr></thead>
           <tbody>
           <tr><th scope="row">Sensor noise</th><td><button type="button" class="t5" data-kind="noise" data-level="0" aria-pressed="false" tabindex="0" aria-label="Sensor noise, σ 5: 100% read"><b>100%</b><span>σ 5</span></button></td><td><button type="button" class="t5" data-kind="noise" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Sensor noise, σ 10: 100% read"><b>100%</b><span>σ 10</span></button></td><td><button type="button" class="t5" data-kind="noise" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Sensor noise, σ 20: 100% read"><b>100%</b><span>σ 20</span></button></td><td><button type="button" class="t5" data-kind="noise" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Sensor noise, σ 35: 100% read"><b>100%</b><span>σ 35</span></button></td></tr>
@@ -119,28 +120,28 @@
         <div class="row"><p class="note" data-real></p><button class="btn line" type="button" data-none>Remove the damage</button></div>
       </div>
     </div>
-    <p class="note under">Simulation. The part, the photo and the serial are made up. A small reader without any neural networks runs live in your browser, so it can differ from the table. The table is the full reader on real photos.</p>
+    <p class="note under">Simulation. The part, the photo and the serial are made up. A small decoder without any neural networks runs live in your browser, so it can differ from the table. The table is the full engine on real photos.</p>
     <div class="proof one">
       <div class="panel versus rise">
-        <div><h3>ZXing Alone, and ZXing Inside Atreus</h3>
-        <p>Atreus uses ZXing, an open-source decoder, for its last step. These are the same real photos read by ZXing alone, and by ZXing after Atreus has found, straightened and rebuilt the code. I did not retrain it for the new machine or the new camera.</p></div>
+        <div><h3>ZXing Alone, and ZXing Inside My Engine</h3>
+        <p>My engine uses ZXing, an open-source decoder, for its last step. These are the same real photos read by ZXing alone, and by ZXing after my engine has found, straightened and rebuilt the code. I did not retrain it for the new machine or the new camera.</p></div>
         <ul>
           <li><div><b>Final Test, Run Only Once</b><span>855 photos kept out of development, all from one camera and with a known serial</span></div>
-            <dl><div style="--n:86.67"><dt>ZXing alone</dt><dd><i></i><b>86.7%</b></dd></div><div class="mine" style="--n:100"><dt>Inside Atreus</dt><dd><i></i><b>100%</b></dd></div></dl></li>
-          <li><div><b>A New Machine, Same Camera Model</b><span>1,865 photos, blank ones too. Atreus read all 1,192 clear codes I checked</span></div>
-            <dl><div style="--n:58.6"><dt>ZXing alone</dt><dd><i></i><b>58.6%</b></dd></div><div class="mine" style="--n:90.9"><dt>Inside Atreus</dt><dd><i></i><b>90.9%</b></dd></div></dl></li>
-          <li><div><b>A Camera It Had Never Seen</b><span>3,023 photos, blank ones too. Atreus read 1,837 of the 1,840 clear codes I checked</span></div>
-            <dl><div style="--n:9.3"><dt>ZXing alone</dt><dd><i></i><b>9.3%</b></dd></div><div class="mine" style="--n:86.8"><dt>Inside Atreus</dt><dd><i></i><b>86.8%</b></dd></div></dl></li>
+            <dl><div style="--n:86.67"><dt>ZXing alone</dt><dd><i></i><b>86.7%</b></dd></div><div class="mine" style="--n:100"><dt>Inside my engine</dt><dd><i></i><b>100%</b></dd></div></dl></li>
+          <li><div><b>A New Machine, Same Camera Model</b><span>1,865 photos, blank ones too. My engine read all 1,192 clear codes I checked</span></div>
+            <dl><div style="--n:58.6"><dt>ZXing alone</dt><dd><i></i><b>58.6%</b></dd></div><div class="mine" style="--n:90.9"><dt>Inside my engine</dt><dd><i></i><b>90.9%</b></dd></div></dl></li>
+          <li><div><b>A Camera It Had Never Seen</b><span>3,023 photos, blank ones too. My engine read 1,837 of the 1,840 clear codes I checked</span></div>
+            <dl><div style="--n:9.3"><dt>ZXing alone</dt><dd><i></i><b>9.3%</b></dd></div><div class="mine" style="--n:86.8"><dt>Inside my engine</dt><dd><i></i><b>86.8%</b></dd></div></dl></li>
           <li><div><b>124 Especially Hard Photos</b><span>The previous in-house reader read none of these, and it had already replaced a top commercial SDK</span></div>
-            <dl><div style="--n:1.6"><dt>ZXing alone</dt><dd><i></i><b>2 of 124</b></dd></div><div class="mine" style="--n:100"><dt>Inside Atreus</dt><dd><i></i><b>124 of 124</b></dd></div></dl></li>
+            <dl><div style="--n:1.6"><dt>ZXing alone</dt><dd><i></i><b>2 of 124</b></dd></div><div class="mine" style="--n:100"><dt>Inside my engine</dt><dd><i></i><b>124 of 124</b></dd></div></dl></li>
         </ul>
-        <p class="note">I found no wrong serial in any of the four. The photos from the new camera were mostly picked because they are hard, so 9.3% is low for ZXing. The 124 also guided which networks I kept, and a second source confirms 112 of them. ZXing alone is faster: a median of 26 ms on the final test, against 44 ms for Atreus on a laptop GPU.</p>
+        <p class="note">I found no wrong serial in any of the four. The photos from the new camera were mostly picked because they are hard, so 9.3% is low for ZXing. The 124 also guided which networks I kept, and a second source confirms 112 of them. ZXing alone is faster: a median of 26 ms on the final test, against 44 ms for my engine on a laptop GPU.</p>
       </div>
     </div>
     <div class="proof two">
       <div class="panel parts rise">
-        <h3>Five Versions of the Reader</h3>
-        <p class="note">Share read out of 9,000 tries: 200 real photos, each one clean and damaged in 44 ways. The full reader never returned a wrong serial. I picked the networks using these photos, so new ones may do slightly worse.</p>
+        <h3>Five Versions of the Engine</h3>
+        <p class="note">Share read out of 9,000 tries: 200 real photos, each one clean and damaged in 44 ways. The full engine never returned a wrong serial. I picked the networks using these photos, so new ones may do slightly worse.</p>
         <ol>
           <li style="--n:62"><span>Classical vision only</span><i></i><b>62%</b></li>
           <li style="--n:82"><span>+ first networks</span><i></i><b>82%</b></li>
@@ -150,7 +151,7 @@
         </ol>
       </div>
       <div class="panel rise">
-        <div><h3>The Reader Was Looking in the Wrong Place</h3>
+        <div><h3>The Engine Was Looking in the Wrong Place</h3>
         <p>Training on more damage helped less than I expected. So I repeated every failed read with the true position of the code, and the networks could read many of them.</p>
         <p>Every code of this type has the same border. I let one network search for that border and check its own position, which needed no new training.</p></div>
         <div class="parts"><p class="note">The same 200 photos with 15 pixels of motion blur, share read:</p>
@@ -181,7 +182,7 @@
         <ol>
           <li style="--n:100"><span>As first built</span><i></i><b>82 ms</b></li>
           <li style="--n:91"><span>+ TensorRT</span><i></i><b>75 ms</b></li>
-          <li style="--n:77"><span>+ three shortcuts in the reader</span><i></i><b>63 ms</b></li>
+          <li style="--n:77"><span>+ three shortcuts in the engine</span><i></i><b>63 ms</b></li>
           <li style="--n:65"><span>+ JPEG unpacking on the graphics card</span><i></i><b>53 ms</b></li>
         </ol>
         <p class="note">It read 99 of the 100 at every step, and no serial changed.</p>
@@ -365,7 +366,7 @@
 </main>
 <footer>
   <span>Sujai Rajan, Robotics Engineer</span>
-  <span>Three.js and plain JavaScript. Every simulation runs in your browser.</span>
+  <span>Three.js, GSAP, Lenis, Vanta and plain JavaScript. Every simulation runs in your browser.</span>
 </footer>
 <script type="module" src="js/home.js"></script>
 </body>

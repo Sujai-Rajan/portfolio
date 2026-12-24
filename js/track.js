@@ -16,7 +16,9 @@ const kind = (el) => {
 
 // Sections of the home page and project cards. Each page is also timed as a whole.
 const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
-const label = (el) => (el.matches('article') ? `card-${el.id}` : el.id || 'intro');
+// A renamed section keeps its first name in the numbers, so its history stays in one row.
+const was = { 'datamatrix-recovery': 'atreus' };
+const label = (el) => { const id = was[el.id] || el.id; return el.matches('article') ? `card-${id}` : id || 'intro'; };
 let parts = [...document.querySelectorAll('section.hero, section.band[id], article.panel[id]')];
 
 document.addEventListener('click', (e) => {

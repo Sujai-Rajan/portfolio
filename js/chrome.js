@@ -1,5 +1,6 @@
 // Shared by every page: the header, the light that follows the pointer over a panel, and the clips.
 import './track.js';
+import './motion.js';
 
 const top = document.querySelector('.top');
 const bar = () => top.classList.toggle('solid', scrollY > 40);
@@ -38,3 +39,30 @@ document.addEventListener('click', async (e) => {
   }
   setTimeout(() => { b.textContent = was; }, 1800);
 });
+
+// Links made before the section was renamed still land on it.
+const moved = () => {
+  if (location.hash !== '#atreus') return;
+  location.replace('#datamatrix-recovery');
+};
+addEventListener('hashchange', moved);
+moved();
+
+// A link to a section has to end up there, though demos, pictures and the scroll effects
+// keep changing the page for a moment. Hold it until the visitor takes over.
+function hold() {
+  const el = location.hash && document.getElementById(location.hash.slice(1));
+  if (!el) return;
+  let taken = false;
+  const take = () => { taken = true; };
+  for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, take, { once: true, passive: true });
+  const until = Date.now() + 6000;
+  const align = () => {
+    if (taken || Date.now() > until) return;
+    const off = el.getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || 0);
+    if (Math.abs(off) > 2) scrollTo({ top: scrollY + off, behavior: 'instant' });
+    setTimeout(align, 150);
+  };
+  align();
+}
+hold();

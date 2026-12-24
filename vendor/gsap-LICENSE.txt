@@ -1,0 +1,2 @@
+gsap.min.js, ScrollTrigger.min.js and SplitText.min.js are GSAP 3.15.1, (c) GreenSock / Webflow.
+Used under the Standard "no charge" license: https://gsap.com/standard-license
