@@ -131,8 +131,8 @@ export async function atreus(root) {
     picture(g, photo.small || photo, W * 2, H * 2, !photo.small);
     cells.forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === kind && +b.dataset.level === level));
     real.textContent = d
-      ? `${d.name}, ${d.unit[level]}. At this strength the full Atreus reader read ${d.read[level]}% of 200 production photos.`
-      : 'No damage. The full Atreus reader read all 200 production photos.';
+      ? `${d.name}, ${d.unit[level]}. On 200 real photos at this strength, classical vision alone read ${d.classic[level]}% and the full reader ${d.read[level]}%.`
+      : 'No damage. The full reader read all 200 real photos.';
     clearTimeout(job);
     job = setTimeout(() => { // after the damaged photo has been painted
       const t = performance.now();

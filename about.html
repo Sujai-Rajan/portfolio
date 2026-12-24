@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Experience: Robotics Engineer at Futaba, Tekflaire and Citus | Sujai Rajan</title>
-<meta name="description" content="Where Sujai Rajan has worked: production robot vision cells at Futaba, an outdoor mobile robot at Tekflaire and warehouse SLAM at Citus Infotech.">
+<meta name="description" content="Where Sujai Rajan has worked: production robot vision cells at Futaba, an outdoor mobile robot at Tekflaire and simulated warehouse SLAM at Citus Infotech.">
 <meta name="author" content="Sujai Rajan">
 <meta name="theme-color" content="#050806">
 <link rel="canonical" href="https://sujai-rajan.github.io/portfolio/about.html">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sujai Rajan, Robotics Engineer">
 <meta property="og:title" content="Experience: Robotics Engineer at Futaba, Tekflaire and Citus | Sujai Rajan">
-<meta property="og:description" content="Where Sujai Rajan has worked: production robot vision cells at Futaba, an outdoor mobile robot at Tekflaire and warehouse SLAM at Citus Infotech.">
+<meta property="og:description" content="Where Sujai Rajan has worked: production robot vision cells at Futaba, an outdoor mobile robot at Tekflaire and simulated warehouse SLAM at Citus Infotech.">
 <meta property="og:url" content="https://sujai-rajan.github.io/portfolio/about.html">
 <meta property="og:image" content="https://sujai-rajan.github.io/portfolio/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -49,8 +49,8 @@
       <div class="words"><p class="when">August 2024 to March 2025</p><h2>Robotics Software Engineer, Contract</h2><p class="at">Tekflaire, Texas</p><ul><li>Delivered the software stack for an outdoor mobile robot on client hardware: sensor bring-up in ROS 2, frames, time sync and field validation through handoff.</li><li>Cut heading error from 10-30 degrees to about 2 with compass calibration and an EKF over IMU, LiDAR and GPS.</li><li>Tuned Nav2 costmaps, DWA and A* against logged hardware runs.</li><li>Built the camera-based terrain segmentation, running at about 10 fps on a Jetson Nano.</li></ul><p class="see"><a href="projects.html#outdoor-amr">Outdoor Mobile Robot</a> <a href="projects.html#terrain-perception">Drivable Ground</a></p></div>
     </li>
     <li class="panel">
-      <figure class="shot"><img src="assets/work/warehouse.webp" width="1200" height="750" alt="A small mobile robot driving down a warehouse aisle, with its laser points on the wall and racks" loading="lazy"></figure>
-      <div class="words"><p class="when">August 2020 to July 2022</p><h2>Robotics Engineer</h2><p class="at">Citus Infotech, India</p><ul><li>Mapped warehouse floors with 2D LiDAR SLAM in Cartographer, and corrected wheel-odometry yaw drift with an IMU.</li><li>Set up autonomous navigation with AMCL and move_base, tuned for clearance through narrow aisles.</li><li>Wrote PID velocity control in C++ for a conveyor sorting cell.</li></ul><p class="see"><a href="projects.html#warehouse-slam-nav">Warehouse Mapping</a> <a href="projects.html#conveyor-sorting-pid">Conveyor Sorting</a></p></div>
+      <figure class="shot"><img src="assets/work/warehouse.webp" width="1200" height="750" alt="A simulated mobile robot driving down a warehouse aisle, with its laser points on the wall and racks" loading="lazy"></figure>
+      <div class="words"><p class="when">May 2021 to July 2022</p><h2>Robotics Engineer</h2><p class="at">Citus Infotech, India</p><ul><li>Built a warehouse robot's mapping stack in simulation with ROS and Cartographer, fusing IMU data to correct wheel-odometry drift and closing loops to keep large maps consistent.</li><li>Tuned AMCL localization and move_base navigation in simulation, balancing particle count, costmap inflation and DWA settings to keep safe clearance in narrow aisles.</li></ul><p class="see"><a href="projects.html#warehouse-slam-nav">Warehouse Mapping</a></p></div>
     </li>
   </ol>
 </div></section>

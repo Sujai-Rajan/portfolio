@@ -1,17 +1,17 @@
 // The same eleven kinds of damage as the stress test, at the same four strengths.
-// read: share of 200 production photos the full reader still read at that strength, run on 21 December 2026.
+// classic and read: percent of 200 real photos read at that strength, by classical vision alone and by the full reader. December 2026.
 export const DAMAGE = [
-  { id: 'noise', name: 'Sensor noise', unit: ['σ 5', 'σ 10', 'σ 20', 'σ 35'], at: [5, 10, 20, 35], read: [100, 100, 100, 100] },
-  { id: 'dim', name: 'Dim light', unit: ['×0.6', '×0.4', '×0.25', '×0.15'], at: [0.6, 0.4, 0.25, 0.15], read: [100, 100, 100, 100] },
-  { id: 'flat', name: 'Low contrast', unit: ['×0.6', '×0.4', '×0.25', '×0.15'], at: [0.6, 0.4, 0.25, 0.15], read: [100, 100, 100, 100] },
-  { id: 'jpeg', name: 'Compression', unit: ['JPEG 50', 'JPEG 30', 'JPEG 15', 'JPEG 8'], at: [50, 30, 15, 8], read: [100, 100, 100, 100] },
-  { id: 'turn', name: 'Rotation', unit: ['15°', '45°', '90°', '135°'], at: [15, 45, 90, 135], read: [100, 100, 100, 100] },
-  { id: 'tilt', name: 'Camera tilt', unit: ['to 90%', 'to 80%', 'to 65%', 'to 50%'], at: [0.9, 0.8, 0.65, 0.5], read: [100, 100, 100, 98] },
-  { id: 'small', name: 'Low resolution', unit: ['75%', '50%', '35%', '25%'], at: [0.75, 0.5, 0.35, 0.25], read: [100, 100, 100, 44] },
-  { id: 'focus', name: 'Out of focus', unit: ['σ 1 px', 'σ 2 px', 'σ 3 px', 'σ 4 px'], at: [1, 2, 3, 4], read: [100, 99, 78, 14] },
-  { id: 'bright', name: 'Too bright', unit: ['×1.3', '×1.6', '×2', '×2.5'], at: [1.3, 1.6, 2, 2.5], read: [100, 86, 42, 25] },
-  { id: 'glare', name: 'Glare', unit: ['+60', '+120', '+180', '+255'], at: [60, 120, 180, 255], read: [99.5, 93, 48, 1] },
-  { id: 'motion', name: 'Motion blur', unit: ['5 px', '9 px', '15 px', '21 px'], at: [5, 9, 15, 21], read: [100, 92, 15, 0] },
+  { id: 'noise', name: 'Sensor noise', unit: ['σ 5', 'σ 10', 'σ 20', 'σ 35'], at: [5, 10, 20, 35], classic: [98, 98, 98, 94], read: [100, 100, 100, 100] },
+  { id: 'dim', name: 'Dim light', unit: ['×0.6', '×0.4', '×0.25', '×0.15'], at: [0.6, 0.4, 0.25, 0.15], classic: [100, 90, 30, 0], read: [100, 100, 100, 100] },
+  { id: 'flat', name: 'Low contrast', unit: ['×0.6', '×0.4', '×0.25', '×0.15'], at: [0.6, 0.4, 0.25, 0.15], classic: [98, 66, 0, 0], read: [100, 100, 100, 100] },
+  { id: 'jpeg', name: 'Compression', unit: ['JPEG 50', 'JPEG 30', 'JPEG 15', 'JPEG 8'], at: [50, 30, 15, 8], classic: [98, 98, 98, 98], read: [100, 100, 100, 100] },
+  { id: 'turn', name: 'Rotation', unit: ['15°', '45°', '90°', '135°'], at: [15, 45, 90, 135], classic: [100, 98, 98, 98], read: [100, 100, 100, 100] },
+  { id: 'tilt', name: 'Camera tilt', unit: ['to 90%', 'to 80%', 'to 65%', 'to 50%'], at: [0.9, 0.8, 0.65, 0.5], classic: [100, 98, 98, 70], read: [100, 100, 100, 100] },
+  { id: 'small', name: 'Low resolution', unit: ['75%', '50%', '35%', '25%'], at: [0.75, 0.5, 0.35, 0.25], classic: [98, 98, 70, 2], read: [100, 100, 100, 100] },
+  { id: 'focus', name: 'Out of focus', unit: ['σ 1 px', 'σ 2 px', 'σ 3 px', 'σ 4 px'], at: [1, 2, 3, 4], classic: [98, 3, 0, 0], read: [100, 100, 100, 82] },
+  { id: 'bright', name: 'Too bright', unit: ['×1.3', '×1.6', '×2', '×2.5'], at: [1.3, 1.6, 2, 2.5], classic: [88, 42, 21, 14], read: [100, 100, 94, 80] },
+  { id: 'glare', name: 'Glare', unit: ['+60', '+120', '+180', '+255'], at: [60, 120, 180, 255], classic: [96, 38, 0, 0], read: [100, 99, 77, 2] },
+  { id: 'motion', name: 'Motion blur', unit: ['5 px', '9 px', '15 px', '21 px'], at: [5, 9, 15, 21], classic: [97, 0, 0, 0], read: [100, 100, 84, 0] },
 ];
 
 const sample = (p, x, y) => {

@@ -57,7 +57,7 @@
   <div class="wrap">
     <h2 class="hide">Results</h2>
     <ul class="nums">
-      <li class="panel rise"><b>123 <small>of</small> 124</b><span>Photos the previous in-house reader could not read, now read by <a href="#atreus">Atreus</a>, the vision project I'm working on.</span></li>
+      <li class="panel rise"><b>62 <small>to</small> 94%</b><span>Codes read on photos I damaged on purpose, from classical vision alone to the full <a href="#atreus">Atreus</a> reader.</span></li>
       <li class="panel rise"><b>45 <small>to</small> 12 s</b><span>Cycle time of my <a href="#production">robot vision cells</a> at Futaba after I got them running in production. Measured.</span></li>
       <li class="panel rise"><b>10-30° <small>to about</small> 2°</b><span>Heading error on an <a href="#outdoor">outdoor mobile robot</a>, after I calibrated its compass and fused the sensors.</span></li>
       <li class="panel rise"><b>93%</b><span>Less reprojection error in my <a href="#sfm">3D reconstruction</a> pipeline after bundle adjustment.</span></li>
@@ -68,7 +68,7 @@
       <ul>
         <li><a href="#atreus"><b>Computer Vision and Deep Learning</b><span>Finding, restoring and reading damaged codes</span></a></li>
         <li><a href="#production"><b>Robots in Production</b><span>Five cells running today, two of them robot vision</span></a></li>
-        <li><a href="#slam"><b>SLAM and Navigation</b><span>Warehouse maps with 2D LiDAR and Cartographer</span></a></li>
+        <li><a href="#slam"><b>SLAM and Navigation</b><span>Simulated warehouse maps with 2D LiDAR and Cartographer</span></a></li>
         <li><a href="#sfm"><b>3D Vision and Calibration</b><span>Bundle adjustment in GTSAM, cameras to 0.14 px</span></a></li>
         <li><a href="#outdoor"><b>Localization and Sensor Fusion</b><span>EKF over IMU, LiDAR and GPS on a Jetson</span></a></li>
         <li><a href="#stretch"><b>Manipulation</b><span>Find, grasp and deliver on a Stretch RE2</span></a></li>
@@ -100,7 +100,7 @@
       </div>
       <div class="grid">
         <table>
-          <caption>What the full reader managed on 200 production photos, at each strength. Pick one to try it on the photo. Arrow keys work too.</caption>
+          <caption>What the full reader managed on 200 real photos, at each strength. Pick one to try it on the photo. Arrow keys work too.</caption>
           <thead><tr><th scope="col">Damage</th><th scope="col">Mild</th><th scope="col">Medium</th><th scope="col">Strong</th><th scope="col">Extreme</th></tr></thead>
           <tbody>
           <tr><th scope="row">Sensor noise</th><td><button type="button" class="t5" data-kind="noise" data-level="0" aria-pressed="false" tabindex="0" aria-label="Sensor noise, σ 5: 100% read"><b>100%</b><span>σ 5</span></button></td><td><button type="button" class="t5" data-kind="noise" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Sensor noise, σ 10: 100% read"><b>100%</b><span>σ 10</span></button></td><td><button type="button" class="t5" data-kind="noise" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Sensor noise, σ 20: 100% read"><b>100%</b><span>σ 20</span></button></td><td><button type="button" class="t5" data-kind="noise" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Sensor noise, σ 35: 100% read"><b>100%</b><span>σ 35</span></button></td></tr>
@@ -108,36 +108,90 @@
           <tr><th scope="row">Low contrast</th><td><button type="button" class="t5" data-kind="flat" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Low contrast, ×0.6: 100% read"><b>100%</b><span>×0.6</span></button></td><td><button type="button" class="t5" data-kind="flat" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Low contrast, ×0.4: 100% read"><b>100%</b><span>×0.4</span></button></td><td><button type="button" class="t5" data-kind="flat" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Low contrast, ×0.25: 100% read"><b>100%</b><span>×0.25</span></button></td><td><button type="button" class="t5" data-kind="flat" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Low contrast, ×0.15: 100% read"><b>100%</b><span>×0.15</span></button></td></tr>
           <tr><th scope="row">Compression</th><td><button type="button" class="t5" data-kind="jpeg" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Compression, JPEG 50: 100% read"><b>100%</b><span>JPEG 50</span></button></td><td><button type="button" class="t5" data-kind="jpeg" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Compression, JPEG 30: 100% read"><b>100%</b><span>JPEG 30</span></button></td><td><button type="button" class="t5" data-kind="jpeg" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Compression, JPEG 15: 100% read"><b>100%</b><span>JPEG 15</span></button></td><td><button type="button" class="t5" data-kind="jpeg" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Compression, JPEG 8: 100% read"><b>100%</b><span>JPEG 8</span></button></td></tr>
           <tr><th scope="row">Rotation</th><td><button type="button" class="t5" data-kind="turn" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Rotation, 15°: 100% read"><b>100%</b><span>15°</span></button></td><td><button type="button" class="t5" data-kind="turn" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Rotation, 45°: 100% read"><b>100%</b><span>45°</span></button></td><td><button type="button" class="t5" data-kind="turn" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Rotation, 90°: 100% read"><b>100%</b><span>90°</span></button></td><td><button type="button" class="t5" data-kind="turn" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Rotation, 135°: 100% read"><b>100%</b><span>135°</span></button></td></tr>
-          <tr><th scope="row">Camera tilt</th><td><button type="button" class="t5" data-kind="tilt" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 90%: 100% read"><b>100%</b><span>to 90%</span></button></td><td><button type="button" class="t5" data-kind="tilt" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 80%: 100% read"><b>100%</b><span>to 80%</span></button></td><td><button type="button" class="t5" data-kind="tilt" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 65%: 100% read"><b>100%</b><span>to 65%</span></button></td><td><button type="button" class="t4" data-kind="tilt" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 50%: 98% read"><b>98%</b><span>to 50%</span></button></td></tr>
-          <tr><th scope="row">Low resolution</th><td><button type="button" class="t5" data-kind="small" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 75%: 100% read"><b>100%</b><span>75%</span></button></td><td><button type="button" class="t5" data-kind="small" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 50%: 100% read"><b>100%</b><span>50%</span></button></td><td><button type="button" class="t5" data-kind="small" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 35%: 100% read"><b>100%</b><span>35%</span></button></td><td><button type="button" class="t2" data-kind="small" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 25%: 44% read"><b>44%</b><span>25%</span></button></td></tr>
-          <tr><th scope="row">Out of focus</th><td><button type="button" class="t5" data-kind="focus" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 1 px: 100% read"><b>100%</b><span>σ 1 px</span></button></td><td><button type="button" class="t4" data-kind="focus" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 2 px: 99% read"><b>99%</b><span>σ 2 px</span></button></td><td><button type="button" class="t3" data-kind="focus" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 3 px: 78% read"><b>78%</b><span>σ 3 px</span></button></td><td><button type="button" class="t1" data-kind="focus" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 4 px: 14% read"><b>14%</b><span>σ 4 px</span></button></td></tr>
-          <tr><th scope="row">Too bright</th><td><button type="button" class="t5" data-kind="bright" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×1.3: 100% read"><b>100%</b><span>×1.3</span></button></td><td><button type="button" class="t3" data-kind="bright" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×1.6: 86% read"><b>86%</b><span>×1.6</span></button></td><td><button type="button" class="t2" data-kind="bright" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×2: 42% read"><b>42%</b><span>×2</span></button></td><td><button type="button" class="t1" data-kind="bright" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×2.5: 25% read"><b>25%</b><span>×2.5</span></button></td></tr>
-          <tr><th scope="row">Glare</th><td><button type="button" class="t4" data-kind="glare" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Glare, +60: 99.5% read"><b>99.5%</b><span>+60</span></button></td><td><button type="button" class="t4" data-kind="glare" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Glare, +120: 93% read"><b>93%</b><span>+120</span></button></td><td><button type="button" class="t2" data-kind="glare" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Glare, +180: 48% read"><b>48%</b><span>+180</span></button></td><td><button type="button" class="t0" data-kind="glare" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Glare, +255: 1% read"><b>1%</b><span>+255</span></button></td></tr>
-          <tr><th scope="row">Motion blur</th><td><button type="button" class="t5" data-kind="motion" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 5 px: 100% read"><b>100%</b><span>5 px</span></button></td><td><button type="button" class="t4" data-kind="motion" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 9 px: 92% read"><b>92%</b><span>9 px</span></button></td><td><button type="button" class="t1" data-kind="motion" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 15 px: 15% read"><b>15%</b><span>15 px</span></button></td><td><button type="button" class="t0" data-kind="motion" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 21 px: 0% read"><b>0%</b><span>21 px</span></button></td></tr>
+          <tr><th scope="row">Camera tilt</th><td><button type="button" class="t5" data-kind="tilt" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 90%: 100% read"><b>100%</b><span>to 90%</span></button></td><td><button type="button" class="t5" data-kind="tilt" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 80%: 100% read"><b>100%</b><span>to 80%</span></button></td><td><button type="button" class="t5" data-kind="tilt" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 65%: 100% read"><b>100%</b><span>to 65%</span></button></td><td><button type="button" class="t5" data-kind="tilt" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Camera tilt, to 50%: 100% read"><b>100%</b><span>to 50%</span></button></td></tr>
+          <tr><th scope="row">Low resolution</th><td><button type="button" class="t5" data-kind="small" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 75%: 100% read"><b>100%</b><span>75%</span></button></td><td><button type="button" class="t5" data-kind="small" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 50%: 100% read"><b>100%</b><span>50%</span></button></td><td><button type="button" class="t5" data-kind="small" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 35%: 100% read"><b>100%</b><span>35%</span></button></td><td><button type="button" class="t5" data-kind="small" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Low resolution, 25%: 100% read"><b>100%</b><span>25%</span></button></td></tr>
+          <tr><th scope="row">Out of focus</th><td><button type="button" class="t5" data-kind="focus" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 1 px: 100% read"><b>100%</b><span>σ 1 px</span></button></td><td><button type="button" class="t5" data-kind="focus" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 2 px: 100% read"><b>100%</b><span>σ 2 px</span></button></td><td><button type="button" class="t5" data-kind="focus" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 3 px: 100% read"><b>100%</b><span>σ 3 px</span></button></td><td><button type="button" class="t3" data-kind="focus" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Out of focus, σ 4 px: 82% read"><b>82%</b><span>σ 4 px</span></button></td></tr>
+          <tr><th scope="row">Too bright</th><td><button type="button" class="t5" data-kind="bright" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×1.3: 100% read"><b>100%</b><span>×1.3</span></button></td><td><button type="button" class="t5" data-kind="bright" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×1.6: 100% read"><b>100%</b><span>×1.6</span></button></td><td><button type="button" class="t4" data-kind="bright" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×2: 94% read"><b>94%</b><span>×2</span></button></td><td><button type="button" class="t3" data-kind="bright" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Too bright, ×2.5: 80% read"><b>80%</b><span>×2.5</span></button></td></tr>
+          <tr><th scope="row">Glare</th><td><button type="button" class="t5" data-kind="glare" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Glare, +60: 100% read"><b>100%</b><span>+60</span></button></td><td><button type="button" class="t4" data-kind="glare" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Glare, +120: 99% read"><b>99%</b><span>+120</span></button></td><td><button type="button" class="t3" data-kind="glare" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Glare, +180: 77% read"><b>77%</b><span>+180</span></button></td><td><button type="button" class="t0" data-kind="glare" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Glare, +255: 2% read"><b>2%</b><span>+255</span></button></td></tr>
+          <tr><th scope="row">Motion blur</th><td><button type="button" class="t5" data-kind="motion" data-level="0" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 5 px: 100% read"><b>100%</b><span>5 px</span></button></td><td><button type="button" class="t5" data-kind="motion" data-level="1" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 9 px: 100% read"><b>100%</b><span>9 px</span></button></td><td><button type="button" class="t3" data-kind="motion" data-level="2" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 15 px: 84% read"><b>84%</b><span>15 px</span></button></td><td><button type="button" class="t0" data-kind="motion" data-level="3" aria-pressed="false" tabindex="-1" aria-label="Motion blur, 21 px: 0% read"><b>0%</b><span>21 px</span></button></td></tr>
           </tbody>
         </table>
         <div class="row"><p class="note" data-real></p><button class="btn line" type="button" data-none>Remove the damage</button></div>
       </div>
     </div>
-    <p class="note under">Simulation. The part, the photo and the serial are made up. A small reader without any neural networks runs live in your browser, so it can differ from the table. The table is the full reader on real production photos.</p>
-    <div class="proof">
+    <p class="note under">Simulation. The part, the photo and the serial are made up. A small reader without any neural networks runs live in your browser, so it can differ from the table. The table is the full reader on real photos.</p>
+    <div class="proof one">
+      <div class="panel versus rise">
+        <div><h3>ZXing Alone, and ZXing Inside Atreus</h3>
+        <p>Atreus uses ZXing, an open-source decoder, for its last step. These are the same real photos read by ZXing alone, and by ZXing after Atreus has found, straightened and rebuilt the code. I did not retrain it for the new machine or the new camera.</p></div>
+        <ul>
+          <li><div><b>Final Test, Run Only Once</b><span>855 photos kept out of development, all from one camera and with a known serial</span></div>
+            <dl><div style="--n:86.67"><dt>ZXing alone</dt><dd><i></i><b>86.7%</b></dd></div><div class="mine" style="--n:100"><dt>Inside Atreus</dt><dd><i></i><b>100%</b></dd></div></dl></li>
+          <li><div><b>A New Machine, Same Camera Model</b><span>1,865 photos, blank ones too. Atreus read all 1,192 clear codes I checked</span></div>
+            <dl><div style="--n:58.6"><dt>ZXing alone</dt><dd><i></i><b>58.6%</b></dd></div><div class="mine" style="--n:90.9"><dt>Inside Atreus</dt><dd><i></i><b>90.9%</b></dd></div></dl></li>
+          <li><div><b>A Camera It Had Never Seen</b><span>3,023 photos, blank ones too. Atreus read 1,837 of the 1,840 clear codes I checked</span></div>
+            <dl><div style="--n:9.3"><dt>ZXing alone</dt><dd><i></i><b>9.3%</b></dd></div><div class="mine" style="--n:86.8"><dt>Inside Atreus</dt><dd><i></i><b>86.8%</b></dd></div></dl></li>
+          <li><div><b>124 Especially Hard Photos</b><span>The previous in-house reader read none of these, and it had already replaced a top commercial SDK</span></div>
+            <dl><div style="--n:1.6"><dt>ZXing alone</dt><dd><i></i><b>2 of 124</b></dd></div><div class="mine" style="--n:100"><dt>Inside Atreus</dt><dd><i></i><b>124 of 124</b></dd></div></dl></li>
+        </ul>
+        <p class="note">I found no wrong serial in any of the four. The photos from the new camera were mostly picked because they are hard, so 9.3% is low for ZXing. The 124 also guided which networks I kept, and a second source confirms 112 of them. ZXing alone is faster: a median of 26 ms on the final test, against 44 ms for Atreus on a laptop GPU.</p>
+      </div>
+    </div>
+    <div class="proof two">
       <div class="panel parts rise">
-        <h3>What Each Part Adds</h3>
-        <p class="note">124 photos the previous in-house reader could not read, kept out of training. That reader had already replaced a top commercial SDK.</p>
+        <h3>Five Versions of the Reader</h3>
+        <p class="note">Share read out of 9,000 tries: 200 real photos, each one clean and damaged in 44 ways. The full reader never returned a wrong serial. I picked the networks using these photos, so new ones may do slightly worse.</p>
         <ol>
-          <li style="--n:73"><span>Classical reader</span><i></i><b>73</b></li>
-          <li style="--n:89"><span>+ network that finds the sticker</span><i></i><b>89</b></li>
-          <li style="--n:122"><span>+ network that restores the picture</span><i></i><b>122</b></li>
-          <li style="--n:123"><span>+ network that reads each module</span><i></i><b>123</b></li>
+          <li style="--n:62"><span>Classical vision only</span><i></i><b>62%</b></li>
+          <li style="--n:82"><span>+ first networks</span><i></i><b>82%</b></li>
+          <li style="--n:85"><span>+ training on heavy damage</span><i></i><b>85%</b></li>
+          <li style="--n:92"><span>+ search for the code's position</span><i></i><b>92%</b></li>
+          <li style="--n:94"><span>+ better finders</span><i></i><b>94%</b></li>
         </ol>
       </div>
-      <div class="panel rise"><b class="big">0 wrong</b><p>In 9,000 tries, 8,800 of them on photos I damaged on purpose, it never returned a wrong serial. When it can't read one it says so.</p></div>
-      <div class="panel rise"><b class="big">47 ms</b><p>Median time from photo to serial on a laptop GPU. 95% of reads finish within 60 ms.</p></div>
+      <div class="panel rise">
+        <div><h3>The Reader Was Looking in the Wrong Place</h3>
+        <p>Training on more damage helped less than I expected. So I repeated every failed read with the true position of the code, and the networks could read many of them.</p>
+        <p>Every code of this type has the same border. I let one network search for that border and check its own position, which needed no new training.</p></div>
+        <div class="parts"><p class="note">The same 200 photos with 15 pixels of motion blur, share read:</p>
+        <ol>
+          <li style="--n:0"><span>Classical vision only</span><i></i><b>0%</b></li>
+          <li style="--n:15"><span>+ training on heavy damage</span><i></i><b>15%</b></li>
+          <li style="--n:78"><span>+ search for the code's position</span><i></i><b>78%</b></li>
+          <li style="--n:84"><span>+ better finders</span><i></i><b>84%</b></li>
+        </ol></div>
+      </div>
+    </div>
+    <div class="proof one">
+      <div class="panel repair rise">
+        <div><h3>How Two Small Networks Repair a Code</h3>
+        <p>I designed both, about 650,000 parameters together. One cleans the picture. The other decides for each of the 144 squares if it is dark or light. ZXing's error check has the last word, so a network can't make up a serial.</p>
+        <p class="note">A green frame means ZXing reads it. The code here is computer-drawn and cut out at its known position, and these are demo networks trained only on drawn codes.</p></div>
+        <table class="nets"><thead><tr><td></td><th scope="col">Motion blur</th><th scope="col">Out of focus</th><th scope="col">Dim light</th><th scope="col">Glare</th></tr></thead><tbody>
+            <tr><th scope="row">Damaged</th><td><img class="no" src="assets/work/net-motion-hurt.webp" width="210" height="210" loading="lazy" alt="Motion blur, damaged: no read"></td><td><img class="no" src="assets/work/net-focus-hurt.webp" width="210" height="210" loading="lazy" alt="Out of focus, damaged: no read"></td><td><img class="ok" src="assets/work/net-dim-hurt.webp" width="210" height="210" loading="lazy" alt="Dim light, damaged: reads"></td><td><img class="ok" src="assets/work/net-glare-hurt.webp" width="210" height="210" loading="lazy" alt="Glare, damaged: reads"></td></tr>
+            <tr><th scope="row">Cleaned</th><td><img class="no" src="assets/work/net-motion-clean.webp" width="210" height="210" loading="lazy" alt="Motion blur, cleaned: no read"></td><td><img class="ok" src="assets/work/net-focus-clean.webp" width="210" height="210" loading="lazy" alt="Out of focus, cleaned: reads"></td><td><img class="ok" src="assets/work/net-dim-clean.webp" width="210" height="210" loading="lazy" alt="Dim light, cleaned: reads"></td><td><img class="ok" src="assets/work/net-glare-clean.webp" width="210" height="210" loading="lazy" alt="Glare, cleaned: reads"></td></tr>
+            <tr><th scope="row">Redrawn</th><td><img class="ok" src="assets/work/net-motion-drawn.webp" width="210" height="210" loading="lazy" alt="Motion blur, redrawn: reads"></td><td><img class="ok" src="assets/work/net-focus-drawn.webp" width="210" height="210" loading="lazy" alt="Out of focus, redrawn: reads"></td><td><img class="ok" src="assets/work/net-dim-drawn.webp" width="210" height="210" loading="lazy" alt="Dim light, redrawn: reads"></td><td><img class="ok" src="assets/work/net-glare-drawn.webp" width="210" height="210" loading="lazy" alt="Glare, redrawn: reads"></td></tr>
+          </tbody></table>
+      </div>
+    </div>
+    <div class="proof two">
+      <div class="panel parts rise">
+        <h3>Finding the Lost Time</h3>
+        <p class="note">On the server, the graphics card was only about 10% busy while it read. Timing every step showed where the time went. These are the median times on 100 of the slower photos:</p>
+        <ol>
+          <li style="--n:100"><span>As first built</span><i></i><b>82 ms</b></li>
+          <li style="--n:91"><span>+ TensorRT</span><i></i><b>75 ms</b></li>
+          <li style="--n:77"><span>+ three shortcuts in the reader</span><i></i><b>63 ms</b></li>
+          <li style="--n:65"><span>+ JPEG unpacking on the graphics card</span><i></i><b>53 ms</b></li>
+        </ol>
+        <p class="note">It read 99 of the 100 at every step, and no serial changed.</p>
+      </div>
+      <div class="panel rise"><b class="big">28 <small>ms</small></b><p>Median time per photo on the finished server, over all 1,865 photos from a new machine, blank ones included. 95% took 64 ms or less, not counting the network. It read 1,696 of them with no server errors.</p></div>
     </div>
     <div class="real">
-      <div><h3>Finished</h3><p>All four parts work together, and the stress test runs 200 production photos through 11 kinds of damage at four strengths.</p></div>
-      <div><h3>Still to Do</h3><p>The final test. I chose the settings while looking at these same 200 photos, so new ones should do slightly worse. A separate set is locked away for one last run.</p></div>
-      <div><h3>Next</h3><p>Getting it onto the small computers that sit beside a robot, then a demo with one.</p></div>
+      <div><h3>What Still Fails</h3><p>The longest motion blur and the strongest glare in the test. Little of the code is left in those photos, even when the position is known.</p></div>
+      <div><h3>What I Dropped</h3><p>A transformer with 34 million parameters that was three times slower and found nothing my smaller networks missed. Also a second decoder, because it returned 4 wrong serials.</p></div>
+      <div><h3>How It Runs</h3><p>In Python or C++, through ONNX Runtime. I measured it on a laptop and a GPU server, and packed it into a single-file server program that takes a photo and returns the serial.</p></div>
     </div>
   </div>
 </section>
@@ -175,8 +229,8 @@
       </div>
     </div>
     <div class="real">
-      <div><h3>Where I Did This for Real</h3><p>At Citus Infotech in India I mapped warehouse floors with 2D LiDAR and Cartographer. I picked it for its pose-graph loop closure, and fused an IMU to correct the yaw drift from the wheels.</p></div>
-      <div><h3>Then the Robot Had to Use the Map</h3><p>AMCL and move_base on the saved map. I tuned particle counts, costmap inflation and the DWA planner until it held its clearance through narrow aisles.</p></div>
+      <div><h3>Where I Built This</h3><p>At Citus Infotech in India I built a warehouse robot's mapping stack in simulation with ROS and Cartographer, fusing IMU data to correct wheel-odometry drift and closing loops to keep large maps consistent.</p></div>
+      <div><h3>Then the Robot Had to Use the Map</h3><p>Tuned AMCL localization and move_base navigation in simulation, balancing particle count, costmap inflation and DWA settings to keep safe clearance in narrow aisles.</p></div>
       <div><p class="note">Simulation. Click, tap or use the arrow keys to drive. The scans are ray cast and the loop correction is worked out live, on a made-up warehouse.</p></div>
     </div>
   </div>
@@ -284,12 +338,12 @@
 </section>
 <section class="band" id="experience">
   <div class="wrap">
-    <div class="intro rise"><h2>Where I've Worked</h2><p class="lead">Turning ideas into reality, in production, outdoors and in warehouses. <a href="about.html" style="color:var(--text)">Read the full version</a></p></div>
+    <div class="intro rise"><h2>Where I've Worked</h2><p class="lead">Turning ideas into reality, in production, outdoors and in simulation. <a href="about.html" style="color:var(--text)">Read the full version</a></p></div>
     <ol class="jobs">
       <li><span>Mar 2025 to now</span><div><h3>Robotics Engineer</h3><p class="at">Futaba Corporation of America, Huntsville, Alabama</p><p>I own 3 production systems, 5 cells in all: robot vision, inspection and dispensing.</p></div></li>
       <li><span>Aug 2024 to Mar 2025</span><div><h3>Robotics Software Engineer, Contract</h3><p class="at">Tekflaire, Texas</p><p>Localization, navigation and perception for an outdoor mobile robot.</p></div></li>
       <li><span>Sep 2022 to May 2024</span><div><h3>MS in Robotics</h3><p class="at">Northeastern University, Boston</p></div></li>
-      <li><span>Aug 2020 to Jul 2022</span><div><h3>Robotics Engineer</h3><p class="at">Citus Infotech, India</p><p>LiDAR mapping and navigation for warehouse robots, and motor control for a sorting cell.</p></div></li>
+      <li><span>May 2021 to Jul 2022</span><div><h3>Robotics Engineer</h3><p class="at">Citus Infotech, India</p><p>Mapping and navigation for a warehouse robot, built and tuned in simulation.</p></div></li>
       <li><span>Aug 2017 to Apr 2021</span><div><h3>BTech in Mechanical Engineering</h3><p class="at">Vellore Institute of Technology, India</p></div></li>
     </ol>
   </div>
