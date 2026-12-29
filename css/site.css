@@ -363,8 +363,8 @@ figure.gallery > img { position: absolute; inset: 0; width: 100%; height: 100%; 
 .film figure.gallery { position: relative; overflow: hidden; min-height: 340px; }
 @media (max-width: 860px) { .film figure.gallery { min-height: 0; aspect-ratio: 5 / 4; } }
 @keyframes slidebar { to { width: 100%; } }
-figure.gallery .thumbs { position: absolute; right: 12px; bottom: 12px; z-index: 5; display: flex; gap: 8px; }
-figure.gallery .thumbs button { appearance: none; position: relative; width: 62px; height: 46px; padding: 0; border: 0; border-radius: 9px; overflow: hidden; cursor: pointer; opacity: .75; }
+figure.gallery .thumbs { position: absolute; right: 12px; bottom: 12px; z-index: 5; display: flex; justify-content: flex-end; gap: 8px; max-width: calc(100% - 24px); }
+figure.gallery .thumbs button { appearance: none; position: relative; width: 62px; flex-shrink: 1; min-width: 0; height: 46px; padding: 0; border: 0; border-radius: 9px; overflow: hidden; cursor: pointer; opacity: .75; }
 figure.gallery .thumbs button:hover, figure.gallery .thumbs button:focus-visible { opacity: 1; }
 figure.gallery .thumbs button[aria-pressed=true] { opacity: 1; box-shadow: 0 0 0 2px var(--hot); }
 figure.gallery .thumbs img, figure.gallery .thumbs img:hover, .panel:hover figure.gallery .thumbs img, .work article:hover figure .thumbs img { transform: none; }
