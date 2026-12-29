@@ -48,7 +48,7 @@ async function scrolling() {
     gsap.fromTo(el, { scale: 0.92 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 30%', scrub: true } });
   }
   // Pictures drift a little inside their frames. The recovery engine card is left alone: its labels sit at the edges.
-  for (const img of gsap.utils.toArray('.work article:not(#datamatrix-recovery) figure > img, .shot > img')) {
+  for (const img of gsap.utils.toArray('.work article:not(#datamatrix-recovery) figure:not(.gallery) > img, .shot:not(.gallery) > img')) {
     gsap.fromTo(img, { yPercent: -4, scale: 1.1 }, { yPercent: 4, scale: 1.1, ease: 'none', scrollTrigger: { trigger: img.parentElement, scrub: true } });
   }
 
